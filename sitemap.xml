@@ -2,9 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://triducrealty.com/</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://triducrealty.com/blog/vi-sao-khach-hang-quan-tam-du-an-thewincity.html</loc>
   </url>
   <url>
     <loc>https://triducrealty.com/bio/</loc>
@@ -116,9 +119,21 @@
   </url>
   <url>
     <loc>https://triducrealty.com/privacy-policy.html</loc>
-    <lastmod>2026-07-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://triducrealty.com/about.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://triducrealty.com/terms-of-use.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://triducrealty.com/contact.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://triducrealty.com/vo-van-kiet-noi-dai.html</loc>

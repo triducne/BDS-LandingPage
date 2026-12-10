@@ -78,6 +78,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     await loadHTMLIncludes();
 
+    const currentInfoLink = Array.from(document.querySelectorAll('.site-info-navbar .nav-link'))
+        .find(link => link.pathname === window.location.pathname && !link.hash);
+    currentInfoLink?.setAttribute('aria-current', 'page');
+
     if (document.body.classList.contains('homepage')) {
         const floatingActions = document.querySelector('.floating');
         const footer = document.querySelector('.site-footer');
@@ -89,41 +93,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             footerObserver.observe(footer);
         }
     }
-
-    const businessDisclosure = 'Chuyên viên tư vấn bất động sản tại Star Group.';
-    document.querySelectorAll('form#leadForm').forEach((leadForm) => {
-        if (leadForm.querySelector('.business-form-disclosure')) return;
-
-        const notice = document.createElement('p');
-        notice.className = 'form-text small business-form-disclosure mb-3';
-        notice.append(document.createTextNode(`Để lại thông tin, tôi sẽ liên hệ tư vấn dự án và cập nhật giá bán, chính sách mới nhất. ${businessDisclosure} `));
-
-        const privacyNotice = document.createElement('p');
-        privacyNotice.className = 'form-text small text-center mt-2 mb-0 business-privacy-link';
-        const privacyLink = document.createElement('a');
-        privacyLink.href = '/privacy-policy.html';
-        privacyLink.textContent = 'Chính sách quyền riêng tư';
-        privacyNotice.append(privacyLink);
-
-        leadForm.prepend(notice);
-        leadForm.append(privacyNotice);
-    });
-
-    document.querySelectorAll('footer').forEach((footer) => {
-        if (footer.querySelector('.business-identity-disclosure')) return;
-
-        const notice = document.createElement('p');
-        notice.className = 'business-identity-disclosure';
-        notice.textContent = `Kênh tư vấn độc lập, không thuộc chủ đầu tư. Địa điểm làm việc: StarGroup, 150 Bis Lê Thị Hồng Gấm, TP.HCM.`;
-        footer.append(notice);
-
-        const privacyLink = document.createElement('a');
-        privacyLink.href = '/privacy-policy.html';
-        privacyLink.textContent = 'Chính sách quyền riêng tư';
-        const privacyParagraph = document.createElement('p');
-        privacyParagraph.append(privacyLink);
-        footer.append(privacyParagraph);
-    });
 
     // Keep the initial viewport position intact while the page content loads.
     // Forcing scroll to top during this phase can cause visible jumpiness on mobile Safari.

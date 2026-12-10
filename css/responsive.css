@@ -803,3 +803,106 @@ body .navbar .nav-link:hover,
 body .navbar .nav-link:focus {
     color: var(--gold) !important;
 }
+
+/* Keep the platform picker as a fallback when the custom select parts are unavailable. */
+body #leadForm select#project.form-select {
+    appearance: auto;
+    color-scheme: dark;
+    min-height: 50px !important;
+    padding: .65rem 1rem !important;
+    border: 1px solid #665431 !important;
+    border-radius: 12px;
+    background: #101010 !important;
+    color: #f4efe3 !important;
+    box-shadow: none !important;
+    font-weight: 600;
+    text-transform: none;
+    cursor: pointer;
+}
+
+body #leadForm select#project.form-select:focus-visible {
+    outline: 2px solid var(--gold, #d4af37);
+    outline-offset: 2px;
+}
+
+body #leadForm select#project.form-select:has(> option[value=""]:checked) {
+    color: #cec7b5 !important;
+}
+
+body #leadForm select#project.form-select option {
+    background: #101010;
+    color: #f4efe3;
+    text-transform: none;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+    body #leadForm select#project.form-select,
+    body #leadForm select#project.form-select::picker(select) {
+        appearance: base-select;
+    }
+
+    body #leadForm select#project.form-select::picker(select) {
+        max-block-size: min(22rem, calc(100dvh - 2rem));
+        margin-block: .35rem;
+        padding: .4rem;
+        overflow-y: auto;
+        border: 1px solid #665431;
+        border-radius: 12px;
+        background: #101010;
+        color: #f4efe3;
+        box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .5);
+    }
+
+    body #leadForm select#project.form-select::picker-icon {
+        color: var(--gold, #d4af37);
+    }
+
+    body #leadForm select#project.form-select:open::picker-icon {
+        rotate: 180deg;
+    }
+
+    body #leadForm select#project.form-select option {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-block-size: 44px;
+        padding: .55rem .7rem;
+        border-radius: 8px;
+        background: transparent;
+        font-size: .95rem !important;
+        cursor: pointer;
+    }
+
+    body #leadForm select#project.form-select option:hover,
+    body #leadForm select#project.form-select option:focus {
+        background: #211c13;
+        color: #fff;
+    }
+
+    body #leadForm select#project.form-select option:checked {
+        background: #332917;
+        color: #f4d78b;
+        font-weight: 700;
+    }
+
+    body #leadForm select#project.form-select option::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+        color: var(--gold, #d4af37);
+    }
+}
+
+body a[href]:not(:where(
+    .navbar a,
+    .btn,
+    .floating-btn,
+    .project-card-slide a,
+    .featured-projects-item,
+    .bio-card .brand,
+    .bio-card .link,
+    .bio-card .project,
+    .bio-card .quick-nav a
+)),
+.site-footer-phone strong {
+    color: #6ea8fe !important;
+}

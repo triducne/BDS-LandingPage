@@ -276,6 +276,7 @@ body { margin: 0; padding: 0; }
 <section id="payment" class="section">
     <div class="container">
         <h2 class="title">CHÍNH SÁCH BÁN HÀNG VÀ THANH TOÁN</h2>
+        <p class="section-note project-payment-note">Thông tin giá và thanh toán dưới đây mang tính tham khảo. Hãy đối chiếu thông báo chính thức của chủ đầu tư trước khi giao dịch. Trí Đức Realty không nhận tiền đặt cọc. <a href="/terms-of-use.html">Điều khoản sử dụng</a>.</p>
         <div class="payment-frame">
             <div class="payment-tabs" role="tablist" aria-label="Chọn nội dung tư vấn">
                 <button type="button" class="tab-btn active" data-target="payment-progress">Theo tiến độ</button>
@@ -417,6 +418,10 @@ body { margin: 0; padding: 0; }
             <div class="col-12 col-xl-8">
                 <div class="contact-card">
                     <form id="leadForm" class="contact-form">
+                        <p class="form-text small business-form-disclosure mb-3">
+                            <strong>Tư vấn miễn phí · Không nhận tiền đặt cọc</strong>
+                            Nguyễn Trí Đức sẽ liên hệ theo thông tin anh/chị gửi.
+                        </p>
                         <div class="row g-3">
                             <div class="col-md-6"><input type="text" id="name" name="name" class="form-control" placeholder="Họ và tên" autocomplete="name" required></div>
                             <div class="col-md-6"><input type="tel" id="phone" name="phone" class="form-control" placeholder="Số điện thoại" autocomplete="tel" required></div>
@@ -424,6 +429,7 @@ body { margin: 0; padding: 0; }
                             <div class="col-12"><div class="form-check custom-check"><input class="form-check-input" type="checkbox" id="financeAdvice" name="financeAdvice"><label class="form-check-label" for="financeAdvice">Tư vấn chính sách thanh toán và phương án tài chính</label></div></div>
                             <div class="col-12"><input type="hidden" id="project" name="project" value="TT Genesis"><button type="submit" class="btn btn-gold btn-lg w-100">NHẬN BẢNG GIÁ NGAY</button></div>
                         </div>
+                        <p class="form-text small text-center mt-2 mb-0 business-privacy-link"><a href="/privacy-policy.html">Chính sách bảo mật</a></p>
                     </form>
                     <div id="message" role="status" aria-live="polite" class="form-text mt-3"></div>
                 </div>

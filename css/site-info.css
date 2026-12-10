@@ -1,0 +1,130 @@
+.site-info-panel a:not(.btn),
+.site-info-toc a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.site-info-body {
+    padding-block: clamp(1.6rem, 4vw, 3.8rem);
+    scroll-margin-top: 6rem;
+}
+
+.site-info-stack {
+    display: grid;
+    gap: clamp(.9rem, 2.2vw, 1.5rem);
+    min-width: 0;
+    align-content: start;
+}
+
+.site-info-panel,
+.site-info-toc {
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border: 1px solid rgba(212, 175, 55, .2);
+    border-radius: 18px;
+    background: #0b0b0b;
+    color: var(--page-text);
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.site-info-panel {
+    border-inline-start: 3px solid var(--gold);
+}
+
+.site-info-panel[id] {
+    scroll-margin-top: 6rem;
+}
+
+.site-info-panel h2 {
+    margin: 0 0 .7rem;
+    color: var(--gold);
+    font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.site-info-panel p,
+.site-info-panel ul {
+    margin: 0 0 .75rem;
+}
+
+.site-info-panel ul {
+    padding-left: 1.2rem;
+}
+
+.site-info-panel > :last-child,
+.site-info-panel > div > :last-child {
+    margin-bottom: 0;
+}
+
+.site-info-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+    grid-template-areas: "content toc";
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+}
+
+.site-info-layout .site-info-stack {
+    grid-area: content;
+}
+
+.site-info-toc {
+    position: sticky;
+    top: 6rem;
+    grid-area: toc;
+}
+
+.site-info-toc strong {
+    color: var(--page-text);
+}
+
+.site-info-toc ul {
+    margin: .6rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-info-toc li + li {
+    margin-top: .3rem;
+}
+
+.site-info-toc a {
+    display: inline-block;
+    padding-block: .25rem;
+}
+
+.site-info-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.site-info-contact-grid i {
+    margin-right: .4rem;
+    color: var(--gold);
+}
+
+.site-info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem 1.25rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 767.98px) {
+    .site-info-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "toc" "content";
+    }
+
+    .site-info-toc {
+        position: static;
+    }
+
+    .site-info-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

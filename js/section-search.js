@@ -1,0 +1,94 @@
+const normalizeSectionSearch = (text) => text.toLowerCase().normalize('NFD')
+    .replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+
+document.querySelectorAll('[data-section-search]').forEach((section) => {
+    const toggle = section.querySelector('.section-search-toggle');
+    const panel = section.querySelector('.section-search-panel');
+    const form = panel.querySelector('form');
+    const input = form.querySelector('[type="search"]');
+    const status = panel.querySelector('.section-search-status');
+    const results = panel.querySelector('.section-search-results');
+    const carousel = section.querySelector('.project-carousel');
+    const itemLabel = section.dataset.sectionSearch;
+    const entries = new Map();
+
+    section.querySelectorAll('.project-card-slide').forEach((card) => {
+        const href = card.querySelector('a[href]').href;
+        const title = card.querySelector('h5').textContent.trim();
+        const description = card.querySelector('.project-description')?.textContent.trim() || '';
+        entries.set(href, { title, description });
+    });
+    section.querySelector('.section-search-extra').content.querySelectorAll('a[href]').forEach((link) => {
+        const href = new URL(link.getAttribute('href'), document.baseURI).href;
+        if (!entries.has(href)) {
+            entries.set(href, { title: link.textContent.trim(), description: '' });
+        }
+    });
+    const items = [...entries].map(([href, item]) => ({
+        ...item,
+        href,
+        searchText: normalizeSectionSearch(`${item.title} ${item.description}`),
+    }));
+
+    function showMatches() {
+        const query = normalizeSectionSearch(input.value);
+        results.replaceChildren();
+        carousel.hidden = Boolean(query);
+        if (!query) {
+            status.textContent = '';
+            return;
+        }
+
+        const words = query.split(' ');
+        const matches = items.filter((item) => words.every((word) => item.searchText.includes(word)));
+        status.textContent = matches.length
+            ? `Tìm thấy ${matches.length} ${itemLabel}`
+            : `Không tìm thấy ${itemLabel} phù hợp.`;
+
+        for (const match of matches) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = match.href;
+            link.textContent = match.title;
+            if (match.description) {
+                const description = document.createElement('small');
+                description.textContent = match.description;
+                link.append(description);
+            }
+            item.append(link);
+            results.append(item);
+        }
+    }
+
+    function setOpen(open) {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+            input.focus();
+        } else {
+            input.value = '';
+            showMatches();
+            toggle.focus();
+        }
+    }
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    input.addEventListener('input', showMatches);
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        showMatches();
+    });
+    form.addEventListener('reset', (event) => {
+        event.preventDefault();
+        input.value = '';
+        showMatches();
+        input.focus();
+    });
+    panel.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            setOpen(false);
+        }
+    });
+    toggle.hidden = false;
+});
