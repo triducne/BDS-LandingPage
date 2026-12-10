@@ -128,3 +128,32 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+@media (max-width: 575.98px) {
+    .site-info-panel,
+    .site-info-toc {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+
+    .site-info-toc ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .25rem .65rem;
+    }
+
+    .site-info-toc li + li {
+        margin-top: 0;
+    }
+
+    .site-info-toc a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        line-height: 1.4;
+    }
+
+    .site-info-actions .btn {
+        width: 100%;
+    }
+}

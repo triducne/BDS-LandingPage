@@ -1371,16 +1371,26 @@ gap:6px;
 text-align:left;
 }
 
-#about .about-highlights{
-display:grid;
-grid-template-columns:1fr;
-gap:0.4rem 0.75rem;
+#about .about-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem 1.25rem;
+    margin: .6rem 0 0;
 }
 
-@media (min-width: 992px) {
-    #about .about-highlights{
-        grid-template-columns: repeat(2, minmax(0,1fr));
-    }
+#about .about-services > div {
+    padding-top: .55rem;
+    border-top: 1px solid rgba(212, 175, 55, .2);
+}
+
+#about .about-services dt {
+    color: #f0d68a;
+    font-weight: 700;
+}
+
+#about .about-services dd {
+    margin: .15rem 0 0;
+    line-height: 1.55;
 }
 
 #about .about-site-note {
@@ -1392,38 +1402,8 @@ gap:0.4rem 0.75rem;
     border-block: 1px solid rgba(212, 175, 55, .2);
 }
 
-#about .about-site-note a,
-#about .contact-list-item a {
+#about .about-site-note a {
     overflow-wrap: anywhere;
-}
-
-#about .contact-list-item {
-  margin: 0;
-  font-size: 1rem;
-  color: #ffffff;
-}
-
-#about .contact-list-item strong {
-  font-weight: 700;
-  color: #f4d06f;
-}
-
-#about .contact-list-item a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-#about .contact-list-item .contact-link-zalo {
-  color: #6ea8fe;
-  font-size: .9rem;
-}
-
-#about .contact-list-item .contact-link-facebook {
-  color: #6ea8fe;
-}
-
-#about .contact-list-item a:hover {
-  text-decoration: underline;
 }
 
 #about h3{
@@ -2362,6 +2342,11 @@ margin-top:10px;
     opacity: 1;
 }
 
+.site-footer .business-identity-disclosure span + span::before {
+    content: "•";
+    margin-inline: .25em;
+}
+
 .site-footer-disclosure {
     display: grid;
     gap: 4px;
@@ -2480,12 +2465,6 @@ margin-top:10px;
     color: #e9dec8;
     line-height: 1.55;
     text-align: left;
-}
-
-#leadForm .business-form-disclosure strong {
-    display: block;
-    margin-bottom: .15rem;
-    color: #f0d68a;
 }
 
 .business-privacy-link a,

@@ -94,8 +94,7 @@
                 </div>
                 <h1 id="thankTitle" class="title">CẢM ƠN ANH/CHỊ!</h1>
                 <p class="section-note mb-4">Yêu cầu của anh/chị đã được tiếp nhận thành công.</p>
-                <p class="mb-4">Trí Đức Realty sẽ liên hệ trong thời gian sớm nhất để gửi bảng giá và tư vấn chi tiết cho dự án <span id="projectName">của anh/chị</span>.</p>
-                <p>Nguyễn Trí Đức sẽ liên hệ để tư vấn dự án và cập nhật thông tin theo yêu cầu của anh/chị. Trí Đức Realty là kênh tư vấn bất động sản độc lập, không thu phí tư vấn và không nhận tiền đặt cọc.</p>
+                <p class="mb-4">Nguyễn Trí Đức sẽ liên hệ để gửi bảng giá và trao đổi về dự án <span id="projectName">anh/chị quan tâm</span>.</p>
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
                     <a href="/index.html" class="btn btn-gold btn-lg">Về trang chủ</a>
                     <a id="backButton" href="/index.html" class="btn btn-gold btn-lg">Quay lại trang dự án</a>
@@ -134,7 +133,7 @@
         const thankTitle = document.getElementById('thankTitle');
         const backButton = document.getElementById('backButton');
 
-        if (projectName) projectName.textContent = project ? project : 'của anh/chị';
+        if (projectName) projectName.textContent = project ? project : 'anh/chị quan tâm';
         if (thankTitle && project) thankTitle.textContent = `Cảm ơn anh/chị đã đăng ký ${project}`;
         if (backButton) {
             backButton.href = normalizedReturnUrl;
