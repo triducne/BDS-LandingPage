@@ -94,11 +94,12 @@ content="Nguyễn Trí Đức">
 /* Desktop: reserve the full opening viewport before the About section. */
 @media(min-width:992px){
   body.homepage > .hero{
-    box-sizing:border-box;width:100%;min-height:100vh;min-height:100dvh;
+    box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;
     margin:0;padding:clamp(76px,10vh,100px) clamp(24px,5vw,76px);
     display:flex;align-items:center;justify-content:center;text-align:center
   }
   body.homepage > .hero .home-desktop-banner{display:block;position:absolute;inset:0;pointer-events:none}
+  body.homepage > .hero .hero-lcp{width:100%;height:100%;object-fit:cover;object-position:center;transform:none;scale:none;animation:none;transition:none}
   body.homepage > .hero .hero-text{width:100%;min-width:0;max-width:1000px;margin:0 auto;padding:0 16px;align-items:center;text-align:center}
   body.homepage > .hero .hero-actions{justify-content:center}
 }
@@ -134,7 +135,7 @@ content="Nguyễn Trí Đức">
   body.homepage .hero .hero-text{display:block;width:100%;max-width:none;margin:0;padding:0}
   .home-mobile-profile{display:block;margin-bottom:12px}
   .home-mobile-avatar{display:block;position:relative;width:105px;height:105px;margin:0 auto 10px;overflow:hidden;border:3px solid #edc768;border-radius:50%;background:#121110;box-shadow:0 0 0 3px #b78d3638}
-  .home-mobile-avatar img{position:absolute;top:-43%;left:50%;width:188%;max-width:none;height:auto;transform:translateX(-50%)}
+  .home-mobile-avatar img{position:absolute;top:-43%;left:50%;width:188%;max-width:none;height:auto;transform:translateX(-50%);scale:none;animation:none;transition:none}
   body.homepage .hero .home-mobile-name{margin:0;color:#f4efe3;font:700 clamp(1.65rem,7vw,2.22rem)/1.16 Georgia,serif}
   body.homepage .hero .home-mobile-role{margin:4px auto 0;color:#f4d06f;font-size:.79rem;font-weight:700;line-height:1.45}
   body.homepage .hero .hero-text h1{font-size:clamp(.92rem,4.2vw,1.17rem)!important;line-height:1.35;letter-spacing:.025em;margin:0 auto 5px;color:#f4d06f!important}
