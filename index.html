@@ -247,6 +247,46 @@ body.homepage > .hero.home-bio .home-bio-links a[href]{font-weight:400!important
 body.homepage > .hero.home-bio .home-bio-links a[href="#contact"]{color:var(--bio-paper,#f4efe3)!important;background:transparent;border-color:transparent}
 }
 </style>
+<style id="home-about-mobile-fit">
+@media(max-width:767.98px) {
+  body.homepage #about.section {
+    padding:clamp(14px,4vw,20px) 0!important;
+    scroll-margin-top:72px;
+  }
+  body.homepage #about>.container {width:100%;padding-inline:12px;min-width:0}
+  body.homepage #about>.container>.title {
+    text-align:center!important;margin:0 auto 8px!important;font-size:clamp(21px,5.8vw,27px)!important;line-height:1.14!important;
+  }
+  body.homepage #about>.container>.title::after {margin-block:5px 0!important}
+  body.homepage #about .about-layout {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%;margin:0!important;
+  }
+  body.homepage #about .about-layout>div {min-width:0;padding:0!important;margin:0!important}
+  body.homepage #about .about-layout .avatar-portrait {
+    display:block;width:clamp(68px,20vw,84px)!important;height:clamp(68px,20vw,84px)!important;
+    border-width:2px!important;margin:0 auto!important;
+  }
+  body.homepage #about .about-panel {
+    padding:10px 11px!important;border-radius:14px;min-width:0;overflow-wrap:anywhere;
+  }
+  body.homepage #about .about-panel::before {width:3px}
+  body.homepage #about .about-copy {gap:6px!important}
+  body.homepage #about .about-copy h3 {text-align:center;margin:0!important;font-size:clamp(18px,5vw,22px)!important;line-height:1.14!important}
+  body.homepage #about .about-copy p.lead {font-size:.84rem!important;line-height:1.44!important;margin:0!important}
+  body.homepage #about .about-services {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:2px 0 0!important;
+  }
+  body.homepage #about .about-services>div {
+    min-width:0;margin:0!important;padding:6px!important;border:1px solid #d4af373e;border-radius:8px;
+  }
+  body.homepage #about .about-services dt {font-size:.75rem!important;line-height:1.25!important;margin:0!important}
+  body.homepage #about .about-services dd {font-size:.72rem!important;line-height:1.35!important;margin:2px 0 0!important}
+  body.homepage #about .about-site-note {margin:0!important;justify-items:center}
+  body.homepage #about .about-site-note a {
+    display:inline-flex;align-items:center;min-height:33px;font-size:.73rem!important;line-height:1.3!important;
+  }
+}
+</style>
 </head>
 
 <body class="homepage">
