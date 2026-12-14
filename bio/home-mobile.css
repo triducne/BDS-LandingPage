@@ -470,4 +470,21 @@ body.homepage > .home-bio-mobile .profile :is(.role,.intro,.profile-note) {text-
 body.homepage > .home-bio-mobile .profile .profile-note {line-height:1.35;}
 body.homepage > .home-bio-mobile a:focus-visible {outline:2px solid var(--bio-gold-bright);outline-offset:2px;}
 body.homepage > .home-bio-mobile .quick-nav a {min-width:0; min-height:44px;align-content:center;}
+/* Pin the grid track to the actual viewport; min-content must not widen the mobile card. */
+body.homepage > .home-bio-mobile,
+body.homepage > .home-bio-mobile[hidden] {
+    inline-size:100%;
+    max-inline-size:100%;
+    min-inline-size:0;
+    grid-template-columns:minmax(0,1fr);
+    overflow-x:clip;
+}
+body.homepage > .home-bio-mobile .bio-card {
+    inline-size:100%;
+    max-inline-size:460px;
+    min-inline-size:0;
+}
+body.homepage > .home-bio-mobile .bio-card > * {min-inline-size:0;max-inline-size:100%}
+body.homepage > .home-bio-mobile .link {grid-template-columns:26px minmax(0,1fr) 22px;min-inline-size:0}
+body.homepage > .home-bio-mobile :is(.link-label,.intro,.role,.profile h1) {min-inline-size:0;overflow-wrap:anywhere}
 }
