@@ -96,9 +96,10 @@ content="Nguyễn Trí Đức">
   body.homepage > .hero{
     box-sizing:border-box;width:100%;min-height:100vh;min-height:100dvh;
     margin:0;padding:clamp(76px,10vh,100px) clamp(24px,5vw,76px);
-    display:grid;place-items:center;text-align:center
+    display:flex;align-items:center;justify-content:center;text-align:center
   }
-  body.homepage > .hero .hero-text{width:100%;min-width:0;max-width:1000px;margin:0 auto;align-items:center;text-align:center}
+  body.homepage > .hero .home-desktop-banner{display:block;position:absolute;inset:0;pointer-events:none}
+  body.homepage > .hero .hero-text{width:100%;min-width:0;max-width:1000px;margin:0 auto;padding:0 16px;align-items:center;text-align:center}
   body.homepage > .hero .hero-actions{justify-content:center}
 }
 /* Tablet menu: equal links when expanded, full-width rows when collapsed. */
