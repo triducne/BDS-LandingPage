@@ -266,10 +266,7 @@ body.homepage #about .about-card-brief{display:none}
     display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;width:100%;margin:0!important;
   }
   body.homepage #about .about-layout>div {min-width:0;padding:0!important;margin:0!important}
-  body.homepage #about .about-layout .avatar-portrait {
-    display:block;width:clamp(10.75rem,58vw,14.5rem)!important;height:auto!important;aspect-ratio:1;
-    border-width:4px!important;margin:0 auto!important;
-  }
+  body.homepage #about .about-layout>.home-about-portrait {display:none!important}
   body.homepage #about .about-panel {
     width:100%;padding:10px 12px!important;border-radius:14px;min-width:0;overflow-wrap:break-word;
   }
@@ -300,11 +297,8 @@ body.homepage #about .about-card-brief{display:none}
     display:grid; grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr);
   }
   body.homepage #about .about-layout {
-    grid-template-rows:auto minmax(min-content,1fr);
+    grid-template-rows:minmax(min-content,1fr);
     align-items:stretch!important;gap:10px!important;
-  }
-  body.homepage #about .about-layout .avatar-portrait {
-    width:min(clamp(10.75rem,58vw,14.5rem),max(7.25rem,calc(100svh - 420px)))!important;
   }
   body.homepage #about .about-layout>div:last-child {display:grid}
   body.homepage #about .about-services {flex:1;grid-auto-rows:1fr}
@@ -504,7 +498,7 @@ GIỚI THIỆU
 
 <div class="row align-items-center about-layout">
 
-<div class="col-md-4 text-center">
+<div class="col-md-4 text-center home-about-portrait">
 
 <span class="avatar avatar-portrait">
     <img loading="lazy" decoding="async" src="images/avatar.jpg" alt="Nguyễn Trí Đức" width="1752" height="2336">
