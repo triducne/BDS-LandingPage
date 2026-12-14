@@ -236,7 +236,9 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
     body.homepage .hero.home-bio p.home-bio-role{margin-bottom:5px}
     body.homepage .hero.home-bio .home-bio-links a[href],body.homepage .hero.home-bio a.home-bio-pill[href]{min-height:44px}
 }
-</style></head>
+</style>
+<link rel="stylesheet" href="/bio/home-mobile.css" media="(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)">
+</head>
 
 <body class="homepage">
 
@@ -323,11 +325,70 @@ aria-label="Toggle navigation">
         </nav>
     </div>
 </section>
+<section class="home-bio-mobile" aria-labelledby="home-mobile-title" hidden>
+    <div class="bio-card">
+        <header class="profile">
+            <a class="brand" href="#" aria-label="Trí Đức Realty - Đầu trang">
+                <img src="/images/logo.svg" alt="" width="42" height="42">
+                <span><strong>TRÍ ĐỨC REALTY</strong><small>KIẾN TẠO GIÁ TRỊ THẬT</small></span>
+            </a>
+            <p class="profile-note">An cư &amp; đầu tư<br>vững tương lai</p>
+            <div class="avatar-wrap">
+                <span class="avatar">
+                    <img src="/images/avatar.jpg" alt="Nguyễn Trí Đức – Trí Đức Realty" width="1752" height="2336" decoding="async">
+                </span>
+            </div>
+            <h1 id="home-mobile-title">Nguyễn Trí Đức</h1>
+            <p class="role">Tư vấn bất động sản độc lập <span>·</span> Trí Đức Realty</p>
+            <p class="intro">Em Đức chia sẻ thông tin thị trường, đánh giá dự án và hỗ trợ anh/chị tìm hiểu giá bán, pháp lý và chính sách dự án.</p>
+        </header>
+        <section class="service-points" aria-label="Giá trị tư vấn">
+            <div class="service-point"><span aria-hidden="true">⌂</span><small>Tư vấn chọn căn<br>phù hợp</small></div>
+            <div class="service-point"><span aria-hidden="true">▥</span><small>Cập nhật giá &amp;<br>chính sách mới</small></div>
+            <div class="service-point"><span aria-hidden="true">▤</span><small>Hỗ trợ pháp lý<br>minh bạch</small></div>
+            <div class="service-point"><span aria-hidden="true">◇</span><small>Đồng hành<br>tận tâm</small></div>
+        </section>
+        <nav class="links" aria-label="Kênh liên hệ">
+            <a class="link link-zalo" href="https://zalo.me/0876914621"><span class="icon" aria-hidden="true">Z</span><span class="link-label">Nhắn tin qua Zalo</span><span class="arrow" aria-hidden="true">›</span></a>
+            <a class="link link-phone" href="tel:+84876914621"><span class="icon" aria-hidden="true">☎</span><span class="link-label">Gọi ngay 0876 914 621</span><span class="arrow" aria-hidden="true">›</span></a>
+            <a class="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">f</span><span class="link-label">Facebook Trí Đức Realty</span><span class="arrow" aria-hidden="true">›</span></a>
+            <a class="link link-website" href="#about"><span class="icon" aria-hidden="true">↗</span><span class="link-label">Khám phá website</span><span class="arrow" aria-hidden="true">›</span></a>
+        </nav>
+        <section class="featured-projects" aria-labelledby="home-mobile-featured-title">
+            <h2 class="section-label" id="home-mobile-featured-title"><span>▣</span> Dự án nổi bật</h2>
+            <div class="projects" aria-label="Danh sách dự án">
+                <a class="project" href="https://triducrealty.com/thewincity.html">
+                    <img src="/images/thewincity/wincity.webp" alt="" width="320" height="180" loading="lazy">
+                    <strong>The Win City</strong><small>Cửa ngõ Tây Sài Gòn</small>
+                </a>
+                <a class="project" href="https://triducrealty.com/arcadia-at-lavila.html">
+                    <img src="/images/arcadia/arcadia-at-lavila.webp" alt="" width="320" height="180" loading="lazy">
+                    <strong>Arcadia At Lavila</strong><small>Nam Sài Gòn</small>
+                </a>
+                <a class="project" href="https://triducrealty.com/tt-genesis.html">
+                    <img src="/images/tt-genesis/tt-genesis-banner.webp" alt="" width="320" height="180" loading="lazy">
+                    <strong>TT Genesis</strong><small>Nam Sài Gòn</small>
+                </a>
+                <a class="project" href="https://triducrealty.com/peakgarden.html">
+                    <img src="/images/peakgarden/peakgarden.webp" alt="" width="320" height="180" loading="lazy">
+                    <strong>The Peak Garden</strong><small>Nam Sài Gòn</small>
+                </a>
+            </div>
+        </section>
+        <nav class="quick-nav" aria-label="Đi nhanh trong trang chủ">
+            <a href="#about"><span aria-hidden="true">◇</span><small>Giới thiệu</small></a>
+            <a href="#projects"><span aria-hidden="true">⌂</span><small>Dự án</small></a>
+            <a href="#news"><span aria-hidden="true">▤</span><small>Tin tức</small></a>
+            <a href="#contact"><span aria-hidden="true">♧</span><small>Đăng ký</small></a>
+        </nav>
+    </div>
+</section>
+
 <script>
 (() => {
-    const links = document.querySelector('.home-bio-links');
-    if (!links) return;
-    links.addEventListener('click', event => {
+    const links = document.querySelectorAll('.home-bio-links, .home-bio-mobile .quick-nav, .home-bio-mobile .links');
+    if (!links.length) return;
+    links.forEach(group => group.addEventListener('click', event => {
         const link = event.target.closest('a[href^="#"]');
         if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const target = document.getElementById(link.hash.slice(1));
@@ -340,7 +401,22 @@ aria-label="Toggle navigation">
         if (!focus.hasAttribute('tabindex')) focus.tabIndex = -1;
         focus.focus({preventScroll:true});
         window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-    });
+    }));
+    const opening = document.querySelector('.home-bio-mobile');
+    const phone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
+    const syncMenu = () => {
+        const visible = phone.matches && opening.getBoundingClientRect().bottom <= 72;
+        document.body.classList.toggle('home-mobile-nav-visible', visible);
+    };
+    let frame = 0;
+    const onScroll = () => {
+        if (!phone.matches || frame) return;
+        frame = requestAnimationFrame(() => { frame = 0; syncMenu(); });
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', syncMenu, {passive:true});
+    window.addEventListener('pageshow', syncMenu);
+    syncMenu();
 })();
 </script>
 
