@@ -67,14 +67,14 @@ body .site-footer.site-footer-v2 a {color:var(--foot-paper,#f4efe3)!important}
 body .site-footer.site-footer-v2 a.foot-wordmark,body .site-footer.site-footer-v2 a.foot-wordmark span {color:var(--foot-gold,#d4af37)!important}
 body .site-footer.site-footer-v2 a:is(:hover,:focus-visible) {color:var(--foot-hover,#f4d06f)!important}
 
-/* Links share the footer palette, without browser-default blue or underlines. */
+/* Keep intentionally blue footer links, never underlined, on every device. */
 body .site-footer.site-footer-v2 a,
 body .site-footer.site-footer-v2 a:any-link,
 body .site-footer.site-footer-v2 a[x-apple-data-detectors] {
-    color:var(--foot-paper,#f4efe3)!important;
+    color:#76b5ff!important;
     text-decoration:none!important;
     border-bottom:0!important;
 }
 body .site-footer.site-footer-v2 a.foot-wordmark,
 body .site-footer.site-footer-v2 a.foot-wordmark span {color:var(--foot-gold,#d4af37)!important}
-body .site-footer.site-footer-v2 a:is(:hover,:focus-visible) {color:var(--foot-hover,#f4d06f)!important;text-decoration:none!important}
+body .site-footer.site-footer-v2 a:not(.foot-wordmark):is(:hover,:focus-visible) {color:#b1d8ff!important;text-decoration:none!important}
