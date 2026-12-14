@@ -18,16 +18,74 @@
     <link rel="stylesheet" href="/css/site-info.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
     <script src="/js/main.js" defer></script>
+<style>
+      .about-mobile-only {display:none!important}
+      @media (max-width:767.98px) {
+        body.about-personal > main > .hero.about-opening {
+          box-sizing:border-box; display:grid!important; grid-template-columns:minmax(0,1fr); place-items:center;
+          position:relative; isolation:isolate; width:100%; max-width:100%; min-width:0;
+          min-height:100vh!important; min-height:100svh!important; height:auto!important;
+          margin:0; padding:76px 12px max(16px,env(safe-area-inset-bottom))!important; overflow:hidden;
+        }
+        body.about-personal .about-opening > .hero-text {
+          position:relative; z-index:2; width:100%; max-width:460px; min-width:0; box-sizing:border-box;
+          margin:0 auto!important; padding:clamp(12px,4vw,20px)!important;
+          display:grid; justify-items:center; gap:8px; text-align:center;
+          color:#f5ede0; background:#100e0df2; border:1px solid #8a703d; border-radius:20px;
+          overflow-wrap:anywhere; transform:none!important;
+        }
+        body.about-personal .about-opening .about-mobile-only {display:block!important}
+        body.about-personal .about-opening .about-portrait-mini {
+          width:clamp(52px,16vw,80px); height:clamp(52px,16vw,80px);
+          object-fit:cover; object-position:center 27%; border-radius:50%; border:2px solid #d4af37;
+        }
+        body.about-personal .about-opening #page-title {
+          width:100%; max-width:100%; margin:0!important; font-size:clamp(21px,5.4vw,29px)!important;
+          line-height:1.16!important; white-space:normal!important; text-wrap:balance; letter-spacing:normal; text-transform:none;
+        }
+        body.about-personal .about-opening .hero-subtitle {
+          margin:0!important; line-height:1.4!important; font-size:clamp(.79rem,3.5vw,.91rem)!important;
+          max-width:32ch; color:#f0ce7b; text-transform:none;
+        }
+        body.about-personal .about-opening .about-mobile-copy {width:100%; min-width:0}
+        body.about-personal .about-mobile-copy > p {margin:0 0 8px; color:#eee3d1; font-size:.84rem!important; line-height:1.49}
+        body.about-personal .about-mobile-copy > p.about-mobile-note {color:#dbccb3; font-size:.75rem!important}
+        body.about-personal .about-mobile-copy ul {
+          display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; padding:0; margin:9px 0; list-style:none;
+        }
+        body.about-personal .about-mobile-copy li {
+          min-width:0; border:1px solid #705b3699; border-radius:9px; padding:6px 3px; color:#f4e6c7; font-size:.73rem; line-height:1.35;
+        }
+        body.about-personal .about-opening .about-desktop-actions {display:none!important}
+        body.about-personal .about-mobile-copy .about-mobile-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-items:stretch}
+        body.about-personal .about-mobile-copy .about-mobile-actions a {
+          display:flex; justify-content:center; align-items:center; margin:0!important; padding:.4rem .35rem!important;
+          width:100%!important; min-width:0!important; min-height:44px; white-space:normal; line-height:1.3; border-radius:12px;
+          font-size:.75rem; text-transform:none; text-decoration:none;
+        }
+        body.about-personal .about-mobile-copy .about-mobile-more {border:1px solid #95763d; color:#f2d895; background:#17130e}
+        body.about-personal #about {scroll-margin-top:72px}
+        body.about-personal #about .site-info-panel :is(p,dd) {font-size:.9rem;line-height:1.55}
+        body.about-personal #about .site-info-panel p.lead {font-size:.95rem}
+      }
+    </style>
 </head>
-<body class="homepage">
+<body class="homepage about-personal">
     <div data-include="/shared/privacy-navbar.html"></div>
     <main>
-        <section class="hero" aria-labelledby="page-title">
+        <section class="hero about-opening" aria-labelledby="page-title">
             <img class="hero-lcp" src="/images/hero-banner.webp?v=2" alt="" aria-hidden="true" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
             <div class="hero-text">
+                <img class="about-mobile-only about-portrait-mini" src="/images/avatar.jpg" width="80" height="80" alt="Nguyễn Trí Đức" decoding="async">
                 <h1 id="page-title">Giới thiệu Trí Đức Realty</h1>
                 <p class="hero-subtitle">Tư vấn bất động sản độc lập tại Tây và Nam Sài Gòn.</p>
-                <div class="hero-actions">
+                <div class="about-mobile-only about-mobile-copy">
+                    <p>Đây là website cá nhân của Nguyễn Trí Đức. Em chia sẻ tin thị trường và đồng hành cùng anh/chị khi chọn căn hộ ở Tây và Nam Sài Gòn.</p>
+                    <p class="about-mobile-note">Tư vấn miễn phí. Không nhận đặt cọc, thanh toán hay ký hợp đồng trực tuyến.</p>
+                    <ul aria-label="Nội dung tư vấn"><li>Dòng tiền</li><li>Pháp lý dự án</li><li>Hạ tầng, kết nối</li><li>Theo dõi bàn giao</li></ul>
+                    <div class="about-mobile-actions"><a class="btn btn-gold" href="/contact.html">Liên hệ em Đức</a><a class="about-mobile-more" href="#profile-title">Xem chi tiết</a></div>
+                </div>
+                <div class="hero-actions about-desktop-actions">
                     <a class="btn btn-gold hero-btn nav-link" href="#quang-cao">Công khai quảng cáo và tiếp thị</a>
                 </div>
             </div>
