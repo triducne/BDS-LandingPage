@@ -159,21 +159,6 @@
 }
 
 /* Shared presentation for the four pages in “Về website”. */
-.site-info-page .site-info-nav {
-    display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem;
-    padding-block:clamp(1rem,3vw,1.65rem) 0;
-}
-.site-info-page .site-info-nav a {
-    display:flex; align-items:center; justify-content:center; min-height:44px;
-    min-width:0; padding:.48rem .8rem; border:1px solid #8a703d;
-    border-radius:10px; background:#17130e; color:#f2d895; text-align:center;
-    font-size:.83rem; font-weight:600; line-height:1.35; overflow-wrap:anywhere;
-    text-decoration:none;
-}
-.site-info-page .site-info-nav a[aria-current="page"] {
-    color:#17130e; background:#f0ce7b; border-color:#f0ce7b;
-}
-.site-info-page .site-info-nav a:focus-visible {outline:2px solid #f0ce7b;outline-offset:3px}
 .site-info-page .site-info-contact-grid .site-info-panel {text-align:center}
 body.site-info-page .site-info-opening > .hero-text {text-align:center}
 body.site-info-page .site-info-opening .hero-actions {justify-content:center}
@@ -210,6 +195,4 @@ body.site-info-page.about-personal #quang-cao {scroll-margin-top:84px}
         min-height:44px; margin:0!important; padding:.4rem .75rem!important; font-size:.75rem;
         line-height:1.3; text-transform:none; border-radius:12px;
     }
-    .site-info-page .site-info-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:484px}
-    .site-info-page .site-info-nav a:last-child {grid-column:1/-1}
 }
