@@ -4,11 +4,14 @@ const normalizeSectionSearch = (text) => text.toLowerCase().normalize('NFD')
 document.querySelectorAll('[data-section-search]').forEach((section) => {
     const toggle = section.querySelector('.section-search-toggle');
     const panel = section.querySelector('.section-search-panel');
+    if (!toggle || !panel) return;
     const form = panel.querySelector('form');
+    if (!form) return;
     const input = form.querySelector('[type="search"]');
     const status = panel.querySelector('.section-search-status');
     const results = panel.querySelector('.section-search-results');
     const carousel = section.querySelector('.project-carousel');
+    if (!input || !status || !results || !carousel) return;
     const itemLabel = section.dataset.sectionSearch;
     const entries = new Map();
 
@@ -18,7 +21,8 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
         const description = card.querySelector('.project-description')?.textContent.trim() || '';
         entries.set(href, { title, description });
     });
-    section.querySelector('.section-search-extra').content.querySelectorAll('a[href]').forEach((link) => {
+    const extraLinks = section.querySelector('template.section-search-extra')?.content.querySelectorAll('a[href]') ?? [];
+    extraLinks.forEach((link) => {
         const href = new URL(link.getAttribute('href'), document.baseURI).href;
         if (!entries.has(href)) {
             entries.set(href, { title: link.textContent.trim(), description: '' });
