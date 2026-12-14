@@ -114,12 +114,14 @@ content="Nguyễn Trí Đức">
   body.homepage .hero .hero-text .hero-subtitle{margin:0 auto 14px;color:#d6cbbb;font-size:.87rem;line-height:1.55;max-width:31ch;text-shadow:none}
   body.homepage .hero .hero-actions{display:none}
   .home-mobile-actions{display:grid;gap:8px}
-  .home-mobile-actions a{display:grid;grid-template-columns:23px 1fr 21px;align-items:center;min-height:46px;gap:6px;padding:8px 12px;border:1px solid #a785406e;border-radius:999px;background:linear-gradient(110deg,#22201a,#11100e);color:#f4efe3;text-decoration:none;font-size:.9rem;font-weight:700;line-height:1.2}
-  .home-mobile-actions a[href="#contact"]{background:linear-gradient(100deg,#181818,#050505);border-color:#d4af37;color:#f4efe3}
-  .home-mobile-actions a[href^="https://zalo.me/"]{background:linear-gradient(110deg,#d4af37,#b8882c);border-color:#d4af37;color:#111}
-  .home-mobile-actions a[href^="tel:"]{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),linear-gradient(100deg,#34c759,#248a3d);border-color:#25a244;color:#fff}
-  .home-mobile-actions a[href="#projects"]{background:linear-gradient(100deg,#fff,#e8e8e8);border-color:#fff;color:#111}
-  .home-mobile-actions a[href="#news"]{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),linear-gradient(100deg,#3191ff,#1877f2);border-color:#1877f2;color:#fff}
+  .home-mobile-actions a{display:grid;grid-template-columns:23px 1fr 21px;align-items:center;min-height:46px;gap:6px;padding:8px 12px;border:1px solid #a785406e;border-radius:999px;background:linear-gradient(110deg,#22201a,#11100e);--home-bio-ink:#f4efe3;text-decoration:none;font-size:.9rem;font-weight:700;line-height:1.2}
+  .home-mobile-actions a[href="#contact"]{background:linear-gradient(100deg,#181818,#050505);border-color:#d4af37;--home-bio-ink:#f4efe3}
+  .home-mobile-actions a[href^="https://zalo.me/"]{background:linear-gradient(110deg,#d4af37,#b8882c);border-color:#d4af37;--home-bio-ink:#111}
+  .home-mobile-actions a[href^="tel:"]{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),linear-gradient(100deg,#34c759,#248a3d);border-color:#25a244;--home-bio-ink:#fff}
+  .home-mobile-actions a[href="#projects"]{background:linear-gradient(100deg,#fff,#e8e8e8);border-color:#fff;--home-bio-ink:#111}
+  .home-mobile-actions a[href="#news"]{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.34)),linear-gradient(100deg,#3191ff,#1877f2);border-color:#1877f2;--home-bio-ink:#fff}
+  /* Match the Bio ink without the site-wide generic link color. */
+  body.homepage .hero .home-mobile-actions a[href]{color:var(--home-bio-ink,#f4efe3)!important}
   .home-mobile-actions a[href="#projects"]:focus-visible{outline-color:#171717}
   .home-mobile-actions a :last-child{font-size:1.25rem}
   .home-mobile-actions a:focus-visible{outline:2px solid #ffe3a0;outline-offset:-3px}
