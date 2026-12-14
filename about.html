@@ -75,7 +75,10 @@
   body.about-personal #about.section{padding:clamp(14px,4vw,24px) 0!important;scroll-margin-top:72px}
   body.about-personal #about>.container{padding-inline:12px;min-width:0}
   body.about-personal #about #profile-title{font-size:clamp(1.3rem,5.4vw,1.6rem)!important;line-height:1.15!important;margin:0 0 9px!important}
-  body.about-personal #about .about-layout,body.about-personal #about>.container>#quang-cao{display:none!important}
+  body.about-personal #about .about-layout{display:none!important}
+  body.about-personal #about #quang-cao{width:100%;max-width:460px;margin-inline:auto;padding:12px;scroll-margin-top:84px}
+  body.about-personal #about #quang-cao-title{font-size:1.05rem!important;line-height:1.35}
+  body.about-personal #about #quang-cao p{margin:0;line-height:1.5}
   body.about-personal #about .about-mobile-profile {
     box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;
     width:100%;max-width:460px;min-width:0;margin:0 auto;padding:12px;
@@ -101,10 +104,6 @@
     font-size:.73rem!important;line-height:1.28;white-space:normal;text-align:center;border-radius:9px;text-decoration:none;
   }
   body.about-personal #about .about-mobile-projects{border:1px solid #95763d;color:#f2d895;background:#17130e}
-  body.about-personal #about .about-mobile-disclosure{font-size:.74rem;line-height:1.4}
-  body.about-personal #about .about-mobile-disclosure summary{cursor:pointer;color:#e8ca84;padding:4px 1px}
-  body.about-personal #about .about-mobile-disclosure p{margin:4px 0!important;font-size:.75rem!important}
-  body.about-personal #about .about-mobile-disclosure a{color:#e8ca84}
 }
 </style>
 </head>
@@ -143,11 +142,6 @@
                         <a href="/contact.html" class="btn btn-gold">Liên hệ em Đức</a>
                         <a href="/#projects" class="about-mobile-projects">Xem dự án</a>
                     </nav>
-                    <details class="about-mobile-disclosure">
-                        <summary>Công khai quảng cáo và tiếp thị</summary>
-                        <p>Website có thể đăng quảng cáo, giới thiệu dự án hoặc liên kết tiếp thị. Khi có tài trợ hoặc quyền lợi tiếp thị, Trí Đức Realty sẽ công khai ngay tại nội dung hoặc liên kết liên quan.</p>
-                        <a href="/terms-of-use.html">Xem điều khoản sử dụng</a>
-                    </details>
                 </div>
                 <div class="row align-items-center gy-4 about-layout">
                     <div class="col-md-4 text-center">
@@ -190,7 +184,7 @@
                 <section id="quang-cao" class="site-info-panel mt-4" aria-labelledby="quang-cao-title">
                     <div class="about-copy">
                         <h2 id="quang-cao-title" class="title mb-2 text-start">Công khai quảng cáo và tiếp thị</h2>
-                        <p>Website có thể đăng quảng cáo, giới thiệu dự án hoặc liên kết tiếp thị. Khi có tài trợ hoặc quyền lợi tiếp thị, Trí Đức Realty sẽ công khai ngay tại nội dung hoặc liên kết liên quan.</p>
+                        <p>Em Đức ghi rõ ngay trong bài hoặc cạnh liên kết nếu nội dung là quảng cáo, được tài trợ hoặc có thể mang lại hoa hồng tiếp thị cho em.</p>
                         <div class="mt-3">
                             <a class="btn btn-gold" href="/terms-of-use.html">Xem điều khoản sử dụng</a>
                         </div>
@@ -200,18 +194,5 @@
         </section>
     </main>
     <div data-include="/shared/footer.html"></div>
-<script>
-    (() => {
-        const reveal = () => {
-            if (location.hash !== '#quang-cao' || !matchMedia('(max-width:767.98px)').matches) return;
-            const d = document.querySelector('.about-mobile-disclosure');
-            if (!d) return;
-            d.open = true;
-            requestAnimationFrame(() => d.scrollIntoView({block:'center'}));
-        };
-        window.addEventListener('load', reveal);
-        window.addEventListener('hashchange', reveal);
-    })();
-    </script>
 </body>
 </html>
