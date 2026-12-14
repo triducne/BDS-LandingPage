@@ -85,25 +85,8 @@
     border:1px solid #a7844a6b;border-radius:16px;background:#100e0d;color:#f4efe3;
     text-align:left;overflow-wrap:anywhere;
   }
-  body.about-personal #about .about-mobile-intro{display:grid;grid-template-columns:54px minmax(0,1fr);gap:9px;align-items:center}
-  body.about-personal #about .about-mobile-intro img{width:54px;height:54px;border-radius:50%;border:2px solid #d4af37;object-fit:cover;object-position:center 28%}
   body.about-personal #about .about-mobile-profile p{margin:0!important;font-size:.84rem!important;line-height:1.44!important}
-  body.about-personal #about .about-mobile-profile p.about-mobile-trust{color:#d6cbbb;font-size:.75rem!important}
-  body.about-personal #about .about-mobile-profile .about-mobile-topics {
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;list-style:none!important;
-    margin:0!important;padding:0!important;text-align:center;
-  }
-  body.about-personal #about .about-mobile-topics li {
-    margin:0!important;min-width:0;padding:5px 3px!important;border:1px solid #705b3699;border-radius:8px;
-    color:#f0e2c3;font-size:.73rem!important;line-height:1.3!important;list-style:none!important;
-  }
-  body.about-personal #about .about-mobile-topics li::before{content:none!important}
-  body.about-personal #about .about-mobile-profile-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  body.about-personal #about .about-mobile-profile-links a {
-    display:grid;place-items:center;width:100%;min-width:0;min-height:37px;padding:4px;margin:0;
-    font-size:.73rem!important;line-height:1.28;white-space:normal;text-align:center;border-radius:9px;text-decoration:none;
-  }
-  body.about-personal #about .about-mobile-projects{border:1px solid #95763d;color:#f2d895;background:#17130e}
+  body.about-personal #about .about-mobile-projects{justify-self:start;display:inline-flex;align-items:center;min-height:36px;color:#f2d895}
 }
 </style>
 </head>
@@ -132,16 +115,8 @@
             <div class="container">
                 <h2 id="profile-title" class="title">Nguyễn Trí Đức</h2>
                 <div class="about-mobile-profile">
-                    <div class="about-mobile-intro">
-                        <img src="/images/avatar.jpg" width="54" height="54" alt="" decoding="async" loading="lazy">
-                        <p>Trí Đức Realty là website cá nhân của em Đức, chia sẻ tin thị trường và đồng hành cùng anh/chị khi chọn căn hộ ở Tây và Nam Sài Gòn.</p>
-                    </div>
-                    <ul class="about-mobile-topics" aria-label="Nội dung tư vấn"><li>Dòng tiền</li><li>Pháp lý dự án</li><li>Hạ tầng, kết nối</li><li>Theo dõi bàn giao</li></ul>
-                    <p class="about-mobile-trust">Tư vấn miễn phí. Website không nhận đặt cọc, thanh toán hay ký hợp đồng trực tuyến.</p>
-                    <nav class="about-mobile-profile-links" aria-label="Tìm hiểu thêm">
-                        <a href="/contact.html" class="btn btn-gold">Liên hệ em Đức</a>
-                        <a href="/#projects" class="about-mobile-projects">Xem dự án</a>
-                    </nav>
+                    <p>Khi chọn căn hộ, em cùng anh/chị so sánh thời gian đi làm, tiện ích cần dùng và tổng chi phí dự kiến trước khi quyết định.</p>
+                    <a href="/#projects" class="about-mobile-projects">Xem dự án nổi bật</a>
                 </div>
                 <div class="row align-items-center gy-4 about-layout">
                     <div class="col-md-4 text-center">
