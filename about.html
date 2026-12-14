@@ -52,6 +52,22 @@ body.about-personal main.about-single {
   .about-single .about-card {padding:12px;gap:6px}
   .about-single .about-chips {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Keep this one card compact despite global homepage typography and list rules. */
+body.about-personal main.about-single .about-card p.about-line {font-size:.84rem!important;line-height:1.35!important}
+body.about-personal main.about-single .about-card p.about-text {font-size:clamp(.86rem,2.4vw,.98rem)!important;line-height:1.5!important}
+body.about-personal main.about-single .about-card p.about-trust {font-size:.75rem!important;line-height:1.45!important}
+body.about-personal main.about-single .about-card .about-disclose p {font-size:.74rem!important;line-height:1.5!important}
+body.about-personal main.about-single .about-card .about-chips {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;
+  padding:0!important;list-style:none!important;
+}
+body.about-personal main.about-single .about-card .about-chips li {
+  font-size:.75rem!important;line-height:1.3!important;padding:6px 3px!important;list-style:none!important;
+}
+body.about-personal main.about-single .about-card .about-chips li::before {content:none!important}
+@media(max-width:575.98px){
+  body.about-personal main.about-single .about-card .about-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body class="homepage about-personal">
