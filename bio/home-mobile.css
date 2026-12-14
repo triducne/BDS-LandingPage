@@ -454,7 +454,6 @@ body.homepage > .home-bio-mobile[hidden] {
     width:100%;
 }
 body.homepage > .hero.home-bio {display:none !important;}
-body.homepage:not(.home-mobile-nav-visible) > .navbar,
 body.homepage:not(.home-mobile-nav-visible) .floating {
     visibility:hidden;
     pointer-events:none;
@@ -478,6 +477,7 @@ body.homepage > .home-bio-mobile[hidden] {
     min-inline-size:0;
     grid-template-columns:minmax(0,1fr);
     overflow-x:clip;
+    padding-block-start:calc(72px + env(safe-area-inset-top, 0px));
 }
 body.homepage > .home-bio-mobile .bio-card {
     inline-size:100%;
