@@ -185,6 +185,57 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
   .home-bio .home-bio-card{gap:10px;padding-block:12px}
   .home-bio .home-bio-avatar{width:76px;height:76px;margin-bottom:5px}
 }
+/* Phone only: the Bio card fills the first screen and keeps all four shortcuts reachable. */
+@media(max-width:767.98px){
+    body.homepage > .hero.home-bio{
+        --home-mobile-top:72px;
+        --home-mobile-bottom:max(12px,env(safe-area-inset-bottom,0px));
+        padding:var(--home-mobile-top) 12px var(--home-mobile-bottom)!important;
+        align-items:stretch;
+    }
+    .home-bio .home-bio-card{
+        gap:clamp(10px,2svh,18px);
+        align-content:center;
+        min-height:calc(100vh - var(--home-mobile-top) - var(--home-mobile-bottom));
+        min-height:calc(100svh - var(--home-mobile-top) - var(--home-mobile-bottom));
+        max-width:460px;
+        padding:clamp(14px,3svh,26px) clamp(11px,4vw,18px);
+        border-radius:23px;
+    }
+    .home-bio .home-bio-avatar{width:clamp(80px,24vw,110px);height:clamp(80px,24vw,110px)}
+    body.homepage .hero.home-bio h1.home-bio-name{font-size:clamp(1.85rem,7.4vw,2.35rem)!important}
+    body.homepage .hero.home-bio p.home-bio-role{font-size:.76rem}
+    body.homepage .hero.home-bio p.home-bio-intro{font-size:.84rem;max-width:34ch}
+    .home-bio .home-bio-contacts{grid-template-columns:minmax(0,1fr);gap:7px}
+    body.homepage .hero.home-bio a.home-bio-pill[href]{min-height:45px;font-size:.85rem}
+    .home-bio .home-bio-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0;border:0;background:none}
+    body.homepage .hero.home-bio .home-bio-links a[href]{
+        grid-template-columns:18px minmax(0,1fr);
+        justify-items:start;align-items:center;align-content:center;gap:7px;
+        min-height:46px;padding:7px 8px;border-radius:12px;text-align:left;
+        color:var(--tile-ink,#f4efe3)!important;background:var(--tile-bg,#201b14);
+        border-color:var(--tile-border,#d4af3773);font-size:.79rem;
+    }
+    body.homepage .hero.home-bio .home-bio-links a[href] i{color:var(--tile-icon,#f4d06f);font-size:.94rem;text-align:center}
+    body.homepage .hero.home-bio .home-bio-links a[href="#projects"]{
+        --tile-bg:linear-gradient(100deg,#fff,#e8e8e8);--tile-ink:#111;--tile-icon:#302519;--tile-border:#fff
+    }
+    body.homepage .hero.home-bio .home-bio-links a[href="#news"]{
+        --tile-bg:linear-gradient(#0004,#0004),linear-gradient(100deg,#3191ff,#1877f2);--tile-ink:#fff;--tile-icon:#fff;--tile-border:#1877f2
+    }
+    body.homepage .hero.home-bio .home-bio-links a[href="#contact"]{
+        --tile-bg:linear-gradient(100deg,#181818,#050505);--tile-ink:#f4d06f;--tile-border:#d4af37;
+        color:var(--tile-ink)!important;background:var(--tile-bg);border-color:var(--tile-border)
+    }
+    .home-bio .home-bio-links a[href="#projects"]:focus-visible{outline-color:#1a140d;outline-offset:-3px}
+}
+@media(max-width:767.98px) and (max-height:620px){
+    body.homepage > .hero.home-bio{--home-mobile-top:66px;--home-mobile-bottom:max(9px,env(safe-area-inset-bottom,0px))}
+    .home-bio .home-bio-card{gap:9px;padding-block:12px}
+    .home-bio .home-bio-avatar{width:73px;height:73px;margin-bottom:6px}
+    body.homepage .hero.home-bio p.home-bio-role{margin-bottom:5px}
+    body.homepage .hero.home-bio .home-bio-links a[href],body.homepage .hero.home-bio a.home-bio-pill[href]{min-height:44px}
+}
 </style></head>
 
 <body class="homepage">
