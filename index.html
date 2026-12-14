@@ -1072,11 +1072,14 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     const list = document.getElementById('home-project-results');
     if (!form || !select || !picker || !summary || !search || !list || !label || !status) return;
     const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
-    const projects = Array.from(select.options, option => ({ value: option.value, label: option.value ? option.textContent.trim() : 'Không chọn dự án' }));
-    const sync = () => { label.textContent = select.value ? select.selectedOptions[0].textContent.trim() : 'Dự án quan tâm'; };
+    const guidanceLabel = 'Cần tư vấn chọn dự án';
+    let wantsGuidance = false;
+    const projects = Array.from(select.options, option => ({ value: option.value, label: option.value ? option.textContent.trim() : guidanceLabel }));
+    const sync = () => { label.textContent = select.value ? select.selectedOptions[0].textContent.trim() : wantsGuidance ? guidanceLabel : 'Dự án quan tâm'; };
     const close = focus => { picker.open = false; if (focus) summary.focus(); };
     let matches = [];
     function choose(project) {
+        wantsGuidance = !project.value;
         select.value = project.value;
         select.dispatchEvent(new Event('change', { bubbles:true }));
         close(true);
@@ -1084,7 +1087,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     function render() {
         const q = normalize(search.value);
         const words = q ? q.split(' ') : [];
-        matches = projects.filter(p => !q || (p.value && words.every(word => normalize(p.label).includes(word))));
+        matches = projects.filter(p => !q || words.every(word => normalize(p.label).includes(word)));
         list.replaceChildren();
         for (const project of matches) {
             // An input button preserves the form's existing submit-button lookup.
@@ -1123,7 +1126,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
         if (picker.open && !picker.contains(event.target)) close(false);
     });
     select.addEventListener('change', sync);
-    form.addEventListener('reset', () => { close(false); setTimeout(sync, 0); });
+    form.addEventListener('reset', () => { wantsGuidance = false; close(false); setTimeout(sync, 0); });
     sync();
     select.hidden = true;
     picker.hidden = false;
