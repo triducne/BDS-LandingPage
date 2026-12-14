@@ -488,3 +488,17 @@ body.homepage > .home-bio-mobile .bio-card > * {min-inline-size:0;max-inline-siz
 body.homepage > .home-bio-mobile .link {grid-template-columns:26px minmax(0,1fr) 22px;min-inline-size:0}
 body.homepage > .home-bio-mobile :is(.link-label,.intro,.role,.profile h1) {min-inline-size:0;overflow-wrap:anywhere}
 }
+
+/* Give the homepage opening its own look while keeping the separate Bio page unchanged. */
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    body.homepage > .home-bio-mobile .bio-card {
+        border-radius:19px;
+        background:radial-gradient(ellipse at 50% 0%,#392a16 0%,#17120b 40%,#090807 76%);
+    }
+    body.homepage > .home-bio-mobile .home-market-label {
+        display:inline-block; margin:0 auto 8px; padding:5px 10px;
+        border:1px solid #a581486c; border-radius:999px; color:#f0ce7b;
+        font:600 .69rem/1.25 'Be Vietnam Pro',sans-serif; text-transform:none; letter-spacing:.02em;
+    }
+    body.homepage > .home-bio-mobile .profile {min-height:0}
+}
