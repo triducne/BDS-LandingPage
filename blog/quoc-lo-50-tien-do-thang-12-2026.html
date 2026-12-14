@@ -66,6 +66,17 @@ body.blog-article .article-lead .article-kicker{margin:0 0 .6rem;color:#f4d06f;f
 body.blog-article .article-lead .hero-lcp{transform:none!important;animation:none!important}
 body.blog-article .article-lead.ql50-hero{background:#151c18!important}
 body.blog-article .article-lead.ql50-hero > .hero-lcp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center;pointer-events:none}
+body.blog-article .hero.ql50-hero .hero-copy{display:grid;justify-items:center;gap:8px}
+body.blog-article .hero.ql50-hero .ql50-hook{margin:0;color:#fff4d5;font-size:clamp(.9rem,2.6vw,1.18rem);font-weight:700;line-height:1.3;text-shadow:0 1px 5px #000,0 0 14px #000}
+body.blog-article .hero.ql50-hero #blog-title{margin:0;text-shadow:0 2px 7px #000}
+body.blog-article .hero.ql50-hero .hero-actions{margin:0}
+body.blog-article .ql50-hero + #article{margin-top:0;padding-top:clamp(12px,2.3vw,24px);scroll-margin-top:80px}
+body.blog-article .ql50-hero + #article .news-main{margin-top:0;padding-top:clamp(14px,2.4vw,24px)}
+body.blog-article .ql50-hero + #article .article-meta{margin-top:0;margin-bottom:10px}
+@media (max-width:576px){
+  body.blog-article .hero.ql50-hero .hero-copy{gap:7px}
+  body.blog-article .hero.ql50-hero .hero-btn{padding-block:9px!important}
+}
 body.blog-article article.news-main{width:100%;max-width:860px;margin-inline:auto;padding:clamp(14px,4vw,35px)}
 body.blog-article article.news-main h2{margin-top:1.7rem;font-size:clamp(21px,3vw,26px);line-height:1.32;text-transform:none}
 body.blog-article article.news-main :is(p,li){line-height:1.73}
@@ -101,7 +112,8 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
     <img class="hero-lcp" src="/images/news/quoc-lo-50-card-aerial.webp" alt="" aria-hidden="true" width="1080" height="720" loading="eager" fetchpriority="high" decoding="async">
     
     <div class="hero-content"><div class="hero-copy">
-      <h1 class="hero-title" id="blog-title">Quốc lộ 50 mở rộng: Bình Chánh cũ đang chờ gì trước mốc cuối tháng 12?</h1>
+      <p class="ql50-hook">Cuối tháng 12: hoàn thành hay thông xe?</p>
+      <h1 class="hero-title" id="blog-title">Quốc lộ 50 mở rộng qua Bình Chánh</h1>
       <div class="hero-actions"><a href="#article" class="btn btn-gold hero-btn">ĐỌC BÀI VIẾT</a></div>
     </div></div>
   </section>
