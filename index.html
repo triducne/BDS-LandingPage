@@ -89,9 +89,11 @@ content="Nguyễn Trí Đức">
 
 <!-- Mobile homepage only: use the Bio card's portrait, dark surface and gold accents. -->
 <style>
-.home-mobile-profile,.home-mobile-actions{display:none}
+.home-mobile-profile,.home-mobile-actions,.home-mobile-intro{display:none}
 .home-desktop-banner{display:contents}
 @media(max-width:991.98px){
+  .home-desktop-intro{display:none}
+  .home-mobile-intro{display:inline}
   body.homepage .navbar .navbar-logo{width:auto;max-width:145px;height:38px;object-fit:contain}
   body.homepage .navbar .navbar-toggler{min-width:44px;min-height:44px}
   body.homepage .hero{
@@ -211,7 +213,7 @@ aria-label="Toggle navigation">
 
 <h1>BẤT ĐỘNG SẢN TÂY & NAM SÀI GÒN</h1>
 
-<p class="hero-subtitle">Em Đức chuyên tư vấn căn hộ khu Tây và Nam Sài Gòn, đồng hành cùng anh chị từ bước lựa chọn dự án đến khi nhận bàn giao nhà.</p>
+<p class="hero-subtitle"><span class="home-desktop-intro">Khám phá các dự án nổi bật và những thay đổi về hạ tầng trước khi chọn nhà.</span><span class="home-mobile-intro">Em Đức chuyên tư vấn căn hộ khu Tây và Nam Sài Gòn, đồng hành cùng anh chị từ bước lựa chọn dự án đến khi nhận bàn giao nhà.</span></p>
 
 
 <nav class="home-mobile-actions" aria-label="Liên hệ và khám phá">
