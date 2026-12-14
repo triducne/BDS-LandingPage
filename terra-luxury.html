@@ -20,43 +20,49 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=4">
 <link rel="stylesheet" href="/css/project.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/responsive.css?v=desktop-hero-712c7a7">
 <style>
-.terra-luxury .terra-media{width:100%;height:auto;display:block;border-radius:18px}
-.terra-luxury .terra-picture{margin:0;background:#141414;border-radius:18px;overflow:hidden;border:1px solid #d4af3740}
-.terra-luxury .terra-picture figcaption{padding:10px 14px;color:#e6decb;font-size:.87rem;line-height:1.45}
-.terra-luxury .terra-picture .terra-media{border-radius:0}
-.terra-luxury .terra-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.terra-luxury .terra-photo-grid figure{min-width:0}
-.terra-luxury .terra-photo-grid .terra-media{aspect-ratio:4/3;object-fit:cover}
-.terra-luxury .terra-real .terra-media{aspect-ratio:3/4;object-fit:contain;background:#111}
-.terra-luxury .terra-faq details{padding:14px 16px;margin:0 0 10px;border:1px solid #d4af3740;border-radius:14px;background:#111}
-.terra-luxury .terra-faq summary{cursor:pointer;font-weight:700;color:#f4d06f}
-.terra-luxury .terra-faq details p{margin:10px 0 0}
-.terra-luxury .terra-source{font-size:.9rem;color:#e0d7c6}
-.terra-luxury .terra-source summary{cursor:pointer;color:#f4d06f}
-.terra-luxury .terra-source ul{margin:10px 0 0}
-.terra-luxury .terra-bullets li + li{margin-top:.55rem}
-.terra-luxury .terra-label{color:#f4d06f;font-weight:700}
-.terra-luxury h2.title{overflow-wrap:anywhere}
-.terra-luxury #form{scroll-margin-top:clamp(76px,10vh,104px)}
-@media(max-width:575.98px){
-  .terra-luxury .terra-photo-grid{grid-template-columns:1fr}
-  .terra-luxury .terra-picture figcaption{padding:9px 11px}
-  .terra-luxury .hero .hero-lcp{object-position:45% center}
+.project-page.terra-luxury .hero{background:none!important;contain:layout style paint}
+body.project-page.terra-luxury .hero h1{white-space:normal!important}
+.project-page.terra-luxury .section.bg-light{border:1px solid rgba(212,175,55,.09);background-clip:border-box}
+@media(max-width:480px){
+  body.terra-luxury .hero-highlights .hero-quick .quick-card strong,
+  body.terra-luxury .hero-highlights .hero-quick .quick-card span{font-size:12px!important;line-height:1.3!important}
 }
+/* Match the horizontal gallery frame without cropping portrait photos or drawings. */
+.project-page.terra-luxury .terra-contain .carousel-img-main{object-fit:contain!important;background:transparent!important}
+.project-page.terra-luxury .carousel-img-blur{object-fit:cover}
+.project-page.terra-luxury .wincity-location-media img{object-fit:contain;background:#0d192a}
+.project-page.terra-luxury .terra-caption{margin-top:.65rem}
+.project-page.terra-luxury .terra-source summary{cursor:pointer;color:var(--gold)}
+.terra-luxury #form{scroll-margin-top:clamp(76px,10vh,104px)}
 </style>
 </head>
 <body class="project-page terra-luxury">
 <div data-include="shared/navbar.html"></div>
 
 <section class="hero project-hero" aria-labelledby="terra-title">
-  <img class="hero-lcp" src="/images/terra-luxury/hero.webp" alt="" aria-hidden="true" width="2000" height="854" loading="eager" fetchpriority="high">
-  <div class="hero-content"><div class="hero-copy">
-    <h1 class="hero-title" id="terra-title">TERRA LUXURY</h1>
-    <p class="hero-subtitle">Căn hộ của Khang Nam tại Khu dân cư 13E, xã Bình Hưng, gần trục Nguyễn Văn Linh.</p>
-    <div class="hero-actions"><a href="#form" class="btn btn-primary hero-btn">NHẬN BẢNG GIÁ TERRA LUXURY</a></div>
-  </div></div>
+    <img class="hero-lcp" src="/images/terra-luxury/hero.webp" alt="" aria-hidden="true" width="2000" height="854" loading="eager" fetchpriority="high">
+
+	<div class="hero-content">
+
+		<div class="hero-copy">
+
+			<h1 class="hero-title" id="terra-title">TERRA LUXURY</h1>
+
+			<p class="hero-subtitle">
+				Căn hộ của Khang Nam tại Khu dân cư 13E, xã Bình Hưng, gần trục Nguyễn Văn Linh.
+			</p>
+
+			<div class="hero-actions">
+				<a href="#form" class="btn btn-primary hero-btn">NHẬN BẢNG GIÁ MỚI NHẤT</a>
+			</div>
+
+		</div>
+
+	</div>
+
 </section>
 
 <section class="section bg-light hero-highlights" aria-label="Điểm nổi bật Terra Luxury"><div class="container"><div class="hero-quick">
@@ -68,84 +74,216 @@
   <div class="quick-card"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><div><strong>17898/SXD-PTĐT</strong><span>Văn bản đủ điều kiện bán</span></div></div>
 </div></div></section>
 
-<section id="overview" class="section"><div class="container">
-  <h2 class="title">TỔNG QUAN TERRA LUXURY</h2>
-  <div class="overview-stack">
-    <figure class="terra-picture"><img class="terra-media" src="/images/terra-luxury/exterior.webp" alt="Phối cảnh mặt đường và các tòa căn hộ Terra Luxury" width="1400" height="790" loading="lazy" decoding="async"><figcaption>Phối cảnh dự án từ bộ hình Terra Luxury, không phải ảnh công trình đã hoàn thành.</figcaption></figure>
-    <div class="info-box"><ul class="terra-bullets mb-0">
+<section id="overview" class="section">
+  <div class="container">
+    <h2 class="title">TỔNG QUAN DỰ ÁN TERRA LUXURY</h2>
+    <div class="overview-stack">
+  <figure class="overview-media mb-0"><img class="overview-img" src="/images/terra-luxury/exterior.webp" alt="Phối cảnh mặt đường và các tòa căn hộ Terra Luxury" width="1400" height="790" loading="lazy" decoding="async">
+  <figcaption class="section-note terra-caption">Phối cảnh Terra Luxury, không phải ảnh công trình đã hoàn thành.</figcaption></figure>
+  <div class="info-box"><h4 id="chu-dau-tu">Terra Luxury</h4><ul class="mt-3 mb-0">
       <li><strong>Tên thương mại:</strong> Terra Luxury. Hồ sơ pháp lý gọi là Chung cư B1, B2 (Terra Rosa).</li>
       <li><strong>Chủ đầu tư:</strong> Công ty Cổ phần Đầu tư Địa ốc Khang Nam.</li>
       <li><strong>Vị trí:</strong> Đường số 7, Khu dân cư 13E, xã Bình Hưng, TP.HCM (trước đây là xã Phong Phú, huyện Bình Chánh).</li>
       <li><strong>Diện tích đất dự án:</strong> 4.881,1 m² theo hồ sơ của Sở Xây dựng, không phải diện tích toàn Khu dân cư 13E.</li>
       <li><strong>Quy mô công bố:</strong> Hai tòa B1–B2, 20 tầng mỗi tòa, 342 căn hộ.</li>
     </ul></div>
+</div>
   </div>
-</div></section>
+</section>
 
-<section id="location" class="section bg-light location"><div class="container">
-  <h2 class="title">VỊ TRÍ VÀ KẾT NỐI</h2>
-  <div class="info-box"><h3>Đường số 7, Khu dân cư 13E</h3>
-    <p>Từ dự án có thể kết nối trục Nguyễn Văn Linh để di chuyển về khu Nam hoặc phía Tây TP.HCM. Khi đi xem thực tế, anh chị nên thử tuyến đường vào dự án đúng khung giờ đi làm và xem lối quay đầu.</p>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=Terra+Luxury+%C4%91%C6%B0%E1%BB%9Dng+s%E1%BB%91+7+Khu+d%C3%A2n+c%C6%B0+13E+B%C3%ACnh+H%C6%B0ng" class="btn btn-gold" target="_blank" rel="noopener noreferrer">Xem vị trí trên Google Maps</a>
+<section id="location" class="section bg-light location">
+  <div class="container">
+    <h2 class="title" id="vi-tri">VỊ TRÍ DỰ ÁN TERRA LUXURY</h2>
+    <div class="map-fullwidth mb-4"><div class="map-card"><iframe title="Bản đồ khu vực Terra Luxury, Đường số 7, Khu dân cư 13E" src="https://www.google.com/maps?q=%C4%90%C6%B0%E1%BB%9Dng%20s%E1%BB%91%207%2C%20Khu%20d%C3%A2n%20c%C6%B0%2013E%2C%20B%C3%ACnh%20H%C6%B0ng%2C%20TP.HCM&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+<div class="wincity-location mb-4">
+  <h3 class="title mb-4">Liên kết vùng Terra Luxury</h3>
+  <figure class="wincity-location-media mb-3"><a href="/images/terra-luxury/location-map.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" src="/images/terra-luxury/location-map.webp" width="858" height="672" alt="Sơ đồ minh họa vị trí Terra Luxury trong Khu dân cư 13E" class="img-fluid rounded-4 shadow-sm"></a><figcaption class="section-note terra-caption">Sơ đồ minh họa, không dùng để đo khoảng cách hoặc xác định ranh giới.</figcaption></figure>
+  <p>Từ dự án có thể kết nối trục Nguyễn Văn Linh để di chuyển về khu Nam hoặc phía Tây TP.HCM.</p>
+  <div class="location-tabs mb-4"><ul class="mb-0">
+    <li>Đường số 7, Khu dân cư 13E, xã Bình Hưng, TP.HCM.</li>
+    <li>Khi đi xem thực tế, nên thử tuyến đường vào dự án đúng khung giờ đi làm và xem lối quay đầu.</li>
+  </ul></div>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Terra+Luxury+%C4%91%C6%B0%E1%BB%9Dng+s%E1%BB%91+7+Khu+d%C3%A2n+c%C6%B0+13E+B%C3%ACnh+H%C6%B0ng" class="btn btn-gold" target="_blank" rel="noopener noreferrer">Xem vị trí trên Google Maps</a>
+</div>
   </div>
-</div></section>
+</section>
 
-<section id="amenities" class="section"><div class="container">
-  <h2 class="title">TIỆN ÍCH DỰ ÁN</h2>
-  <div class="terra-photo-grid">
-    <figure class="terra-picture"><img class="terra-media" src="/images/terra-luxury/gym.webp" alt="Phối cảnh phòng gym trong bộ tư liệu Terra Luxury" width="1000" height="563" loading="lazy" decoding="async"><figcaption>Phối cảnh phòng gym. Hình ảnh minh họa, không phải ảnh đã vận hành.</figcaption></figure>
-    <div class="info-box"><h3>Tiện ích theo giới thiệu dự án</h3><ul class="terra-bullets">
-      <li>Hồ bơi tầng thượng, gym và yoga.</li>
-      <li>Không gian cảnh quan, công viên, sân tennis và dịch vụ thương mại trong khu vực.</li>
-      <li>Khu để xe và điểm sạc xe điện theo giới thiệu của chủ đầu tư. Suất đỗ ô tô và mức phí cần xác nhận riêng.</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<section id="apartment" class="section bg-light"><div class="container">
-  <h2 class="title">MẶT BẰNG VÀ CĂN HỘ MẪU</h2>
-  <p class="section-note">Dự án giới thiệu các loại căn 2–3 phòng ngủ. Xem diện tích thông thủy và tiêu chuẩn bàn giao theo bản vẽ, phụ lục của từng mã căn.</p>
-  <div class="terra-photo-grid">
-    <figure class="terra-picture"><a href="/images/terra-luxury/a1-plan.webp" target="_blank" rel="noopener noreferrer" aria-label="Mở bản vẽ mặt bằng A1"><img class="terra-media" src="/images/terra-luxury/a1-plan.webp" alt="Bản vẽ bố trí mặt bằng căn A1 tại Terra Luxury" width="1500" height="1061" style="object-fit:contain;background:#fff" loading="lazy" decoding="async"></a><figcaption>Mặt bằng căn A1, 2 phòng ngủ. Bấm ảnh để xem rõ bản vẽ.</figcaption></figure>
-    <figure class="terra-picture"><img class="terra-media" src="/images/terra-luxury/show-apartment.webp" alt="Ảnh thực tế bên trong căn mẫu B2-02.1 tại Terra Luxury" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Ảnh thực tế căn mẫu B2-02.1. Tiêu chuẩn bàn giao theo phụ lục của từng căn.</figcaption></figure>
-  </div>
-</div></section>
-
-<section id="price" class="section"><div class="container">
-  <h2 class="title">GIÁ BÁN THAM KHẢO</h2>
-  <div class="info-box">
-    <h3>Từ 45 triệu đồng/m² tại thời điểm ra mắt</h3>
-    <p>Mức giá được công bố tại đợt giới thiệu tháng 11/2026, không phải bảng giá hiện hành hay báo giá cho mọi căn. Để so sánh, anh chị nên dùng giá tổng của đúng mã căn và diện tích thông thủy; kiểm tra VAT, phí bảo trì và chiết khấu đi kèm.</p>
-    <a href="#form" class="btn btn-gold">Nhận bảng giá theo mã căn</a>
-  </div>
-</div></section>
-
-<section id="payment" class="section bg-light"><div class="container">
-  <h2 class="title">PHƯƠNG ÁN THANH TOÁN</h2>
-  <div class="row g-3">
-    <div class="col-md-6"><div class="info-box h-100"><h3>Thanh toán theo tiến độ</h3>
-      <p>Tài liệu giới thiệu có phương án thanh toán 15% khi ký hợp đồng và chia nhỏ các đợt sau. Lịch chuẩn và lịch có hỗ trợ tài chính khác nhau; cần xác nhận lịch chính thức cho căn dự định mua.</p></div></div>
-    <div class="col-md-6"><div class="info-box h-100"><h3>Phương án hỗ trợ tài chính</h3>
-      <p>Trong phương án hỗ trợ được giới thiệu, vốn tự có lên 30% sau 6 tháng, phần hỗ trợ tối đa 70%. Khang Nam từng công bố gói tham khảo 4,5%/năm trong 4 năm. Mức áp dụng, ngày bắt đầu tính lãi, phí và các điều kiện phải kiểm tra bằng văn bản trước khi chọn.</p></div></div>
-  </div>
-</div></section>
-
-<section id="schedule" class="section"><div class="container">
-  <h2 class="title">HÌNH ẢNH THI CÔNG THỰC TẾ</h2>
-  <div class="terra-photo-grid terra-real">
-    <figure class="terra-picture"><img class="terra-media" src="/images/terra-luxury/construction.webp" alt="Ảnh tư liệu công trường Terra Luxury: kết cấu và cần cẩu" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Ảnh công trường trong bộ tư liệu tháng 11/2026. Đây không phải ảnh chụp tại thời điểm hiện tại.</figcaption></figure>
-    <div class="info-box"><h3>Mốc bàn giao</h3>
-      <p>Tài liệu phương thức thanh toán cung cấp dự kiến quý II/2027. Đây là mốc dự kiến, không thay cho ngày bàn giao ghi trong hợp đồng mua bán. Anh chị nên đối chiếu bản cập nhật của chủ đầu tư và hợp đồng của đúng mã căn.</p>
-      <p class="mb-0">Nếu đang đi xem nhà, nên hỏi thêm thời điểm nghiệm thu, điều kiện nhận nhà và khoản phải thanh toán tại đợt bàn giao.</p>
+<section id="amenities" class="section">
+  <div class="container">
+    <h2 class="title" id="tien-ich">TIỆN ÍCH NỔI BẬT TERRA LUXURY</h2>
+    <div class="amenities-tabs mb-4" aria-label="Nhóm tiện ích">
+  <button type="button" class="amenities-tab active" data-target="amenity-internal" aria-controls="amenity-internal" aria-pressed="true">Tiện ích nội khu</button>
+  <button type="button" class="amenities-tab" data-target="amenity-external" aria-controls="amenity-external" aria-pressed="false">Tiện ích ngoại khu</button>
+</div>
+<div class="row g-4 mb-4 amenity-panels">
+  <div class="col-md-6 amenity-panel active" id="amenity-internal"><div class="info-box amenity-card"><h4>TIỆN ÍCH NỘI KHU</h4><ul class="mt-3"><li>Hồ bơi tầng thượng, phòng gym và yoga theo giới thiệu dự án.</li><li>Khu để xe và điểm sạc xe điện theo giới thiệu của chủ đầu tư. Suất đỗ ô tô và mức phí cần xác nhận riêng.</li></ul></div></div>
+  <div class="col-md-6 amenity-panel" id="amenity-external"><div class="info-box amenity-card"><h4>TIỆN ÍCH XUNG QUANH</h4><ul class="mt-3"><li>Không gian cảnh quan, công viên, sân tennis và dịch vụ thương mại trong khu vực.</li></ul></div></div>
+</div>
+<div id="amenitiesCarousel" class="carousel slide ">
+  <div class="carousel-inner rounded-4 shadow">
+    <div class="carousel-item active">
+      <div class="carousel-img-container">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/pool-render.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/pool-render.webp" class="carousel-img-main" alt="Phối cảnh khu hồ bơi, trích bộ hình Terra Luxury" width="1600" height="1067">
+</div>
+      <div class="carousel-caption"><h4>HỒ BƠI</h4><p>Phối cảnh minh họa theo tài liệu dự án.</p></div>
+    </div>
+    <div class="carousel-item">
+      <div class="carousel-img-container">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/gym.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/gym.webp" class="carousel-img-main" alt="Phối cảnh phòng gym Terra Luxury" width="1000" height="563">
+</div>
+      <div class="carousel-caption"><h4>PHÒNG GYM</h4><p>Phối cảnh minh họa, chưa phải ảnh vận hành.</p></div>
+    </div>
+    <div class="carousel-item">
+      <div class="carousel-img-container">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/retail-render.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/retail-render.webp" class="carousel-img-main" alt="Phối cảnh không gian thương mại trong bộ tư liệu Terra Luxury" width="1600" height="1000">
+</div>
+      <div class="carousel-caption"><h4>KHÔNG GIAN THƯƠNG MẠI</h4><p>Phối cảnh minh họa.</p></div>
     </div>
   </div>
-</div></section>
+  <button class="carousel-control-prev" type="button" data-bs-target="#amenitiesCarousel" data-bs-slide="prev" aria-label="Ảnh trước"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#amenitiesCarousel" data-bs-slide="next" aria-label="Ảnh sau"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+  <div class="carousel-tracker mt-3"><div class="carousel-progress-bar-track" id="amenitiesCarousel-progress-track"><div class="carousel-progress-bar-fill" id="amenitiesCarousel-progress"></div></div><div class="carousel-counter mt-2 text-center" id="amenitiesCarousel-counter">1 / 3</div></div>
+</div>
+  </div>
+</section>
 
-<section id="legal" class="section bg-light"><div class="container">
-  <h2 class="title">PHÁP LÝ TERRA LUXURY</h2>
-  <div class="info-box"><h3>Chung cư B1, B2 (Terra Rosa)</h3>
+<section id="plan" class="section plan">
+  <div class="container">
+    <h2 class="title" id="mat-bang">MẶT BẰNG TERRA LUXURY</h2>
+    <div id="planCarousel" class="carousel slide ">
+  <div class="carousel-inner rounded-4 shadow">
+    <div class="carousel-item active">
+      <div class="carousel-img-container terra-contain">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/a1-plan.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/a1-plan.webp" class="carousel-img-main" alt="Bản vẽ mặt bằng căn A1, hai phòng ngủ" width="1500" height="1061">
+</div>
+      
+    </div>
+    <div class="carousel-item">
+      <div class="carousel-img-container terra-contain">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/c1-plan.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/c1-plan.webp" class="carousel-img-main" alt="Bản vẽ mặt bằng căn C1 tại Terra Luxury" width="1800" height="1273">
+</div>
+      
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#planCarousel" data-bs-slide="prev" aria-label="Ảnh trước"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#planCarousel" data-bs-slide="next" aria-label="Ảnh sau"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+  <div class="carousel-tracker mt-3"><div class="carousel-progress-bar-track" id="planCarousel-progress-track"><div class="carousel-progress-bar-fill" id="planCarousel-progress"></div></div><div class="carousel-counter mt-2 text-center" id="planCarousel-counter">1 / 2</div></div>
+</div><p class="section-note mt-3 mb-0">Mở bản vẽ: <a href="/images/terra-luxury/a1-plan.webp" target="_blank" rel="noopener noreferrer">Căn A1</a> · <a href="/images/terra-luxury/c1-plan.webp" target="_blank" rel="noopener noreferrer">Căn C1</a></p>
+<p class="section-note mt-3">Dự án giới thiệu căn 2–3 phòng ngủ. Đối chiếu diện tích thông thủy và tiêu chuẩn bàn giao theo bản vẽ và phụ lục của từng mã căn.</p>
+  </div>
+</section>
+
+<section id="apartment" class="section bg-light">
+  <div class="container">
+    <h2 class="title">CĂN HỘ MẪU TERRA LUXURY</h2>
+    <div id="apartmentCarousel" class="carousel slide ">
+  <div class="carousel-inner rounded-4 shadow">
+    <div class="carousel-item active">
+      <div class="carousel-img-container terra-contain">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/show-apartment-b2-021.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/show-apartment-b2-021.webp" class="carousel-img-main" alt="Hai góc nhìn thực tế bên trong căn mẫu B2-02.1" width="1600" height="900">
+</div>
+      <div class="carousel-caption"><h4>CĂN MẪU B2-02.1</h4><p>Hai góc ảnh thực tế.</p></div>
+    </div>
+    <div class="carousel-item">
+      <div class="carousel-img-container terra-contain">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/show-apartment-b2-029.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/show-apartment-b2-029.webp" class="carousel-img-main" alt="Góc nhìn cửa sổ và khu bếp trong căn mẫu B2-02.9" width="1600" height="900">
+</div>
+      <div class="carousel-caption"><h4>CĂN MẪU B2-02.9</h4><p>Hai góc ảnh thực tế.</p></div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#apartmentCarousel" data-bs-slide="prev" aria-label="Ảnh trước"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#apartmentCarousel" data-bs-slide="next" aria-label="Ảnh sau"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+  <div class="carousel-tracker mt-3"><div class="carousel-progress-bar-track" id="apartmentCarousel-progress-track"><div class="carousel-progress-bar-fill" id="apartmentCarousel-progress"></div></div><div class="carousel-counter mt-2 text-center" id="apartmentCarousel-counter">1 / 2</div></div>
+</div>
+<p class="section-note mt-3">Ảnh căn mẫu không thay cho danh mục vật liệu và thiết bị theo phụ lục hợp đồng.</p>
+  </div>
+</section>
+
+<div id="price"></div>
+<section id="payment" class="section">
+  <div class="container">
+    <h2 class="title" id="bang-gia">BẢNG GIÁ TERRA LUXURY</h2>
+    <p class="section-note project-payment-note">Giá ra mắt tháng 11/2026 từ <strong>45 triệu đồng/m²</strong>. Mức này không phải bảng giá hiện hành hay báo giá cho mọi căn. <a href="/terms-of-use.html">Điều khoản sử dụng</a>.</p>
+<div class="spec-selector mb-3" role="group" aria-label="Bảng giá Terra Luxury">
+  <div class="spec-left">
+    <button type="button" class="spec-dropdown-toggle" aria-expanded="false" aria-controls="terra-layout-menu"><span>Chọn layout căn hộ</span><span class="spec-dropdown-arrow" aria-hidden="true">▾</span></button>
+    <div class="spec-layout-menu" id="terra-layout-menu" hidden><div class="spec-layout-scroll">
+      <button type="button" class="spec-layout-btn" data-label="2 phòng ngủ" data-price="Liên hệ để đối chiếu giá đúng mã căn">2 phòng ngủ</button>
+      <button type="button" class="spec-layout-btn" data-label="3 phòng ngủ" data-price="Liên hệ để đối chiếu giá đúng mã căn">3 phòng ngủ</button>
+    </div></div>
+  </div>
+  <div class="spec-result-card" style="display:none;" aria-live="polite">
+    <div class="spec-result-label">Giá theo mã căn</div><div class="spec-result-title">Chọn layout để xem thông tin</div><div class="spec-result-size"></div>
+  </div>
+</div>
+<p class="section-note">Khi so sánh, anh chị nên dùng giá tổng của đúng mã căn và diện tích thông thủy; kiểm tra VAT, phí bảo trì và chiết khấu đi kèm.</p>
+<h2 class="title" id="thanh-toan">CHÍNH SÁCH THANH TOÁN TERRA LUXURY</h2>
+<div class="payment-frame">
+  <div class="payment-tabs" role="group" aria-label="Chọn phương án thanh toán">
+    <button type="button" class="tab-btn active" data-target="terra-chuan" aria-controls="terra-chuan" aria-pressed="true">Theo tiến độ</button>
+    <button type="button" class="tab-btn" data-target="terra-vay" aria-controls="terra-vay" aria-pressed="false">Hỗ trợ tài chính</button>
+  </div>
+  <div class="payment-content"><div id="terra-chuan" class="pay-panel active"><div class="card-head"><h4>Thanh toán theo tiến độ</h4></div><ul><li>Tài liệu giới thiệu có phương án thanh toán 15% khi ký hợp đồng và chia nhỏ các đợt sau. Lịch chuẩn và lịch có hỗ trợ tài chính khác nhau; cần xác nhận lịch chính thức cho căn dự định mua.</li></ul></div>
+<div id="terra-vay" class="pay-panel"><div class="card-head"><h4>Phương án hỗ trợ tài chính</h4></div><ul><li>Trong phương án hỗ trợ được giới thiệu, vốn tự có lên 30% sau 6 tháng, phần hỗ trợ tối đa 70%. Khang Nam từng công bố gói tham khảo 4,5%/năm trong 4 năm. Mức áp dụng, ngày bắt đầu tính lãi, phí và các điều kiện phải kiểm tra bằng văn bản trước khi chọn.</li></ul></div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="section cta-repeat bg-light py-5">
+  <div class="container text-center">
+    <h3 class="title mb-3">Nhận thông tin Terra Luxury</h3>
+    <p class="section-note mb-4">Anh/chị có thể hỏi về bảng giá, phương án thanh toán hoặc lịch tham quan nhà mẫu.</p>
+    <a href="#form" class="btn btn-gold btn-lg">Gửi yêu cầu tư vấn</a>
+  </div>
+</section>
+
+<section id="schedule" class="section">
+  <div class="container">
+    <h2 class="title" id="tien-do">TIẾN ĐỘ BÀN GIAO TERRA LUXURY</h2>
+    <div class="legal-schedule card-dark">
+  <div class="schedule-grid">
+    <div class="schedule-card"><div class="schedule-date">Tháng 11/2026</div><div class="schedule-description">Ảnh thi công thực tế trong bộ tư liệu dự án, không phải ảnh chụp tại thời điểm hiện tại.</div></div>
+    <div class="schedule-card"><div class="schedule-date">Dự kiến Q2/2027</div><div class="schedule-description">Theo tài liệu phương thức thanh toán; xác nhận lại với chủ đầu tư và đối chiếu hợp đồng của đúng mã căn.</div></div>
+  </div>
+  <div id="scheduleCarousel" class="carousel slide mt-4">
+  <div class="carousel-inner rounded-4 shadow">
+    <div class="carousel-item active">
+      <div class="carousel-img-container terra-contain">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/construction-gallery.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/construction-gallery.webp" class="carousel-img-main" alt="Hai góc ảnh công trường Terra Luxury trong bộ tư liệu tháng 11 năm 2026" width="1600" height="900">
+</div>
+      <div class="carousel-caption"><h4>ẢNH THI CÔNG THỰC TẾ</h4><p>Tư liệu tháng 11/2026.</p></div>
+    </div>
+    <div class="carousel-item">
+      <div class="carousel-img-container terra-contain">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/construction.webp" alt="" aria-hidden="true" class="carousel-img-blur">
+  <img loading="lazy" decoding="async" src="/images/terra-luxury/construction.webp" class="carousel-img-main" alt="Cần cẩu và kết cấu tại công trường Terra Luxury" width="900" height="1200">
+</div>
+      <div class="carousel-caption"><h4>CÔNG TRƯỜNG TERRA LUXURY</h4><p>Tư liệu tháng 11/2026.</p></div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#scheduleCarousel" data-bs-slide="prev" aria-label="Ảnh trước"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#scheduleCarousel" data-bs-slide="next" aria-label="Ảnh sau"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+  <div class="carousel-tracker mt-3"><div class="carousel-progress-bar-track" id="scheduleCarousel-progress-track"><div class="carousel-progress-bar-fill" id="scheduleCarousel-progress"></div></div><div class="carousel-counter mt-2 text-center" id="scheduleCarousel-counter">1 / 2</div></div>
+</div>
+  <p class="section-note mt-3 mb-0">Khi đi xem nhà, nên hỏi thêm thời điểm nghiệm thu, điều kiện nhận nhà và khoản phải thanh toán tại đợt bàn giao.</p>
+</div>
+  </div>
+</section>
+
+<section id="legal" class="section"><div class="container">
+  <h2 class="title">PHÁP LÝ DỰ ÁN TERRA LUXURY</h2>
+  <div class="info-box card-dark legal-info-single"><h4>Chung cư B1, B2 (Terra Rosa)</h4>
     <p>Thông báo <strong>17898/SXD-PTĐT ngày 28/11/2025</strong> của Sở Xây dựng TP.HCM xác nhận 342 căn hộ thương mại hình thành trong tương lai của B1–B2 đủ điều kiện bán theo danh sách kèm theo. Thông tin này không có nghĩa từng căn đã có sổ hồng.</p>
-    <ul class="terra-bullets">
+    <ul class="mt-3">
       <li><strong>Chủ trương đầu tư và nhà đầu tư:</strong> Quyết định 2146/QĐ-UBND ngày 17/06/2024.</li>
       <li><strong>Giấy phép xây dựng:</strong> 01/GPXD-BQLKN ngày 09/01/2025.</li>
       <li><strong>Khi chọn căn:</strong> Đối chiếu mã căn trong phụ lục. Hỏi chủ đầu tư về tình trạng thế chấp, hồ sơ giải chấp hoặc chấp thuận liên quan và bảo lãnh áp dụng cho căn đó.</li>
@@ -158,17 +296,35 @@
   </div>
 </div></section>
 
-<section id="faq" class="section"><div class="container terra-faq">
-  <h2 class="title">CÂU HỎI THƯỜNG GẶP</h2>
-  <details><summary>Terra Luxury có phải Terra Rosa không?</summary><p>Terra Luxury là tên thương mại. Hồ sơ đang nói đến hai tòa B1–B2 thuộc dự án Chung cư B1, B2 (Terra Rosa), không phải toàn bộ các cụm chung cư có tên Terra Rosa trong khu.</p></details>
-  <details><summary>Mức 45 triệu đồng/m² áp dụng cho căn nào?</summary><p>Đây là mức từ khi giới thiệu dự án. Giá theo tầng, hướng, diện tích và lịch thanh toán phải đối chiếu với bảng giá của đúng mã căn.</p></details>
-  <details><summary>Có đảm bảo chỗ đỗ ô tô không?</summary><p>Dự án có giới thiệu khu để xe. Số chỗ cư dân được đăng ký, phí và khả năng có suất khi bàn giao cần xác nhận bằng văn bản.</p></details>
-  <details><summary>Có thể xem căn mẫu và hồ sơ không?</summary><p>Điền form hoặc liên hệ em Đức để hỏi lịch xem căn mẫu và đối chiếu mặt bằng, bảng giá, hồ sơ của căn anh chị đang cân nhắc.</p></details>
-</div></section>
+<section class="section">
+  <div class="container">
+    <h2 class="title mb-4">TIN TỨC VÀ BÀI VIẾT LIÊN QUAN</h2>
+    <div class="row gy-4 featured-projects-grid"><div class="col-12">
+      <details class="featured-projects-card h-100">
+        <summary class="featured-projects-summary"><span>Tìm hiểu thêm về Terra Luxury</span><span class="featured-projects-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></summary>
+        <div class="featured-projects-list">
+          <a href="https://terra-luxury.vn/" class="featured-projects-item" target="_blank" rel="noopener noreferrer"><span class="project-name">Trang dự án của Khang Nam</span><span class="project-location">Thông tin dự án, quy mô và mặt bằng</span></a>
+          <a href="https://reatimes.vn/khang-nam-ra-mat-du-an-terra-luxury-nam-sai-gon-gia-tu-45-trieu-dong-m2-202261118092921345.htm" class="featured-projects-item" target="_blank" rel="noopener noreferrer"><span class="project-name">Thông tin đợt giới thiệu Terra Luxury</span><span class="project-location">Mức giá công bố tại thời điểm ra mắt</span></a>
+        </div>
+      </details>
+    </div></div>
+  </div>
+</section>
 
-<section class="section contact"><div class="container">
-  <div class="row gy-4 mt-2 justify-content-center" id="form">
-    <div class="col-12 col-xl-8"><div class="contact-copy"><h2 class="title">NHẬN BẢNG GIÁ TERRA LUXURY</h2><p class="section-note">Em Đức hỗ trợ đối chiếu mã căn, dòng tiền và lịch tham quan. Không thu phí tư vấn, không nhận đặt cọc qua website.</p></div></div>
+<section id="faq" class="section bg-light">
+  <div class="container">
+    <h2 class="title">CÂU HỎI THƯỜNG GẶP VỀ TERRA LUXURY</h2>
+    <div class="faq-scroll"><div class="faq-progress"><div class="faq-progress-fill" style="width:0%"></div></div><div class="faq-list">
+    <details class="faq-item"><summary>1. Terra Luxury có phải Terra Rosa không?</summary><p>Terra Luxury là tên thương mại. Hồ sơ đang nói đến hai tòa B1–B2 thuộc dự án Chung cư B1, B2 (Terra Rosa), không phải toàn bộ các cụm chung cư có tên Terra Rosa trong khu.</p></details>
+    <details class="faq-item"><summary>2. Mức 45 triệu đồng/m² áp dụng cho căn nào?</summary><p>Đây là mức từ khi giới thiệu dự án. Giá theo tầng, hướng, diện tích và lịch thanh toán phải đối chiếu với bảng giá của đúng mã căn.</p></details>
+    <details class="faq-item"><summary>3. Có đảm bảo chỗ đỗ ô tô không?</summary><p>Dự án có giới thiệu khu để xe. Số chỗ cư dân được đăng ký, phí và khả năng có suất khi bàn giao cần xác nhận bằng văn bản.</p></details>
+    <details class="faq-item"><summary>4. Có thể xem căn mẫu và hồ sơ không?</summary><p>Điền form hoặc liên hệ em Đức để hỏi lịch xem căn mẫu và đối chiếu mặt bằng, bảng giá, hồ sơ của căn anh chị đang cân nhắc.</p></details>
+  </div></div>
+  </div>
+</section>
+
+<section class="section contact"><div class="container"><div class="row gy-4 mt-5 justify-content-center" id="form">
+    <div class="col-12 col-xl-8"><div class="contact-copy"><h2 class="title" id="lien-he">Nhận bảng giá Terra Luxury</h2><p class="section-note">Em Đức hỗ trợ đối chiếu mã căn, dòng tiền và lịch tham quan. Không thu phí tư vấn, không nhận đặt cọc qua website.</p></div></div>
     <div class="col-12 col-xl-8"><div class="contact-card">
       <form id="leadForm" class="contact-form">
         <p class="form-text small business-form-disclosure mb-3">Nguyễn Trí Đức sẽ liên hệ theo thông tin anh/chị gửi.</p>
@@ -190,5 +346,27 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 <script src="/js/main.js" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const layouts = document.getElementById('planCarousel');
+  const updateLayoutCount = (index) => {
+    document.getElementById('planCarousel-counter').textContent = (index + 1) + ' / 2';
+    document.getElementById('planCarousel-progress').style.width = ((index + 1) * 50) + '%';
+  };
+  if (layouts) {
+    updateLayoutCount(0);
+    layouts.addEventListener('slid.bs.carousel', event => updateLayoutCount(event.to));
+  }
+  document.querySelectorAll('.terra-luxury .amenities-tabs, .terra-luxury .payment-tabs').forEach(group => {
+    group.addEventListener('click', event => {
+      const selected = event.target.closest('button[aria-pressed]');
+      if (selected) group.querySelectorAll('button[aria-pressed]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === selected));
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>
+
