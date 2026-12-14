@@ -1176,3 +1176,25 @@ body a[href]:not(:where(
         pointer-events: none;
     }
 }
+
+/* Shared mobile header sizes, matching the opening bar on the homepage. */
+@media (max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
+    body nav.navbar {
+        padding-block:8px!important;
+    }
+    body nav.navbar .navbar-brand {
+        display:inline-flex; align-items:center; min-height:46px; min-width:0;
+        padding-block:0!important; max-width:calc(100% - 60px);
+    }
+    body nav.navbar .navbar-brand img.navbar-logo {
+        display:block; width:auto!important; max-width:145px!important; height:38px!important;
+        object-fit:contain; object-position:left center;
+    }
+    body nav.navbar button.navbar-toggler {
+        box-sizing:border-box; flex:0 0 46px; width:46px!important; height:46px!important;
+        min-width:46px!important; min-height:46px!important; padding:0!important;
+    }
+    body nav.navbar .navbar-toggler-icon {
+        width:26px!important; height:26px!important;
+    }
+}
