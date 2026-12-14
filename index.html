@@ -238,6 +238,39 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
 }
 </style>
 <link rel="stylesheet" href="/bio/home-mobile.css?v=avatar-ring-1" media="(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)">
+<style>
+@media (min-width: 992px) {
+    body.homepage > .navbar #menu .nav-link {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-weight: 700 !important;
+        white-space: nowrap;
+    }
+    body.homepage > .navbar #menu .nav-link strong {font-weight: inherit !important;}
+    body.homepage > .navbar #menu .nav-link[href="#contact"] {
+        background: #211b0e;
+        border-color: #d4af37a6;
+        color: #f4d06f !important;
+    }
+    body.homepage > .navbar #menu .nav-link[data-home-current],
+    body.homepage > .hero.home-bio .home-bio-links a[data-home-current] {
+        background: #f4d06f;
+        border-color: #f4d06f;
+        color: #151106 !important;
+        font-weight: 800 !important;
+    }
+    body.homepage > .hero.home-bio .home-bio-links a[href="#contact"][data-home-current] {
+        background: #f4d06f;
+        border-color: #f4d06f;
+        color: #151106 !important;
+    }
+    body.homepage > .hero.home-bio .home-bio-links a[data-home-current] i {color: #151106 !important;}
+    body.homepage > .navbar #menu .nav-link:focus-visible {
+        outline: 2px solid #ffe3a0;
+        outline-offset: 2px;
+    }
+}
+</style>
 </head>
 
 <body class="homepage">
@@ -995,5 +1028,68 @@ NHẬN TƯ VẤN MIỄN PHÍ
 if('requestIdleCallback' in window){requestIdleCallback(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/thewincity.html';document.head.appendChild(link);});}else{setTimeout(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/thewincity.html';document.head.appendChild(link);},2000);}
 </script>
 
+<script>
+(() => {
+    const desktop = matchMedia('(min-width:992px)');
+    const navbar = document.querySelector('body.homepage > .navbar');
+    const shortcuts = document.querySelector('body.homepage > .hero.home-bio .home-bio-links');
+    if (!navbar || !shortcuts) return;
+    const ids = ['about','projects','news','contact'];
+    const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+    const buttons = [...navbar.querySelectorAll('#menu .nav-link'), ...shortcuts.querySelectorAll('a')];
+    const destination = a => {
+        const href = a.getAttribute('href') || '';
+        return href === '/about.html' ? 'about' : href.startsWith('#') ? href.slice(1) : '';
+    };
+    let active = '', pending = '', frame = 0, timer = 0;
+    const setCurrent = id => {
+        if (active === id) return;
+        active = id;
+        for (const link of buttons) {
+            const isCurrent = !!id && destination(link) === id;
+            link.toggleAttribute('data-home-current', isCurrent);
+            if (isCurrent && link.getAttribute('href').startsWith('#')) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+    };
+    const update = () => {
+        if (!desktop.matches) { pending = ''; setCurrent(''); return; }
+        if (pending) { setCurrent(pending); return; }
+        const line = Math.max(112, navbar.getBoundingClientRect().bottom + 30);
+        let current = '';
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= line) current = section.id;
+        }
+        setCurrent(current);
+    };
+    const queue = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => { frame = 0; update(); });
+    };
+    const clearPending = () => {
+        if (pending) {
+            clearTimeout(timer);
+            pending = '';
+            queue();
+        }
+    };
+    document.addEventListener('click', event => {
+        if (!desktop.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || (!navbar.contains(link) && !shortcuts.contains(link))) return;
+        const id = destination(link);
+        if (!ids.includes(id)) { clearPending(); return; }
+        pending = id;
+        setCurrent(id);
+        clearTimeout(timer);
+        timer = setTimeout(clearPending, 900);
+    }, true);
+    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('resize', queue, {passive:true});
+    window.addEventListener('wheel', clearPending, {passive:true});
+    window.addEventListener('pageshow', queue);
+    queue();
+})();
+</script>
 </body>
 </html>
