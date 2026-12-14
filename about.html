@@ -106,6 +106,15 @@ body.about-personal #quang-cao .disclosure-terms {
   body.about-personal #about #quang-cao p {font-size:.83rem;line-height:1.42}
   body.about-personal #about #quang-cao .about-copy > .mt-3 {margin-top:3px!important}
 }
+@media(max-width:767.98px) and (orientation:portrait) {
+  body.about-personal #about.section {
+    box-sizing:border-box; display:grid; align-content:center;
+    min-height:calc(100vh - 70px); min-height:calc(100dvh - 70px);
+    scroll-margin-top:72px; padding-block:clamp(12px,3svh,28px)!important;
+  }
+  body.about-personal #about .about-mobile-profile {padding:clamp(12px,4vw,18px);gap:8px}
+  body.about-personal #about #quang-cao {margin-top:clamp(12px,2.5svh,20px)!important;padding:clamp(12px,4vw,18px)}
+}
 </style>
 </head>
 <body class="homepage site-info-page about-personal">
