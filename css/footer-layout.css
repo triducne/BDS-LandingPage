@@ -38,7 +38,6 @@
 }
 .site-footer-v2 .foot-group a:hover,.site-footer-v2 a:focus-visible {color:var(--foot-hover);text-decoration:underline;text-underline-offset:.22em}
 .site-footer-v2 a:focus-visible {outline:2px solid var(--foot-gold);outline-offset:3px;border-radius:3px}
-.site-footer-v2 .foot-group a.foot-phone {font-weight:800;font-size:1.12rem;letter-spacing:.025em}
 .site-footer-v2 .foot-tiktok {display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0;width:100%;padding:0}
 
 .site-footer-v2 .foot-tiktok a {text-decoration:underline;text-decoration-color:#d4af3799;text-underline-offset:.22em}
@@ -54,7 +53,6 @@
     .site-footer-v2 .foot-pages {grid-column:1/-1}
     .site-footer-v2 .foot-page-links {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.7rem}
     .site-footer-v2 .foot-group a {min-height:29px;font-size:.76rem}
-    .site-footer-v2 .foot-group a.foot-phone {font-size:.96rem}
     .site-footer-v2 .foot-tiktok {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:359.98px) {
