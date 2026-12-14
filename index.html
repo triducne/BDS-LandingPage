@@ -115,7 +115,12 @@ content="Nguyễn Trí Đức">
   body.homepage .hero .hero-actions{display:none}
   .home-mobile-actions{display:grid;gap:8px}
   .home-mobile-actions a{display:grid;grid-template-columns:23px 1fr 21px;align-items:center;min-height:46px;gap:6px;padding:8px 12px;border:1px solid #a785406e;border-radius:999px;background:linear-gradient(110deg,#22201a,#11100e);color:#f4efe3;text-decoration:none;font-size:.9rem;font-weight:700;line-height:1.2}
-  .home-mobile-actions a:first-child{background:linear-gradient(110deg,#f2d27d,#d4aa45);border-color:#e6c36e;color:#151108}
+  .home-mobile-actions a[href="#contact"]{background:linear-gradient(100deg,#181818,#050505);border-color:#d4af37;color:#f4efe3}
+  .home-mobile-actions a[href^="https://zalo.me/"]{background:linear-gradient(110deg,#d4af37,#b8882c);border-color:#d4af37;color:#111}
+  .home-mobile-actions a[href^="tel:"]{background:linear-gradient(100deg,#34c759,#248a3d);border-color:#25a244;color:#050805}
+  .home-mobile-actions a[href="#projects"]{background:linear-gradient(100deg,#fff,#e8e8e8);border-color:#fff;color:#111}
+  .home-mobile-actions a[href="#news"]{background:linear-gradient(100deg,#3191ff,#1877f2);border-color:#1877f2;color:#050805}
+  .home-mobile-actions a[href="#projects"]:focus-visible{outline-color:#171717}
   .home-mobile-actions a :last-child{font-size:1.25rem}
   .home-mobile-actions a:focus-visible{outline:2px solid #ffe3a0;outline-offset:-3px}
 }
