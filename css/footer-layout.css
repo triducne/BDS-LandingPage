@@ -1,0 +1,62 @@
+.site-footer.site-footer-v2 {
+    --foot-gold:#f0d18a;
+    --foot-paper:#eee7da;
+    --foot-muted:#c9bead;
+    box-sizing:border-box;
+    width:100%;
+    background:radial-gradient(ellipse at 50% 0,#241b10 0,transparent 58%),#080808;
+    border-top:1px solid #785f356e;
+    color:var(--foot-paper);
+    text-align:left;
+    padding:clamp(26px,5vw,55px) clamp(12px,4vw,30px) max(20px,env(safe-area-inset-bottom,0px));
+}
+.site-footer-v2 .foot-wrap{width:100%;max-width:1050px;min-width:0;margin:0 auto}
+.site-footer-v2 .foot-brand {text-align:center;margin:0 auto clamp(16px,3.6vw,32px)}
+.site-footer-v2 .foot-brand .foot-wordmark {
+    display:inline-block;color:#fff0cc;font:700 clamp(1.65rem,4vw,2.5rem)/1.14 'Cormorant Garamond',Georgia,serif;
+    letter-spacing:.06em;text-transform:uppercase;margin:0 auto .35rem;min-height:44px;align-content:center
+}
+.site-footer-v2 .foot-wordmark span{color:var(--foot-gold)}
+.site-footer-v2 .foot-brand p {font-size:clamp(.82rem,2vw,.98rem);color:var(--foot-paper);line-height:1.5}
+.site-footer-v2 .foot-brand p.foot-byline {color:var(--foot-muted);font-size:.76rem;margin-top:.15rem}
+.site-footer-v2 .foot-grid {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);min-width:0;
+}
+.site-footer-v2 .foot-group {
+    box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;
+    margin:0;padding:clamp(12px,2.2vw,21px);
+    border:1px solid #a581483d;border-radius:16px;background:#18140ff0;
+}
+.site-footer-v2 .foot-group h2 {
+    margin:0 0 .4rem;padding:0;color:var(--foot-gold);font:800 .78rem/1.4 'Be Vietnam Pro',sans-serif;
+    letter-spacing:.035em;text-transform:uppercase;text-align:left;text-shadow:none;
+}
+.site-footer-v2 .foot-group a {
+    display:flex;align-items:center;min-width:0;min-height:32px;color:var(--foot-paper);
+    font-size:.84rem;line-height:1.34;overflow-wrap:anywhere;
+}
+.site-footer-v2 .foot-group a:hover,.site-footer-v2 a:focus-visible {color:#ffe2a1;text-decoration:underline;text-underline-offset:.22em}
+.site-footer-v2 a:focus-visible {outline:2px solid var(--foot-gold);outline-offset:3px;border-radius:3px}
+.site-footer-v2 .foot-group a.foot-phone {font-weight:800;font-size:1.12rem;letter-spacing:.025em}
+.site-footer-v2 .foot-tiktok {display:flex;flex-wrap:wrap;align-items:center;column-gap:.65rem;min-width:0;width:100%;padding-top:2px}
+.site-footer-v2 .foot-tiktok span {font-size:.72rem;color:var(--foot-muted)}
+.site-footer-v2 .foot-tiktok a {text-decoration:underline;text-decoration-color:#c4986c8f;text-underline-offset:.22em}
+.site-footer-v2 .foot-page-links {display:grid;grid-template-columns:1fr;width:100%;min-width:0}
+.site-footer-v2 .foot-disclosure {margin:clamp(12px,2.5vw,22px) 0 0;padding:13px 14px;text-align:center;border:1px solid #a581482e;border-radius:12px;background:#0f0e0c}
+.site-footer-v2 .foot-pledges {display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .9rem;list-style:none;margin:0 0 .35rem;padding:0}
+.site-footer-v2 .foot-pledges li {font-size:.76rem;font-weight:700;color:var(--foot-gold)}
+.site-footer-v2 .foot-pledges li::before {content:"✓";margin-inline-end:.3em}
+.site-footer-v2 .foot-disclosure p {max-width:76ch;margin:0 auto;color:var(--foot-muted);font-size:.75rem;line-height:1.48}
+.site-footer-v2 p.foot-copyright {padding-top:12px;text-align:center;color:#b8ae9d;font-size:.73rem}
+@media(max-width:767.98px) {
+    .site-footer-v2 .foot-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .site-footer-v2 .foot-pages {grid-column:1/-1}
+    .site-footer-v2 .foot-page-links {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.7rem}
+    .site-footer-v2 .foot-group a {min-height:44px;font-size:.76rem}
+    .site-footer-v2 .foot-group a.foot-phone {font-size:.96rem}
+    .site-footer-v2 .foot-tiktok {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:359.98px) {
+    .site-footer-v2 .foot-grid {grid-template-columns:minmax(0,1fr)}
+    .site-footer-v2 .foot-tiktok {display:flex;flex-wrap:wrap;column-gap:.7rem}
+}
