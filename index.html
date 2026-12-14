@@ -95,9 +95,25 @@ content="Nguyễn Trí Đức">
 @media(min-width:992px){
   body.homepage > .hero{
     box-sizing:border-box;width:100%;min-height:100vh;min-height:100dvh;
-    margin:0;padding:clamp(84px,12vh,110px) clamp(24px,5vw,76px) 30px;
-    display:grid;place-items:center
+    margin:0;padding:clamp(76px,10vh,100px) clamp(24px,5vw,76px);
+    display:grid;place-items:center;text-align:center
   }
+  body.homepage > .hero .hero-text{width:100%;min-width:0;max-width:1000px;margin:0 auto;align-items:center;text-align:center}
+  body.homepage > .hero .hero-actions{justify-content:center}
+}
+/* Tablet menu: equal links when expanded, full-width rows when collapsed. */
+@media(min-width:992px) and (max-width:1366px){
+  body.homepage .navbar #menu{flex:1 1 auto;min-width:0}
+  body.homepage .navbar #menu .navbar-nav{display:grid;width:min(100%,650px);grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;margin-inline-start:auto}
+  body.homepage .navbar #menu .nav-item{width:100%;min-width:0}
+  body.homepage .navbar #menu .nav-link{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;margin:0!important;padding:8px 4px;text-align:center}
+}
+@media(min-width:768px) and (max-width:991.98px){
+  body.homepage .navbar > .container{flex-wrap:wrap}
+  body.homepage .navbar #menu{flex:0 0 100%;width:100%;min-width:0}
+  body.homepage .navbar #menu .navbar-nav{display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:0;margin:8px 0 0!important}
+  body.homepage .navbar #menu .nav-item{width:100%;min-width:0}
+  body.homepage .navbar #menu .nav-link{display:flex;justify-content:flex-start;align-items:center;width:100%;min-height:44px;margin:0!important;padding:8px 12px;text-align:left}
 }
 @media(max-width:991.98px){
   .home-desktop-intro{display:none}
