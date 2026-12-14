@@ -196,3 +196,55 @@ body.site-info-page.about-personal #quang-cao {scroll-margin-top:84px}
         line-height:1.3; text-transform:none; border-radius:12px;
     }
 }
+
+/* Shared card finish for the pages below the website footer. */
+body.site-info-page :is(.site-info-panel,.site-info-toc) {
+    background:linear-gradient(155deg,#19140f 0%,#100e0c 53%,#0b0b0b 100%);
+    border-color:#a5814859;
+    box-shadow:0 10px 28px #0003;
+}
+body.site-info-page .site-info-panel {border-inline-start-color:#bb9850}
+body.site-info-page .site-info-toc strong {color:#f0ce7b}
+body.site-info-page :is(.site-info-panel,.site-info-toc) a:not(.btn):focus-visible {
+    outline:2px solid #f0ce7b; outline-offset:3px; border-radius:3px;
+}
+
+/* Contact: three clear ways to get in touch, plus the callback option. */
+.site-info-page .contact-body {max-width:1080px; gap:clamp(.75rem,2.5vw,1.4rem)}
+.site-info-page .contact-intro {text-align:center;margin:0}
+.site-info-page .contact-intro .title {
+    font-size:clamp(1.25rem,3.4vw,2rem);margin:0 0 .48rem;line-height:1.24;
+}
+.site-info-page .contact-intro .title::after {width:46px;height:2px;margin:.58rem auto 0}
+.site-info-page .contact-intro p {color:#dfd1bd;margin:0;line-height:1.5}
+body.site-info-page .contact-card {
+    display:flex; flex-direction:column; align-items:center; gap:.38rem;
+    min-width:0; border-inline-start-width:1px; text-align:center;
+    padding:clamp(.7rem,2.25vw,1.45rem);
+}
+.site-info-page .contact-icon {
+    display:grid; place-items:center; width:2.5rem; aspect-ratio:1; border-radius:50%;
+    border:1px solid #a5814880; background:#251b10; color:#f0ce7b;
+}
+.site-info-page .contact-icon i {margin:0;color:inherit}
+.site-info-page .contact-card h3 {
+    margin:0;color:#f4dfa8;font-size:clamp(1rem,2vw,1.24rem);line-height:1.25;font-weight:800;
+}
+.site-info-page .contact-card p {color:#ded1bd;margin:0;font-size:.82rem;line-height:1.4}
+.site-info-page .contact-card .contact-cta {
+    display:inline-grid; place-items:center; box-sizing:border-box; min-height:44px; max-width:100%;
+    margin-top:auto; padding:.2rem .55rem; color:#f0ce7b; font-size:.85rem;
+    font-weight:700; line-height:1.2; overflow-wrap:anywhere; text-decoration:none;
+}
+.site-info-page .contact-card .contact-cta:hover {text-decoration:underline}
+body.site-info-page .contact-consult {
+    text-align:center;border-inline-start-width:1px;border-top:2px solid #b69249;
+}
+.site-info-page .contact-consult .site-info-actions {justify-content:center;margin-top:.75rem}
+.site-info-page .contact-consult p {margin-inline:auto;max-width:45ch}
+@media(max-width:767.98px) {
+    .site-info-page .contact-body .site-info-contact-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+    .site-info-page .contact-card-email {grid-column:1/-1}
+    .site-info-page .contact-card p {font-size:.75rem}
+    .site-info-page .contact-intro p {font-size:.85rem}
+}
