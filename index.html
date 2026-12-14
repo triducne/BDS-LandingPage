@@ -406,9 +406,12 @@ aria-label="Toggle navigation">
         const nav = document.querySelector('body.homepage > .navbar');
         const offset = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0) + 12;
         const top = window.scrollY + target.getBoundingClientRect().top - offset;
-        const focus = target.querySelector('h2') || target;
-        if (!focus.hasAttribute('tabindex')) focus.tabIndex = -1;
-        focus.focus({preventScroll:true});
+        // Keep keyboard navigation accessible without drawing a focus ring after a click or tap.
+        if (event.detail === 0) {
+            const focus = target.querySelector('h2') || target;
+            if (!focus.hasAttribute('tabindex')) focus.tabIndex = -1;
+            focus.focus({preventScroll:true});
+        }
         window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }));
     const opening = document.querySelector('.home-bio-mobile');
@@ -752,33 +755,6 @@ Căn hộ hiện đại vị trí đắc địa ngay cửa ngõ Tây Nam Sài G�
     <ul class="section-search-results"></ul>
 </div>
 
-<template class="section-search-extra">
-    <a href="/blog/quoc-lo-50-tien-do-thang-12-2026.html">Tiến độ Quốc lộ 50 mở rộng tháng 12/2026</a>
-    <a href="/blog/arcadia-libre-69m2.html">Căn Libre gần 69 m²: hai cách bố trí</a>
-    <a href="/blog/vi-tri-arcadia-at-lavila.html">Vị trí Arcadia: đường hiện hữu và tuyến quy hoạch</a>
-    <a href="/blog/tien-ich-arcadia-at-lavila.html">Tiện ích Arcadia: phố Arcades, hồ bơi và vườn trên cao</a>
-    <a href="/blog/chu-dau-tu-arcadia-kien-a-pierreval.html">Kiến Á và Pierreval: tìm hiểu hai bên phát triển Arcadia</a>
-    <a href="/blog/arcadia-dong-tien.html">Dòng tiền Arcadia: cách đọc phương án 1%/tháng</a>
-    <a href="/blog/tien-do-xay-dung-thang-7-thewincity.html">Tiến độ The Win City tháng 7/2026</a>
-    <a href="/blog/gia-pttt-vlasta.html">Giá và chính sách thanh toán Vlasta Premier</a>
-    <a href="/blog/gia-arcadia-at-lavila.html">Bảng giá tham khảo Arcadia At Lavila</a>
-    <a href="/blog/tai-sao-nen-mua-arcadia.html">Có nên mua Arcadia At Lavila?</a>
-    <a href="/blog/vi-sao-khach-hang-quan-tam-du-an-thewincity.html">Vì sao khách hàng quan tâm The Win City?</a>
-    <a href="/blog/victory-hermes.html">Victory Hermes tại The Win City</a>
-</template>
-
-<div class="row gy-3 featured-projects-grid my-3" aria-labelledby="latest-blog-title">
-    <h3 class="section-subtitle mb-0" id="latest-blog-title">BÀI MỚI TRÊN BLOG</h3>
-    <div class="col-12"><ul class="list-unstyled featured-projects-list">
-        <li><a class="featured-projects-item" href="/blog/quoc-lo-50-tien-do-thang-12-2026.html"><span class="project-name">Tiến độ Quốc lộ 50 mở rộng tháng 12/2026</span><span class="project-location">Tin hạ tầng khu Nam</span></a></li>
-        <li><a class="featured-projects-item" href="/blog/arcadia-libre-69m2.html"><span class="project-name"><i class="fa-solid fa-ruler-combined me-2" aria-hidden="true" style="color:#f4d06f"></i>Căn Libre gần 69 m²: hai cách bố trí</span></a></li>
-        <li><a class="featured-projects-item" href="/blog/vi-tri-arcadia-at-lavila.html"><span class="project-name"><i class="fa-solid fa-location-dot me-2" aria-hidden="true" style="color:#f4d06f"></i>Vị trí Arcadia: đường hiện hữu và tuyến quy hoạch</span><span class="project-location">Vị trí và hạ tầng</span></a></li>
-        <li><a class="featured-projects-item" href="/blog/tien-ich-arcadia-at-lavila.html"><span class="project-name"><i class="fa-solid fa-tree me-2" aria-hidden="true" style="color:#f4d06f"></i>Tiện ích Arcadia: phố Arcades, hồ bơi và vườn trên cao</span><span class="project-location">Tiện ích</span></a></li>
-        <li><a class="featured-projects-item" href="/blog/chu-dau-tu-arcadia-kien-a-pierreval.html"><span class="project-name"><i class="fa-solid fa-building me-2" aria-hidden="true" style="color:#f4d06f"></i>Kiến Á và Pierreval: tìm hiểu hai bên phát triển Arcadia</span><span class="project-location">Nhà phát triển</span></a></li>
-        <li><a class="featured-projects-item" href="/blog/arcadia-dong-tien.html"><span class="project-name"><i class="fa-solid fa-calculator me-2" aria-hidden="true" style="color:#f4d06f"></i>Dòng tiền Arcadia: cách đọc phương án 1%/tháng</span><span class="project-location">Chính sách thanh toán</span></a></li>
-    </ul></div>
-</div>
-
 <div class="project-carousel position-relative">
     <button class="carousel-nav carousel-nav-prev" aria-label="Previous tin tức">
         <i class="fa-solid fa-chevron-left"></i>
@@ -788,7 +764,22 @@ Căn hộ hiện đại vị trí đắc địa ngay cửa ngõ Tây Nam Sài G�
     </button>
     <div class="project-carousel-track">
 
-        <div class="project-card-slide">
+                <div class="project-card-slide">
+            <a href="/blog/quoc-lo-50-tien-do-thang-12-2026.html" class="text-decoration-none text-white">
+                <div class="card project">
+                    <div class="project-img-container">
+                        <img loading="lazy" decoding="async" src="/images/news/quoc-lo-50-card.svg" alt="" aria-hidden="true" class="project-img-blur" width="1200" height="720">
+                        <img loading="lazy" decoding="async" src="/images/news/quoc-lo-50-card.svg" alt="" class="project-img-main" width="1200" height="720">
+                    </div>
+                    <div class="card-body">
+                        <h5>Quốc lộ 50</h5>
+                        <p class="project-description">Tiến độ mở rộng đoạn qua Bình Chánh cũ và mốc dự kiến cuối tháng 12/2026.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+<div class="project-card-slide">
             <a href="vanhdai3.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
