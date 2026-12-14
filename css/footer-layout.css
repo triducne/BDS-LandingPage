@@ -79,9 +79,7 @@ body .site-footer.site-footer-v2 a.foot-wordmark,
 body .site-footer.site-footer-v2 a.foot-wordmark span {color:var(--foot-gold,#d4af37)!important}
 body .site-footer.site-footer-v2 a:not(.foot-wordmark):is(:hover,:focus-visible) {color:#b1d8ff!important;text-decoration:none!important}
 
-/* Center the shared footer groups on tablet and desktop. */
-@media(min-width:768px) {
-    .site-footer.site-footer-v2 .foot-group {align-items:center;text-align:center}
-    .site-footer.site-footer-v2 .foot-group h2 {width:100%;text-align:center}
-    .site-footer.site-footer-v2 .foot-group a {max-width:100%;justify-content:center;text-align:center}
-}
+/* Keep all three footer groups centered at every screen size. */
+.site-footer.site-footer-v2 .foot-group {align-items:center;text-align:center}
+.site-footer.site-footer-v2 .foot-group h2 {width:100%;text-align:center}
+.site-footer.site-footer-v2 .foot-group a {max-width:100%;justify-content:center;text-align:center}
