@@ -284,10 +284,13 @@ body.homepage #about .about-card-brief{display:none}
   }
   body.homepage #about .about-services dt {font-size:.8125rem!important;line-height:1.25!important;margin:0!important}
   body.homepage #about .about-services dd {font-size:.78rem!important;line-height:1.26!important;margin:2px 0 0!important}
-  body.homepage #about .about-site-note {margin:0!important;justify-items:start!important;padding-block:2px}
+  body.homepage #about .about-site-note {margin:0!important;justify-items:center!important;text-align:center;padding-block:2px}
   body.homepage #about .about-site-note a {
     display:inline-flex;align-items:center;min-height:32px;font-size:.78rem!important;line-height:1.3!important;
   }
+}
+@media(max-width:767.98px) {
+  body.homepage .site-footer-v2 #foot-pages-title {align-self:stretch;text-align:center}
 }
 /* Portrait mobile frame: 9:16 without cutting off larger accessibility text. */
 @media(max-width:767.98px) and (orientation:portrait) {
