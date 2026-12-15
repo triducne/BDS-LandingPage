@@ -107,3 +107,37 @@ body:is(.project-page,.news-article) .featured-projects-card .featured-projects-
 body.project-page #du-an-noi-bat-khac > p.small {
     text-align:center;
 }
+
+/* Compact related-project, article, video and infrastructure accordions on project pages. */
+body.project-page:not(.blog-article) :is(.featured-projects-grid, #bai-viet-lien-quan .row.gy-4) {
+    --bs-gutter-y: .9rem;
+}
+body.project-page:not(.blog-article) details.featured-projects-card {
+    height:auto !important;
+    margin-bottom:0;
+}
+body.project-page:not(.blog-article) details.featured-projects-card > .featured-projects-summary {
+    display:grid;
+    grid-template-columns:2rem minmax(0,1fr) 2rem;
+    align-items:center;
+    gap:.5rem;
+    min-height:60px;
+    padding:.65rem 1rem;
+    text-align:center;
+    line-height:1.4;
+}
+body.project-page:not(.blog-article) .featured-projects-summary > span:first-child {
+    grid-column:2;
+    min-width:0;
+}
+body.project-page:not(.blog-article) .featured-projects-summary > .featured-projects-icon {
+    grid-column:3;
+    width:2rem;
+    height:2rem;
+}
+@media (max-width:767.98px) {
+    body.project-page:not(.blog-article) details.featured-projects-card > .featured-projects-summary {
+        min-height:54px;
+        padding:.55rem .75rem;
+    }
+}

@@ -330,7 +330,17 @@ body.homepage #about .about-card-brief{display:none}
     outline-offset:2px;
 }
 @media (min-width:992px) {
-    #news .news-more-links { max-width:26rem; gap:16px; margin-top:4px; }
+    #news .news-more-links {
+        max-width:none;
+        gap:1rem;
+        margin-top:4px;
+        padding-inline:1rem 2rem;
+        box-sizing:border-box;
+    }
+    #news .news-more-links > a {
+        width:min(100%,13rem);
+        justify-self:center;
+    }
 }
 @media (max-width:767.98px) {
     #news .news-more-links { gap:8px; margin-top:2px; }

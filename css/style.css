@@ -2476,8 +2476,7 @@ margin-top:10px;
 
 .project-payment-note {
     margin: 0 0 1.25rem;
-    padding: .75rem 1rem;
-    border-left: 2px solid #d4af37;
+    padding: .75rem 0;
     color: #f4efe3;
 }
 
