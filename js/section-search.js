@@ -3,9 +3,10 @@ const normalizeSectionSearch = (text) => text.toLowerCase().normalize('NFD')
 
 document.querySelectorAll('[data-section-search]').forEach((section) => {
     const toggle = section.querySelector('.section-search-toggle');
-    const panel = section.querySelector('.section-search-panel');
-    if (!panel) return;
-    const form = section.querySelector('.section-search-form');
+    if (!toggle) return;
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (!panel || !section.contains(panel)) return;
+    const form = panel.querySelector('.section-search-form');
     if (!form) return;
     const input = form.querySelector('[type="search"]');
     const status = panel.querySelector('.section-search-status');
@@ -37,7 +38,6 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
     function showMatches() {
         const query = normalizeSectionSearch(input.value);
         results.replaceChildren();
-        if (!toggle) panel.hidden = !query;
         carousel.hidden = Boolean(query);
         if (!query) {
             status.textContent = '';
@@ -77,7 +77,7 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
         }
     }
 
-    toggle?.addEventListener('click', () => setOpen(panel.hidden));
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
     input.addEventListener('input', showMatches);
     form.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -89,7 +89,6 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
         showMatches();
         input.focus();
     });
-    if (!toggle) return;
     panel.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             event.preventDefault();

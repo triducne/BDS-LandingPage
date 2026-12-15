@@ -521,7 +521,7 @@ GIỚI THIỆU
 
 <!-- DỰ ÁN -->
 
-<section id="projects" class="section bg-light" data-home-search>
+<section id="projects" class="section bg-light" data-section-search="dự án">
 
 <div class="container">
 
@@ -539,6 +539,20 @@ GIỚI THIỆU
 
 <div class="section-search-header">
     <h2 class="title">DỰ ÁN NỔI BẬT</h2>
+    <button class="section-search-toggle" type="button" aria-expanded="false" aria-controls="featured-project-search-panel" hidden>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        Tìm dự án
+    </button>
+</div>
+
+<div class="section-search-panel" id="featured-project-search-panel" hidden>
+    <form class="section-search-form" role="search" aria-label="Tìm trong Dự án nổi bật">
+        <label class="visually-hidden" for="featured-project-search-input">Tên dự án</label>
+        <input id="featured-project-search-input" type="search" placeholder="Ví dụ Arcadia at Lavila" autocomplete="off">
+        <button type="reset">Xóa</button>
+    </form>
+    <p class="section-search-status" role="status"></p>
+    <ul class="section-search-results"></ul>
 </div>
 
 <div class="project-carousel position-relative">
@@ -1121,7 +1135,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 <script src="/js/main.js?v=20261215-floating-contact" defer></script>
-<script src="/js/section-search.js?v=project-search-open" defer></script>
+<script src="/js/section-search.js?v=separate-project-search" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
 <script>
