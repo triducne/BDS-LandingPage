@@ -308,3 +308,52 @@ body.project-appearance .project-jump-mobile {
         border-top: 1px solid var(--project-appearance-divider);
     }
 }
+
+/* Amenities: two equal-width controls, with centered labels and panel copy. */
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenities-tabs {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+    gap: clamp(8px,1.2vw,14px);
+    width: 100%;
+    max-width: none;
+}
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenities-tabs > .amenities-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    padding: .65rem .45rem;
+    border-radius: 9px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-card :is(h3,h4,p) {
+    text-align: center;
+}
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-card > ul {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+body.project-page.project-appearance :is(main,#main-content) #plan :is(p,figcaption),
+body.project-page.project-appearance.noble-crystal main #apartment .noble-source-note {
+    text-align: center;
+    margin-inline: auto;
+    max-width: 72ch;
+}
+
+/* Small category icons align with the related article and video titles. */
+body.project-page.project-appearance :is(main,#main-content) .featured-projects-item .project-list-icon {
+    display: inline-block;
+    width: 1.25em;
+    margin-inline-end: .4rem;
+    color: var(--gold) !important;
+    font-size: .88em;
+    text-align: center;
+}
