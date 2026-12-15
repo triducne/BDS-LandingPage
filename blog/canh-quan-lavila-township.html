@@ -75,6 +75,13 @@ body.blog-article article.news-main .article-meta{color:#dbcdb1}
 body.blog-article article.news-main .article-cta{margin:1.35rem 0;padding:1.125rem;background:#161310;border:1px solid #d4af3766;border-radius:14px}
 body.blog-article article.news-main .article-cta h2{margin-top:0}
 body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
+
+/* Reserve a portrait box before TikTok loads; avoid iframe sizing quirks on mobile. */
+@media (max-width:767.98px) {
+  .article-video .tiktok-portrait-frame{position:relative;aspect-ratio:auto!important}
+  .article-video .tiktok-portrait-frame::before{content:"";display:block;padding-top:177.7778%}
+  .article-video .tiktok-portrait-frame>iframe{position:absolute;inset:0}
+}
 </style>
 </head>
 <body class="project-page blog-article">
@@ -119,7 +126,7 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
 <p>Trước khi chọn một căn vì thích cảnh quan, em Đức gợi ý đánh dấu trên sơ đồ đúng tòa, sảnh ra vào và điểm anh chị muốn đến. Sau đó kiểm tra tuyến đi thực tế. Nếu anh chị muốn hiểu những tiện ích phía bên trong các tòa, em có bài riêng về <a href="/blog/tien-ich-arcadia-at-lavila.html">tiện ích Arcadia từ phố Arcades đến vườn trên cao</a>.</p>
 <aside class="article-video my-4" aria-label="Video liên quan">
 <h2>Xem video của em Đức</h2>
-<div class="mb-3 mx-auto" style="width:100%;max-width:360px;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#111">
+<div class="mb-3 mx-auto tiktok-portrait-frame" style="width:100%;max-width:360px;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#111">
             <iframe src="https://www.tiktok.com/player/v1/7708684593401990408?autoplay=0&amp;loop=0&amp;rel=0" title="Video TikTok: Cảnh quan Lavila Township" width="360" height="640" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
           </div>
           <a class="btn btn-gold" style="white-space:normal" href="https://www.tiktok.com/@triduc.realty/video/7708684593401990408" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok me-2" aria-hidden="true"></i>Mở trên TikTok</a>
