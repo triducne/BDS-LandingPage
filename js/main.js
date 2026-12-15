@@ -1,4 +1,4 @@
-﻿const BACKEND_LEAD_URL = 'https://script.google.com/macros/s/AKfycbxI_cz5SvBrRHsS8Vp-uPK0vt4sDP2unCk9ZVyF6NfZ1ysyhmQf_YZ-qjd09JxTLRVIyQ/exec';
+﻿const BACKEND_LEAD_URL = 'https://script.google.com/macros/s/AKfycbxv-4sksalpFZB44TkaJ2uz4UBjYIOLaZAeKizPf3nlO-SkoiRN45e9EbQ9k5GQ7aY/exec';
 
 const HEADER_HASHES = ['#news', '#projects', '#about', '#contact'];
 const isHeaderAnchor = (hash) => HEADER_HASHES.includes(hash);
@@ -169,6 +169,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (form) {
         const btn = form.querySelector("button");
         const originalText = btn ? btn.innerText : '';
+        let pendingLeadId = '';
+        let pendingLeadKey = '';
 
         form.addEventListener("submit", async (e) => {
 
@@ -204,8 +206,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
+        const leadKey = JSON.stringify([name, phone, project, contactByZalo, financeAdvice]);
+        if (pendingLeadKey !== leadKey || !pendingLeadId) {
+            pendingLeadId = typeof crypto.randomUUID === 'function'
+                ? crypto.randomUUID()
+                : Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+            pendingLeadKey = leadKey;
+        }
         btn.disabled = true;
         btn.innerText = "ĐANG GỬI...";
+        document.getElementById("message")?.replaceChildren();
 
         try {
             const params = new URLSearchParams({
@@ -213,37 +223,31 @@ document.addEventListener("DOMContentLoaded", async () => {
                 phone,
                 project,
                 contactByZalo,
-                financeAdvice
+                financeAdvice,
+                path: window.location.pathname || '/',
+                requestId: pendingLeadId,
             });
 
-            const response = await fetch(`${BACKEND_LEAD_URL}?${params.toString()}`, {
-                method: 'GET',
-                mode: 'cors'
+            const response = await fetch(BACKEND_LEAD_URL, {
+                method: 'POST',
+                mode: 'cors',
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer',
+                body: params,
             });
-
-            const text = await response.text();
-            let result = { success: response.ok };
-            try {
-                result = JSON.parse(text);
-            } catch {
-                result = { success: response.ok };
-            }
-
-            const success = response.ok && result && result.success !== false;
+            const result = await response.json().catch(() => null);
+            const success = response.ok && result?.success === true;
             const message = document.getElementById('message');
 
             if (!success) {
-                const errorText = result?.error || 'Không thể gửi dữ liệu. Vui lòng thử lại sau.';
                 if (message) {
-                    message.innerHTML = `
-                    <div class="alert alert-danger mt-3">
-                        ❌ ${errorText}
-                    </div>
-                    `;
+                    message.innerHTML = '<div class="alert alert-danger mt-3" role="alert">Không thể lưu đăng ký. Anh/chị vui lòng thử lại.</div>';
                 }
                 return;
             }
 
+            pendingLeadId = '';
+            pendingLeadKey = '';
             form.reset();
             const currentPage = window.location.pathname || '/index.html';
             const normalizedPage = currentPage.startsWith('/') ? currentPage : `/${currentPage}`;
