@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://triducrealty.com/about.html</loc>
     <lastmod>2026-12-10</lastmod>
@@ -167,5 +167,15 @@
   <url>
     <loc>https://triducrealty.com/blog/can-ho-khu-do-thi-60ha-khac-gi-can-ho-rieng-le.html</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://triducrealty.com/video/arcadia-libre-69m2.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://triducrealty.com/images/arcadia/libre-69m2-video.webp</video:thumbnail_loc>
+      <video:title>Xem căn mẫu Libre 69 m² tại Arcadia at Lavila</video:title>
+      <video:description>Cùng em Đức xem căn mẫu Libre tại Nhà Bè và tìm hiểu hai cách bố trí: hai phòng ngủ hoặc một phòng ngủ và một phòng làm việc.</video:description>
+      <video:player_loc>https://www.tiktok.com/player/v1/7716534898189700370</video:player_loc>
+    </video:video>
   </url>
 </urlset>
