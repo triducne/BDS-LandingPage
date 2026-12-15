@@ -27,7 +27,8 @@ body.privacy-page a.policy-jump {
   margin-top:1.18rem;padding:.55rem .85rem;border:1px solid #b28c4f;border-radius:10px;
   background:#100e0bd9;color:var(--policy-gold);text-decoration:none;font-weight:650;font-size:.86rem;line-height:1.25
 }
-body.privacy-page a.policy-jump:is(:hover,:active) {background:#eed096;color:#211709}
+body.privacy-page .policy-intro a.policy-jump:any-link {color:var(--policy-paper)!important}
+body.privacy-page .policy-intro a.policy-jump:is(:hover,:active,:focus-visible) {background:#eed096;color:#211709!important}
 .privacy-page .policy-art {display:grid;place-items:center;justify-self:center;width:100%;max-width:166px;color:var(--policy-gold)}
 .privacy-page .policy-art svg {display:block;width:100%;height:auto}
 .privacy-page .policy-grid {
@@ -74,8 +75,15 @@ body.privacy-page .policy-toc a:is(:hover,:active,:focus-visible) {background:#f
 .privacy-page .policy-card-body li {margin:.23rem 0}
 .privacy-page .policy-card-body li::marker {color:var(--policy-gold)}
 .privacy-page .policy-card-body > :last-child {margin-bottom:0}
-body.privacy-page .policy-card-body a:any-link {color:var(--policy-gold)!important;text-decoration:underline;text-underline-offset:.22em}
-body.privacy-page .policy-card-body a:is(:hover,:active) {color:#fff3d5!important}
+/* Keep visited and iOS-detected links in the same palette. */
+body.privacy-page .policy-card .policy-card-body a:is(:any-link,[x-apple-data-detectors]) {
+  color:var(--policy-paper)!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-decoration:underline;text-decoration-color:#b28c4f;text-underline-offset:.22em
+}
+body.privacy-page .policy-card .policy-card-body a:is(:hover,:active,:focus-visible) {
+  color:var(--policy-gold)!important;text-decoration-color:currentColor
+}
 .privacy-page .policy-main :is(a,summary):focus-visible {outline:2px solid var(--policy-gold);outline-offset:3px;border-radius:7px}
 .privacy-page .policy-contact {border-color:#987643;background:linear-gradient(145deg,#292013,#17130f 77%)}
 @media (min-width:768px) and (max-width:991px) {
