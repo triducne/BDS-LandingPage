@@ -272,7 +272,7 @@ body.homepage #about .about-card-brief{display:none}
 <style id="index-desktop-gold-hero-frame">
 @media(min-width:992px){
  body.homepage > .hero.home-bio > picture.home-desktop-banner{
-  position:absolute;inset:clamp(72px,8.4vh,88px) clamp(12px,1.6vw,26px) clamp(12px,1.6vw,24px);
+  position:absolute;inset:max(76px, calc(var(--index-desktop-nav-end, 77px) + 8px)) clamp(12px,1.6vw,26px) clamp(12px,1.6vw,24px);
   overflow:hidden;border-radius:26px;isolation:isolate
  }
  body.homepage > .hero.home-bio::before{content:none!important}
@@ -280,8 +280,8 @@ body.homepage #about .about-card-brief{display:none}
   content:"";position:absolute;inset:0;z-index:1;background:#0005;pointer-events:none
  }
  body.homepage > .hero.home-bio > picture.home-desktop-banner::after{
-  content:"";position:absolute;inset:0;z-index:2;border:1.5px solid #d4af37;
-  border-radius:inherit;box-shadow:inset 0 0 0 1px #e8c66833;pointer-events:none
+  content:"";position:absolute;inset:0;z-index:2;border:2px solid #d4af37;
+  border-radius:inherit;pointer-events:none
  }
  body.homepage > .hero.home-bio .home-bio-card{border-color:#ffffff26}
 }
@@ -1148,6 +1148,22 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     sync();
     select.hidden = true;
     picker.hidden = false;
+})();
+</script>
+<script>
+(() => {
+  const nav = document.querySelector('body.homepage > nav.navbar');
+  const hero = document.querySelector('body.homepage > .hero.home-bio');
+  if (!nav || !hero) return;
+  const desktop = matchMedia('(min-width: 992px)');
+  const syncFrame = () => {
+    if (!desktop.matches) return;
+    const end = Math.ceil(nav.getBoundingClientRect().bottom);
+    if (end > 0) hero.style.setProperty('--index-desktop-nav-end', end + 'px');
+  };
+  syncFrame();
+  window.addEventListener('resize', syncFrame, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(syncFrame).observe(nav);
 })();
 </script>
 </body>
