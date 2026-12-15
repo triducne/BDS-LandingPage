@@ -346,3 +346,9 @@ body.project-page.project-appearance :is(main,#main-content) .featured-projects-
     font-size: .88em;
     text-align: center;
 }
+
+/* Give only the project header a subtle warm cast above the plain black canvas. */
+body.project-page.project-appearance nav.site-info-navbar.fixed-top {
+    background: linear-gradient(180deg, #17140e 0%, #0b0a08 100%) !important;
+    border-bottom-color: #54452a !important;
+}
