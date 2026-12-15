@@ -2906,6 +2906,10 @@ details[open] .featured-projects-icon i {
     border-left: 4px solid rgba(212, 175, 55, 0.9);
 }
 
+.featured-projects-current .project-price {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .featured-projects-item {
         grid-template-columns: 1fr;
