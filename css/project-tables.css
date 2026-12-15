@@ -43,35 +43,30 @@ body.project-page .project-data-card .project-data-table[aria-labelledby="bang-g
 }
 body.project-page .project-data-card .project-data-table tbody tr:last-child > * {border-bottom:0}
 body.project-page .project-data-card > p {color:var(--project-table-muted)}
-/* The existing cross-project price comparison is a list, not a native table. */
-body.project-page #du-an-noi-bat-khac.featured-projects-card {
-    background:var(--project-table-surface);
-    border-color:var(--project-table-border);
+/* One continuous surface for related-content accordions, including project links. */
+body:is(.project-page,.news-article) .featured-projects-card {
+    background:linear-gradient(180deg,#211c11,#171614);
+    border-color:#534629;
 }
-body.project-page #du-an-noi-bat-khac .featured-projects-summary {
-    background:var(--project-table-heading);
-    color:var(--project-table-gold);
+body:is(.project-page,.news-article) .featured-projects-card > .featured-projects-summary {
+    background:none;
+    color:var(--page-text,#f5f0e7);
+    font-weight:600;
 }
-body.project-page #du-an-noi-bat-khac .featured-projects-list {
-    background:var(--project-table-surface);
-    border-color:var(--project-table-rule);
+body:is(.project-page,.news-article) .featured-projects-card > .featured-projects-list {
+    background:none;
 }
-body.project-page #du-an-noi-bat-khac .featured-projects-item {
-    background:var(--project-table-row);
-    border-color:var(--project-table-rule);
-}
-body.project-page #du-an-noi-bat-khac .featured-projects-item:is(:hover,:focus-visible,:active) {
-    background:var(--project-table-row);
+body:is(.project-page,.news-article) .featured-projects-card .featured-projects-item,
+body:is(.project-page,.news-article) .featured-projects-card .featured-projects-item:is(:hover,:focus-visible,:active) {
+    background:none;
+    border-color:#3b3225;
     transform:none;
     box-shadow:none;
 }
-body.project-page #du-an-noi-bat-khac .featured-projects-item:focus-visible {
-    outline:2px solid var(--project-table-gold);
+body:is(.project-page,.news-article) .featured-projects-card :is(.featured-projects-summary,.featured-projects-item):focus-visible {
+    outline:2px solid #f5d68e;
     outline-offset:-2px;
 }
-body.project-page #du-an-noi-bat-khac .featured-projects-item .project-name {color:var(--project-table-paper)}
-body.project-page #du-an-noi-bat-khac .featured-projects-item .project-location {color:var(--project-table-muted)}
-body.project-page #du-an-noi-bat-khac .featured-projects-item .project-price {color:var(--project-table-gold)}
 
 /* Match the price summaries and pricing/payment tabs without restyling CTAs or other sections. */
 body.project-page :is(#price .info-box, #payment .info-box#price, #payment .payment-frame) {
@@ -104,3 +99,11 @@ body.project-page #payment .tab-btn:focus-visible {
 }
 body.project-page #payment .pay-panel .card-head {border-color:var(--project-table-rule)}
 body.project-page #payment .pay-panel .card-head h4 {color:var(--project-table-gold)}
+
+/* Only the accordion contents: keep section heading accents unchanged. */
+body:is(.project-page,.news-article) .featured-projects-card .featured-projects-list > .featured-projects-item:not(:last-child) {
+    border-bottom-color:transparent;
+}
+body.project-page #du-an-noi-bat-khac > p.small {
+    text-align:center;
+}
