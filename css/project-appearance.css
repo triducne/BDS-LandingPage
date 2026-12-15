@@ -392,3 +392,40 @@ body.project-appearance :is(.related-list-toggle,.related-list-tools input):focu
     outline: 2px solid var(--gold);
     outline-offset: 2px;
 }
+
+/* Keep the search shortcut unobtrusive and preserve the full mobile tap target. */
+body.project-appearance .site-info-navbar .project-search-nav-button {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    order: 3;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: 8px;
+    padding: 0;
+    border: 1px solid var(--project-appearance-rule);
+    border-radius: 9px;
+    color: var(--gold);
+    background: #11100c;
+}
+body.project-appearance .site-info-navbar .project-search-nav-button:hover {
+    border-color: var(--gold);
+}
+body.project-appearance .site-info-navbar .project-search-nav-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+@media (max-width:991.98px) {
+    body.project-appearance .site-info-navbar .project-search-nav-button {
+        order: 0;
+        width: 44px;
+        height: 44px;
+        margin-inline-start: auto;
+        margin-inline-end: 8px;
+    }
+}
+@media (min-width:992px) and (max-width:1199.98px) {
+    body.project-appearance .site-info-navbar .navbar-nav .nav-link {
+        padding-inline: .5rem;
+    }
+}

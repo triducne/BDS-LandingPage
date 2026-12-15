@@ -168,3 +168,46 @@
         render();
     }
 })();
+
+/* A project-only header shortcut; focus stays on the existing local search field. */
+(() => {
+    const body = document.body;
+    const search = document.querySelector('.project-search');
+    const input = search?.querySelector('input[type="search"]');
+    if (!body.classList.contains('project-appearance') || !input) return;
+    const install = () => {
+        const nav = document.querySelector('nav.site-info-navbar');
+        const toggler = nav?.querySelector('.navbar-toggler');
+        const glyph = search.querySelector('form svg');
+        if (!toggler || !glyph) return false;
+        if (nav.querySelector('.project-search-nav-button')) return true;
+        const button = document.createElement('button');
+        button.className = 'project-search-nav-button';
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Tìm thông tin dự án');
+        button.setAttribute('aria-controls', input.id);
+        button.title = 'Tìm thông tin dự án';
+        button.append(glyph.cloneNode(true));
+        toggler.before(button);
+        button.addEventListener('click', () => {
+            const menu = nav.querySelector('.navbar-collapse.show');
+            if (menu && window.bootstrap?.Collapse) {
+                window.bootstrap.Collapse.getOrCreateInstance(menu, { toggle:false }).hide();
+            }
+            input.focus({preventScroll:true});
+            requestAnimationFrame(() => {
+                const bottom = menu ? button.getBoundingClientRect().bottom + 8 : nav.getBoundingClientRect().bottom;
+                window.scrollTo({
+                    top: Math.max(0, search.getBoundingClientRect().top + window.scrollY - bottom - 14),
+                    behavior: 'auto'
+                });
+            });
+        });
+        return true;
+    };
+    if (install()) return;
+    const host = document.querySelector('[data-include^="/shared/site-navbar.html"]');
+    if (!host) return;
+    const observer = new MutationObserver(() => { if (install()) observer.disconnect(); });
+    observer.observe(host, {childList:true,subtree:true});
+})();
