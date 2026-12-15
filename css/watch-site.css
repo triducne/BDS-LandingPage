@@ -29,3 +29,5 @@
 .watch-primary-nav a{display:block;min-height:44px;padding:10px 12px}
 }
 @media(max-width:570px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}.foot-pages{grid-column:1/-1}.foot-page-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}}
+
+.watch-hero{max-width:38rem;margin:0 auto 1rem;padding:0 .15rem}.watch-hero h1{margin:.25rem 0 .45rem}.watch-hero .description{margin:.25rem auto 0;color:#dfd2bd;line-height:1.45;font-size:clamp(.90rem,2.6vw,1rem)}
