@@ -1,0 +1,69 @@
+/* Shared table colors for the project detail templates. No layout changes to accordions or tabs. */
+body.project-page {
+    --project-table-surface:#100e0b;
+    --project-table-row:#16130f;
+    --project-table-row-alt:#1b1711;
+    --project-table-heading:#2a2115;
+    --project-table-border:#58452c;
+    --project-table-rule:#4e3d28;
+    --project-table-paper:#f5f0e7;
+    --project-table-muted:#d8cebd;
+    --project-table-gold:#f5d68e;
+}
+body.project-page .project-data-card {
+    background:var(--project-table-surface)!important;
+    border:1px solid var(--project-table-border)!important;
+    color:var(--project-table-paper)!important;
+    box-shadow:0 12px 30px #0005!important;
+}
+body.project-page .project-data-card .project-data-table {
+    --bs-table-bg:var(--project-table-row);
+    --bs-table-color:var(--project-table-paper);
+    --bs-table-border-color:var(--project-table-rule);
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    overflow:hidden;
+    border:1px solid var(--project-table-rule);
+    border-radius:10px;
+    overflow-wrap:anywhere;
+}
+body.project-page .project-data-card .project-data-table thead th {
+    --bs-table-bg:var(--project-table-heading);
+    --bs-table-color:var(--project-table-gold);
+}
+body.project-page .project-data-card .project-data-table tbody tr:nth-child(even) > * {
+    --bs-table-bg:var(--project-table-row-alt);
+}
+body.project-page .project-data-card .project-data-table[aria-labelledby="bang-gia"] tbody td {
+    --bs-table-color:var(--project-table-gold);
+    font-variant-numeric:tabular-nums;
+}
+body.project-page .project-data-card .project-data-table tbody tr:last-child > * {border-bottom:0}
+body.project-page .project-data-card > p {color:var(--project-table-muted)}
+/* The existing cross-project price comparison is a list, not a native table. */
+body.project-page #du-an-noi-bat-khac.featured-projects-card {
+    background:var(--project-table-surface);
+    border-color:var(--project-table-border);
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-summary {
+    background:var(--project-table-heading);
+    color:var(--project-table-gold);
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-list {
+    background:var(--project-table-surface);
+    border-color:var(--project-table-rule);
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-item {
+    background:var(--project-table-row);
+    border-color:var(--project-table-rule);
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-item:nth-child(even) {
+    background:var(--project-table-row-alt);
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-item:is(:hover,:focus-visible,:active) {
+    background:var(--project-table-heading);
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-item .project-name {color:var(--project-table-paper)}
+body.project-page #du-an-noi-bat-khac .featured-projects-item .project-location {color:var(--project-table-muted)}
+body.project-page #du-an-noi-bat-khac .featured-projects-item .project-price {color:var(--project-table-gold)}

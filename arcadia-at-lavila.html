@@ -202,6 +202,7 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
 <style>html{font-display:swap;}</style>
     <link rel="stylesheet" href="/css/responsive.css?v=footer-palette-20261215a">
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
+<link rel="stylesheet" href="/css/project-tables.css?v=warm-20261215a">
 </head>
 
 <body class="project-page arcadia">
@@ -607,42 +608,8 @@ BẢNG GIÁ ARCADIA AT LAVILA
 </h2>
 <p class="section-note project-payment-note">Anh/chị hãy xác nhận lịch thanh toán 1% mỗi tháng theo mã căn và chính sách đang áp dụng qua kênh chính thức của dự án trước khi giao dịch. <a href="/terms-of-use.html">Điều khoản sử dụng</a>.</p>
 
-<style>
-/* Arcadia price table: warm black, ivory and footer gold. */
-body.arcadia #payment .arcadia-price-card {
-    --arc-price-paper:#f5f0e7;
-    --arc-price-gold:#f5d68e;
-    background:#100e0b;
-    border:1px solid #58452c;
-    color:var(--arc-price-paper);
-    box-shadow:0 12px 30px #0005;
-}
-body.arcadia #payment .arcadia-price-card .arcadia-price-table {
-    --bs-table-bg:#16130f;
-    --bs-table-color:var(--arc-price-paper);
-    --bs-table-border-color:#4e3d28;
-    border-collapse:separate;
-    border-spacing:0;
-    overflow:hidden;
-    border:1px solid var(--bs-table-border-color);
-    border-radius:10px;
-}
-body.arcadia #payment .arcadia-price-table thead th {
-    --bs-table-bg:#2a2115;
-    --bs-table-color:var(--arc-price-gold);
-}
-body.arcadia #payment .arcadia-price-table tbody tr:nth-child(even) > * {
-    --bs-table-bg:#1b1711;
-}
-body.arcadia #payment .arcadia-price-table tbody td {
-    --bs-table-color:var(--arc-price-gold);
-    font-variant-numeric:tabular-nums;
-}
-body.arcadia #payment .arcadia-price-table tbody tr:last-child > * {border-bottom:0}
-body.arcadia #payment .arcadia-price-card .arcadia-price-note {color:#d8cebd}
-</style>
-<div class="arcadia-price-card rounded-3 p-2 p-sm-3 mb-4">
-  <table class="table arcadia-price-table align-middle mb-2" aria-labelledby="bang-gia">
+<div class="project-data-card rounded-3 p-2 p-sm-3 mb-4">
+  <table class="table align-middle mb-2 project-data-table" aria-labelledby="bang-gia">
     <thead><tr><th scope="col">Loại căn</th><th scope="col" class="text-end">Giá tham khảo</th></tr></thead>
     <tbody>
       <tr><th scope="row" class="fw-normal">Căn hộ 1 phòng ngủ</th><td class="text-end">3,9 tỷ</td></tr>
@@ -653,7 +620,7 @@ body.arcadia #payment .arcadia-price-card .arcadia-price-note {color:#d8cebd}
       <tr><th scope="row" class="fw-normal">Officetel</th><td class="text-end">2,6 tỷ đồng</td></tr>
     </tbody>
   </table>
-  <p class="small mb-0 px-2 arcadia-price-note">Giá chỉ để tham khảo. Xác nhận diện tích, giá, thuế và phí theo mã căn trước khi giao dịch.</p>
+  <p class="small mb-0 px-2 project-price-note">Giá chỉ để tham khảo. Xác nhận diện tích, giá, thuế và phí theo mã căn trước khi giao dịch.</p>
 </div>
 
 <h2 class="title" id="thanh-toan">
