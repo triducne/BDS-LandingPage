@@ -142,22 +142,19 @@ body.project-page.arcadia #main-content .featured-projects-list > .featured-proj
     }
 }
 
-/* Consistent outline for every Arcadia section and content panel; the hero image remains untouched. */
-body.project-page.arcadia #main-content .section:not(.hero,.hero-highlights) {
-    border-radius: var(--arcadia-frame-radius);
-    box-shadow: inset 0 0 0 1px var(--arcadia-rule) !important;
+/* Do not outline whole sections; only functional groups keep a frame. */
+body.project-page.arcadia #main-content .section:not(.hero) {
+    border-color: transparent !important;
+    box-shadow: none !important;
 }
-body.project-page.arcadia #main-content :is(.info-box, .schedule-card, .faq-item, .featured-projects-card,
-    .project-data-card, #form .contact-card) {
+body.project-page.arcadia #main-content :is(.info-box, .legal-schedule, .schedule-card, .faq-item, #form .contact-card) {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+body.project-page.arcadia #main-content :is(.featured-projects-card, .project-data-card) {
     border: 1px solid var(--arcadia-rule) !important;
     border-radius: var(--arcadia-frame-radius);
     box-shadow: none !important;
-}
-@media (min-width:768px) {
-    body.project-page.arcadia #main-content .hero-highlights.section {
-        border-radius: var(--arcadia-frame-radius);
-        box-shadow: inset 0 0 0 1px var(--arcadia-rule) !important;
-    }
 }
 
 /* Keep the quick-card outline clear of the image directly above it. */
