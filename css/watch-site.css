@@ -8,18 +8,7 @@
 .watch-primary-nav .watch-register{color:#f2d187;border:1px solid #997b3d;padding-inline:12px}
 .watch-menu-toggle{display:none;width:46px;height:46px;flex:0 0 46px;place-items:center;background:#111;border:1px solid #615331;color:#ebcf91;border-radius:9px;cursor:pointer;padding:0}
 .watch-menu-toggle:focus-visible,.watch-primary-nav a:focus-visible{outline:2px solid #ebcf91;outline-offset:2px}
-.site-footer{background:#080808;color:#e1d8cb;border-top:1px solid #38322b;padding:20px 16px 12px;text-align:center}
-.foot-wrap{width:min(100%,68rem);margin:auto}
-.foot-brand p,.foot-copyright,.foot-disclosure p,.foot-video-credit{margin:.2rem 0}
-.foot-wordmark{font:700 1.55rem/1.2 Georgia,serif;color:#ebcf91;text-decoration:none}
-.foot-brand .foot-byline,.foot-video-credit,.foot-copyright{font-size:.82rem;color:#c4b9ab}
-.foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px auto 10px}
-.foot-group,.foot-group.foot-pages{display:block;margin:0;min-width:0}
-.foot-group h2{color:#ebcf91;font-size:.95rem;margin:0 0 .25rem}
-.site-footer .foot-group a{display:block;color:#a3ccff;text-decoration:none;overflow-wrap:anywhere;border:0;border-radius:0;padding:1px 0;line-height:1.35;font-size:.85rem}
-.site-footer .foot-group a:hover{text-decoration:underline}
-.foot-pledges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;list-style:none;padding:0;margin:0 0 4px;color:#ebcf91}
-.foot-disclosure{border-top:1px solid #302a24;padding-top:10px;font-size:.8rem}
+.foot-video-credit{margin:.2rem 0;text-align:center;font-size:.82rem;color:#c4b9ab}
 @media(max-width:820px){
 .watch-header-row{min-height:62px;padding:8px 14px}
 .watch-brand img{max-width:145px;height:38px}
@@ -28,6 +17,5 @@
 .watch-primary-nav[data-open]{display:grid}
 .watch-primary-nav a{display:block;min-height:44px;padding:10px 12px}
 }
-@media(max-width:570px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}.foot-pages{grid-column:1/-1}.foot-page-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}}
 
 .watch-hero{max-width:38rem;margin:0 auto 1rem;padding:0 .15rem}.watch-hero h1{margin:.25rem 0 .45rem}.watch-hero .description{margin:.25rem auto 0;color:#dfd2bd;line-height:1.45;font-size:clamp(.90rem,2.6vw,1rem)}
