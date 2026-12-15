@@ -99,3 +99,8 @@ body #footer.site-footer-v2 a:is(:hover,:focus-visible,:active) {
     color:var(--foot-hover)!important;
     -webkit-text-fill-color:var(--foot-hover)!important;
 }
+
+/* A warm charcoal footer separates project pages from their flat black content. */
+body.project-appearance .site-footer.site-footer-v2 {
+    background:#13110e;
+}
