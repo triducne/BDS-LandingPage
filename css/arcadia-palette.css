@@ -21,7 +21,7 @@ body.project-page.arcadia #main-content .section:not(.hero,.hero-highlights) {
     background: var(--arcadia-section) !important;
     border-color: #2e281d !important;
 }
-body.project-page.arcadia #main-content .section:not(.hero-highlights) > .container {
+body.project-page.arcadia #main-content .section > .container {
     background: transparent !important;
 }
 body.project-page.arcadia #main-content :is(.overview-panel, .location-panel,
