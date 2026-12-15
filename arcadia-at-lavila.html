@@ -204,7 +204,7 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <link rel="stylesheet" href="/css/project-tables.css?v=compact-20261215e">
 <link rel="stylesheet" href="/css/editorial-links.css?v=20261215a">
-<link rel="stylesheet" href="/css/arcadia-palette.css?v=20261215-table">
+<link rel="stylesheet" href="/css/arcadia-palette.css?v=20261215-framegap">
 <style id="arcadia-connected-quick-grid">
 body.project-page.arcadia #main-content .section:not(.hero,.hero-highlights) {
     padding-block:clamp(26px,4vw,54px);
@@ -213,7 +213,7 @@ body.project-page.arcadia #main-content #schedule {padding-bottom:clamp(14px,2vw
 body.project-page.arcadia #main-content #faq {padding-top:clamp(20px,2.6vw,34px)}
 @media (max-width:767.98px) {
 body.project-page.arcadia #main-content .hero-highlights {
-    padding:0;
+    padding:0 0 10px;
     border-inline:0;
     border-radius:0;
     box-shadow:none !important;
@@ -221,7 +221,8 @@ body.project-page.arcadia #main-content .hero-highlights {
 body.project-page.arcadia #main-content .hero-highlights > .container {
     width:100% !important;
     max-width:none !important;
-    padding:0 !important;
+    padding:0 12px !important;
+    box-sizing:border-box;
 }
 body.project-page.arcadia #main-content .hero-highlights .hero-quick {
     display:grid !important;
@@ -238,11 +239,12 @@ body.project-page.arcadia #main-content .hero-highlights .quick-card {
     display:flex !important;
     width:100% !important;
     min-width:0 !important;
-    min-height:100px !important;
+    min-height:90px !important;
     height:auto !important;
     max-width:none !important;
     margin:0 !important;
-    padding:clamp(11px,2vw,22px) clamp(8px,1.1vw,16px) !important;
+    padding:10px 8px !important;
+    gap:3px !important;
     background:var(--arcadia-panel) !important;
     border:0 !important;
     border-radius:0 !important;
@@ -258,8 +260,17 @@ body.project-page.arcadia #main-content .hero-highlights .quick-card :is(strong,
     max-width:100%;
     white-space:normal !important;
     overflow-wrap:anywhere;
-    font-size:clamp(.875rem,1.15vw,1rem) !important;
+    font-size:.875rem !important;
     line-height:1.35;
+}
+body.project-page.arcadia #main-content .hero-highlights .quick-card i {
+    width:28px;
+    height:28px;
+    margin-block-end:0;
+    font-size:1rem;
+}
+body.project-page.arcadia #main-content .hero-highlights .quick-card span {
+    font-size:.8125rem !important;
 }
 }
 </style>
