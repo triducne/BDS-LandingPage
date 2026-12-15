@@ -82,16 +82,63 @@ document.addEventListener("DOMContentLoaded", async () => {
         .find(link => link.pathname === window.location.pathname && !link.hash);
     currentInfoLink?.setAttribute('aria-current', 'page');
 
-    if (document.body.classList.contains('homepage')) {
-        const floatingActions = document.querySelector('.floating');
+    // Keep the fixed contact shortcuts out of the way of reading and form interactions.
+    const floatingActions = document.querySelector('body > .floating, [data-include^="/shared/floating.html"] > .floating');
+    if (floatingActions) {
+        const smallScreen = matchMedia('(max-width: 991.98px)');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const footer = document.querySelector('.site-footer');
-
-        if (floatingActions && footer && 'IntersectionObserver' in window) {
-            const footerObserver = new IntersectionObserver(([entry]) => {
-                floatingActions.classList.toggle('is-hidden', entry.isIntersecting);
-            });
-            footerObserver.observe(footer);
+        const homeContact = document.querySelector('.hero.home-bio .home-bio-contacts');
+        const searchPanels = Array.from(document.querySelectorAll('.project-search-results, .section-search-panel'));
+        const visual = window.visualViewport;
+        let scrolling = false;
+        let idleTimer = 0;
+        let frame = 0;
+        let lastHidden;
+        const isOnScreen = (node) => {
+            if (!node || node.hidden) return false;
+            const rect = node.getBoundingClientRect();
+            const top = visual?.offsetTop || 0;
+            return rect.height > 0 && rect.bottom > top && rect.top < top + (visual?.height || innerHeight) - 10;
+        };
+        const render = () => {
+            frame = 0;
+            const focused = document.activeElement;
+            const editing = focused?.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
+            // A keyboard user already on a contact link can finish using it.
+            const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
+                || searchPanels.some(isOnScreen) || (smallScreen.matches && (scrolling || isOnScreen(homeContact))));
+            if (lastHidden === hidden) return;
+            lastHidden = hidden;
+            floatingActions.classList.toggle('is-hidden', hidden);
+            floatingActions.inert = hidden;
+            floatingActions.style.opacity = hidden ? '0' : '';
+            floatingActions.style.transform = hidden ? 'translateY(8px)' : '';
+            floatingActions.style.pointerEvents = hidden ? 'none' : '';
+        };
+        const queue = () => { if (!frame) frame = requestAnimationFrame(render); };
+        const onScroll = () => {
+            if (smallScreen.matches) {
+                scrolling = true;
+                clearTimeout(idleTimer);
+                idleTimer = setTimeout(() => { scrolling = false; queue(); }, 720);
+            }
+            queue();
+        };
+        const syncMotion = () => { floatingActions.style.transition = reducedMotion.matches ? 'none' : ''; };
+        syncMotion();
+        reducedMotion.addEventListener?.('change', syncMotion);
+        window.addEventListener('scroll', onScroll, {passive:true});
+        window.addEventListener('resize', queue, {passive:true});
+        visual?.addEventListener('resize', queue, {passive:true});
+        for (const event of ['focusin','focusout','input','search','click','keydown']) {
+            document.addEventListener(event, queue);
         }
+        if ('MutationObserver' in window) {
+            const observer = new MutationObserver(queue);
+            for (const panel of searchPanels) observer.observe(panel, {attributes:true,attributeFilter:['hidden']});
+        }
+        render();
     }
 
     // Keep the initial viewport position intact while the page content loads.
