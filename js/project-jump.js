@@ -14,7 +14,7 @@
         const block = node.closest('details');
         if (node.matches('summary') && block) return plain(block.textContent);
         const nearby = [];
-        for (let el = node.nextElementSibling; el && !/^H[1-6]$/.test(el.tagName); el = el.nextElementSibling) {
+        for (let el = node.nextElementSibling; el && !el.matches('h1,h2,h3,h4,h5,h6,section'); el = el.nextElementSibling) {
             nearby.push(plain(el.textContent));
         }
         return nearby.join(' ').slice(0, 4000);
@@ -82,16 +82,18 @@
         close();
         if (updateUrl) history.pushState(null, '', '#' + encodeURIComponent(node.id));
         requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
+            node.focus({preventScroll:true});
+            let viewportAnchor = node;
             for (let el=node.parentElement; el && el !== document.body; el=el.parentElement) {
                 if (el.scrollHeight > el.clientHeight && /^(auto|scroll)$/.test(getComputedStyle(el).overflowY)) {
-                    el.scrollTop += node.getBoundingClientRect().top - el.getBoundingClientRect().top - 10;
+                    el.scrollTop += viewportAnchor.getBoundingClientRect().top - el.getBoundingClientRect().top - 10;
+                    viewportAnchor = el;
                 }
             }
             const navbar = document.querySelector('nav.navbar.fixed-top');
             const offset = Math.max(0, navbar?.getBoundingClientRect().bottom || 0) + 14;
-            if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
-            node.focus({preventScroll:true});
-            window.scrollTo({top: Math.max(0, node.getBoundingClientRect().top + window.scrollY - offset), behavior:'auto'});
+            window.scrollTo({top: Math.max(0, viewportAnchor.getBoundingClientRect().top + window.scrollY - offset), behavior:'auto'});
         }));
     }
 
