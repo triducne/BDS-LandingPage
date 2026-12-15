@@ -29,9 +29,19 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .8rem;margin:1r
 nav a{padding:.5rem .7rem;border:1px solid #6c5732;border-radius:.5rem}
 footer{border-width:1px 0 0;font-size:.85rem;color:#d9cdbb}
 </style>
+<link rel="stylesheet" href="/css/watch-site.css?v=1">
+<script src="/js/watch-site.js?v=1" defer></script>
 </head>
 <body>
-<header><a href="/"><img src="/images/logo.svg" alt="Trí Đức Realty"></a></header>
+<header class="watch-site-header">
+<div class="watch-header-row">
+<a class="watch-brand" href="/" aria-label="Trí Đức Realty, trang chủ"><img src="/images/logo.svg" alt="Trí Đức Realty"></a>
+<button class="watch-menu-toggle" type="button" aria-controls="watch-primary-nav" aria-expanded="false" aria-label="Mở menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M4 7h18M4 13h18M4 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<nav class="watch-primary-nav" id="watch-primary-nav" aria-label="Điều hướng chính">
+<a href="/">Trang chủ</a><a href="/about.html">Giới thiệu</a><a href="/#projects">Dự án</a><a href="/#news">Tin tức</a><a href="/contact.html">Liên hệ</a><a class="watch-register" href="/#contact">Đăng ký</a>
+</nav>
+</div>
+</header>
 <main>
 <p class="kicker">Video Arcadia at Lavila</p>
 <h1>Xem video: Căn hộ trong khu đô thị 60 ha khác gì căn hộ riêng lẻ?</h1>
@@ -43,6 +53,45 @@ footer{border-width:1px 0 0;font-size:.85rem;color:#d9cdbb}
 <a href="/arcadia-at-lavila.html#video-arcadia">Xem bộ 7 video Arcadia</a>
 </nav>
 </main>
-<footer>Trí Đức Realty · Video được phát qua TikTok · <a href="/privacy-policy.html">Chính sách bảo mật</a></footer>
+<footer class="site-footer site-footer-v2" id="footer" aria-label="Chân trang Trí Đức Realty">
+    <div class="foot-wrap">
+        <div class="foot-brand">
+            <a class="foot-wordmark" href="/" aria-label="Trí Đức Realty, trang chủ">Trí Đức <span>Realty</span></a>
+            <p>Kênh tư vấn bất động sản độc lập</p>
+            <p class="foot-byline">Nguyễn Trí Đức · Tây và Nam Sài Gòn</p>
+        </div>
+        <div class="foot-grid">
+            <section class="foot-group" aria-labelledby="foot-contact-title">
+                <h2 id="foot-contact-title">Liên hệ tư vấn</h2>
+                <a class="foot-phone" href="tel:0876914621">0876 914 621</a>
+                <!--email_off--><a href="mailto:realtytriduc@gmail.com">realtytriduc@gmail.com</a><!--/email_off-->
+                <a href="https://zalo.me/0876914621">Nhắn Zalo cho em Đức</a>
+            </section>
+            <section class="foot-group" aria-labelledby="foot-social-title">
+                <h2 id="foot-social-title">Mạng xã hội</h2>
+                <a href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer">Facebook Trí Đức Realty</a>
+                <div class="foot-tiktok" role="group" aria-label="Hai kênh TikTok">
+                    <a href="https://www.tiktok.com/@realty.triduc" target="_blank" rel="noopener noreferrer" aria-label="TikTok Trí Đức Realty">Trí Đức Realty – TikTok</a>
+                    <a href="https://www.tiktok.com/@triduc.realty" target="_blank" rel="noopener noreferrer" aria-label="TikTok Trí Đức Realty – Bản Tin BĐS">Bản Tin BĐS – TikTok</a>
+                </div>
+            </section>
+            <nav class="foot-group foot-pages" aria-labelledby="foot-pages-title">
+                <h2 id="foot-pages-title">Về website</h2>
+                <div class="foot-page-links">
+                    <a href="/about.html">Giới thiệu</a>
+                    <a href="/contact.html">Liên hệ</a>
+                    <a href="/privacy-policy.html">Chính sách bảo mật</a>
+                    <a href="/terms-of-use.html">Điều khoản sử dụng</a>
+                </div>
+            </nav>
+        </div>
+        <div class="foot-disclosure">
+            <ul class="foot-pledges" aria-label="Cam kết tư vấn"><li>Không thu phí tư vấn</li><li>Không nhận đặt cọc</li></ul>
+            <p>Giá bán, chính sách, pháp lý và tiến độ mang tính tham khảo. Anh/chị hãy đối chiếu thông tin chính thức của chủ đầu tư trước khi giao dịch.</p>
+        </div>
+        <p class="foot-video-credit">Video được phát qua TikTok.</p>
+        <p class="foot-copyright">© 2026 Trí Đức Realty</p>
+    </div>
+</footer>
 </body>
 </html>
