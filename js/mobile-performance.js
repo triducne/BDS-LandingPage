@@ -46,9 +46,9 @@
             requestIdleCallback(() => {
                 // Prefetch popular project pages
                 const prefetchLinks = [
-                    '/thewincity.html',
+                    '/the-win-city.html',
                     '/arcadia-at-lavila.html',
-                    '/vlasta.html'
+                    '/vlasta-premier.html'
                 ];
                 prefetchLinks.forEach(href => {
                     const link = document.createElement('link');
