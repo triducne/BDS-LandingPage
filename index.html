@@ -297,6 +297,17 @@ body.homepage #about .about-card-brief{display:none}
 @media (min-width:992px) { #tin-tuc-thi-truong { scroll-margin-top:145px; } }
 </style>
 <style id="home-nav-search-style">
+body.homepage #projects #project-search-panel {
+    margin:0 0 1rem;border-inline-start-width:1px;
+}
+body.homepage #project-search-panel .home-search-category {
+    display:block;margin-bottom:.12rem;color:#cfb77d;font-size:.72rem;letter-spacing:.04em;
+}
+body.homepage #project-search-panel .home-search-more {
+    display:block;min-height:44px;margin:.65rem auto 0;padding:.35rem .8rem;
+    background:transparent;color:#f0d68a;border:1px solid #63543a;border-radius:8px;
+}
+body.homepage #project-search-panel .home-search-more[hidden] {display:none}
 body.homepage #projects .home-project-search {
     position:relative;width:min(100%,560px);margin:0 auto clamp(14px,2.4vw,24px);
 }
@@ -512,24 +523,24 @@ GIỚI THIỆU
 
 <!-- DỰ ÁN -->
 
-<section id="projects" class="section bg-light" data-section-search="dự án">
+<section id="projects" class="section bg-light" data-home-search>
 
 <div class="container">
 
-<form id="home-project-search" class="section-search-form home-project-search" role="search" aria-label="Tìm dự án">
-    <label class="visually-hidden" for="project-search-input">Tên dự án</label>
+<form id="home-project-search" class="section-search-form home-project-search" role="search" aria-label="Tìm trên trang chủ">
+    <label class="visually-hidden" for="project-search-input">Tìm trên trang chủ</label>
     <svg class="home-project-search-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-    <input id="project-search-input" type="search" placeholder="Tìm dự án theo tên…" autocomplete="off">
+    <input id="project-search-input" type="search" placeholder="Tìm dự án, tin tức và thông tin…" autocomplete="off">
     <button type="reset">Xóa</button>
 </form>
-
-<div class="section-search-header">
-    <h2 class="title">DỰ ÁN NỔI BẬT</h2>
-</div>
 
 <div class="section-search-panel" id="project-search-panel" hidden>
     <p class="section-search-status" role="status"></p>
     <ul class="section-search-results"></ul>
+</div>
+
+<div class="section-search-header">
+    <h2 class="title">DỰ ÁN NỔI BẬT</h2>
 </div>
 
 <div class="project-carousel position-relative">
@@ -1221,8 +1232,8 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'home-nav-search';
-        button.title = 'Tìm dự án';
-        button.setAttribute('aria-label', 'Tìm dự án');
+        button.title = 'Tìm trên trang chủ';
+        button.setAttribute('aria-label', 'Tìm trên trang chủ');
         button.setAttribute('aria-controls', 'home-project-search');
         button.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
         toggler.before(button);
@@ -1240,6 +1251,102 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     if (install()) return;
     const observer = new MutationObserver(() => { if (install()) observer.disconnect(); });
     observer.observe(document.body, {childList:true,subtree:true});
+})();
+</script>
+<script id="home-page-search">
+(() => {
+    const form = document.getElementById('home-project-search');
+    const input = document.getElementById('project-search-input');
+    const panel = document.getElementById('project-search-panel');
+    const results = panel?.querySelector('.section-search-results');
+    const status = panel?.querySelector('[role="status"]');
+    if (!form || !input || !results || !status) return;
+    const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+    const clean = value => (value || '').replace(/\s+/g,' ').trim();
+    const read = (el,selector) => clean(el?.querySelector(selector)?.textContent);
+    const entries = [];
+    const seen = new Set();
+    function add(title, description, href, category, extra = '') {
+        title = clean(title);
+        description = clean(description);
+        if (!title || !href) return;
+        const key = href + '|' + normalize(title);
+        if (seen.has(key)) return;
+        seen.add(key);
+        entries.push({title, description, href, category, titleKey:normalize(title), key:normalize([title,description,category,extra].join(' '))});
+    }
+    for (const [selector,category] of [['#projects','Dự án'],['#news','Tin tức']]) {
+        const section = document.querySelector(selector);
+        for (const slide of section?.querySelectorAll('.project-card-slide') || []) {
+            const link = slide.querySelector('a[href]');
+            add(read(slide,'h5'),read(slide,'.project-description'),link?.getAttribute('href'),category);
+        }
+    }
+    const hero = document.querySelector('.hero.home-bio');
+    const about = document.querySelector('#about');
+    const contact = document.querySelector('#contact');
+    const footer = document.querySelector('#footer');
+    add(read(hero,'h1'),read(hero,'.home-bio-intro'),'#home-title','Giới thiệu',read(hero,'.home-bio-role'));
+    add(read(about,'h2'),read(about,'p'),'#about','Trang chủ');
+    for (const term of about?.querySelectorAll('dt') || []) {
+        add(term.textContent,term.nextElementSibling?.textContent,'#about','Giới thiệu');
+    }
+    add('Dự án nổi bật','Danh sách dự án căn hộ trên trang chủ.','#projects','Trang chủ');
+    add('Tin tức thị trường','Tin bất động sản, hạ tầng và quy hoạch.','#tin-tuc-thi-truong','Trang chủ');
+    add(read(contact,'h2'),clean(contact?.textContent),'#contact','Liên hệ');
+    add('Thông tin tư vấn và lưu ý',read(footer,'.foot-disclosure'),'#footer','Chân trang');
+    for (const link of document.querySelectorAll('.home-bio-contacts a[href], #about a[href], nav.site-info-navbar .nav-link[href], #footer a[href]')) {
+        const href = link.getAttribute('href');
+        if (!href || href === '/' || href === '/#projects' || href === '/#tin-tuc-thi-truong' || href === '/#contact') continue;
+        add(link.getAttribute('aria-label') || link.textContent,'',href,'Liên kết',link.textContent);
+    }
+    // The shared navigation can load after the first paint; include its stable destinations.
+    add('Hạ tầng','Tin hạ tầng và quy hoạch.','/ha-tang/','Liên kết');
+    add('Blog dự án','Bài viết về dự án.','/blog/','Liên kết');
+    add('Liên hệ','Gọi điện hoặc nhắn Zalo cho Trí Đức Realty.','/bio/','Liên kết');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'home-search-more';
+    more.hidden = true;
+    panel.append(more);
+    let expanded = false;
+    function show() {
+        const query = normalize(input.value);
+        results.replaceChildren();
+        panel.hidden = !query;
+        more.hidden = true;
+        if (!query) { status.textContent = ''; return; }
+        const words = query.split(' ');
+        const score = entry => (entry.titleKey === query ? 25 : entry.titleKey.startsWith(query) ? 12 : entry.titleKey.includes(query) ? 8 : 0)
+            + words.filter(word => entry.titleKey.includes(word)).length * 2;
+        const hits = entries.filter(entry => words.every(word => entry.key.includes(word))).sort((a,b) => score(b) - score(a));
+        status.textContent = hits.length ? 'Tìm thấy ' + hits.length + ' kết quả trên trang chủ.' : 'Không tìm thấy nội dung phù hợp.';
+        for (const item of expanded ? hits : hits.slice(0,8)) {
+            const row = document.createElement('li'), link = document.createElement('a'), category = document.createElement('span');
+            category.className = 'home-search-category';
+            category.textContent = item.category;
+            link.href = item.href;
+            link.append(category,document.createTextNode(item.title));
+            if (item.description) {
+                const small = document.createElement('small');
+                small.textContent = item.description.length > 155 ? item.description.slice(0,152).trimEnd() + '…' : item.description;
+                link.append(small);
+            }
+            row.append(link);
+            results.append(row);
+        }
+        if (!expanded && hits.length > 8) {
+            more.hidden = false;
+            more.textContent = 'Xem thêm ' + (hits.length - 8) + ' kết quả';
+        }
+    }
+    function run() { expanded = false; show(); }
+    input.addEventListener('input',run);
+    input.addEventListener('search',run);
+    form.addEventListener('submit',event => { event.preventDefault(); show(); });
+    form.addEventListener('reset',event => { event.preventDefault(); input.value = ''; run(); input.focus(); });
+    more.addEventListener('click',() => { expanded = true; show(); results.children[8]?.querySelector('a')?.focus(); });
+    if (input.value) show();
 })();
 </script>
 </body>
