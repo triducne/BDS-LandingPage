@@ -297,6 +297,17 @@ body.homepage #about .about-card-brief{display:none}
 @media (min-width:992px) { #tin-tuc-thi-truong { scroll-margin-top:145px; } }
 </style>
 <style id="home-nav-search-style">
+body.homepage #projects .home-project-search {
+    position:relative;width:min(100%,560px);margin:0 auto clamp(14px,2.4vw,24px);
+}
+body.homepage #projects .home-project-search-icon {
+    position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);
+    color:#d4af37;pointer-events:none;
+}
+body.homepage #projects .home-project-search input {
+    padding-inline-start:40px;font-size:1rem;border-color:#63543a;background:#13110e;
+}
+body.homepage #projects .home-project-search input:placeholder-shown + button {display:none}
 body.homepage nav.site-info-navbar .home-nav-search {
     display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
     padding:0;margin-inline-start:8px;border:1px solid #5a4b31;border-radius:9px;
@@ -505,20 +516,18 @@ GIỚI THIỆU
 
 <div class="container">
 
+<form id="home-project-search" class="section-search-form home-project-search" role="search" aria-label="Tìm dự án">
+    <label class="visually-hidden" for="project-search-input">Tên dự án</label>
+    <svg class="home-project-search-icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="project-search-input" type="search" placeholder="Tìm dự án theo tên…" autocomplete="off">
+    <button type="reset">Xóa</button>
+</form>
+
 <div class="section-search-header">
     <h2 class="title">DỰ ÁN NỔI BẬT</h2>
-    <button class="section-search-toggle" type="button" aria-expanded="false" aria-controls="project-search-panel" hidden>
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        Tìm dự án
-    </button>
 </div>
 
 <div class="section-search-panel" id="project-search-panel" hidden>
-    <form class="section-search-form" role="search" aria-label="Tìm dự án">
-        <label class="visually-hidden" for="project-search-input">Tên dự án</label>
-        <input id="project-search-input" type="search" placeholder="Ví dụ The Win City" autocomplete="off">
-        <button type="reset">Xóa</button>
-    </form>
     <p class="section-search-status" role="status"></p>
     <ul class="section-search-results"></ul>
 </div>
@@ -1103,7 +1112,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 <script src="/js/main.js?v=lead-post-20261215-news" defer></script>
-<script src="/js/section-search.js?v=news-search-2" defer></script>
+<script src="/js/section-search.js?v=project-search-open" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
 <script>
@@ -1201,10 +1210,9 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
 </script>
 <script id="home-nav-search-script">
 (() => {
-    const panel = document.getElementById('project-search-panel');
+    const form = document.getElementById('home-project-search');
     const input = document.getElementById('project-search-input');
-    const toggle = document.querySelector('[aria-controls="project-search-panel"]');
-    if (!panel || !input || !toggle) return;
+    if (!form || !input) return;
     const install = () => {
         const nav = document.querySelector('nav.site-info-navbar');
         const toggler = nav?.querySelector('.navbar-toggler');
@@ -1215,7 +1223,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
         button.className = 'home-nav-search';
         button.title = 'Tìm dự án';
         button.setAttribute('aria-label', 'Tìm dự án');
-        button.setAttribute('aria-controls', 'project-search-panel');
+        button.setAttribute('aria-controls', 'home-project-search');
         button.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
         toggler.before(button);
         button.addEventListener('click', () => {
@@ -1223,13 +1231,9 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
             if (menu && window.bootstrap?.Collapse) {
                 window.bootstrap.Collapse.getOrCreateInstance(menu, {toggle:false}).hide();
             }
-            if (panel.hidden) toggle.click();
-            if (panel.hidden) return;
             input.focus({preventScroll:true});
-            const header = document.querySelector('#projects .section-search-header');
             const bottom = menu ? button.getBoundingClientRect().bottom + 8 : nav.getBoundingClientRect().bottom;
-            const target = header || input;
-            window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top + window.scrollY - bottom - 14),behavior:'instant'});
+            window.scrollTo({top:Math.max(0,form.getBoundingClientRect().top + window.scrollY - bottom - 14),behavior:'instant'});
         });
         return true;
     };
