@@ -81,8 +81,8 @@ content="Trí Đức Realty">
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <link rel="stylesheet" href="/css/project-tables.css?v=compact-20261215e">
 <link rel="stylesheet" href="/css/editorial-links.css?v=20261215a">
-<link rel="stylesheet" href="/css/project-appearance.css?v=20261215-amenities">
-<script defer src="/js/project-jump.js?v=20261215"></script>
+<link rel="stylesheet" href="/css/project-appearance.css?v=20261215-search">
+<script defer src="/js/project-jump.js?v=20261215-search"></script>
 </head>
 
 <body class="project-page project-appearance vlasta">
@@ -171,9 +171,15 @@ content="Trí Đức Realty">
 </section>
 
 <!-- TỔNG QUAN -->
-<div class="project-jump">
-  <nav class="project-jump-desktop" aria-label="Điều hướng trong dự án"><span class="project-jump-label" aria-hidden="true">Trong trang này</span><a class="project-jump-link" href="#project-heading-overview">Tổng quan</a><a class="project-jump-link" href="#vi-tri">Vị trí</a><a class="project-jump-link" href="#tien-ich">Tiện ích</a><a class="project-jump-link" href="#bang-gia">Bảng giá</a><a class="project-jump-link" href="#project-heading-legal">Pháp lý</a><a class="project-jump-link" href="#tien-do">Tiến độ</a></nav>
-  <details class="project-jump-mobile"><summary>Trong trang này</summary><nav aria-label="Điều hướng trong dự án"><a class="project-jump-link" href="#project-heading-overview">Tổng quan</a><a class="project-jump-link" href="#vi-tri">Vị trí</a><a class="project-jump-link" href="#tien-ich">Tiện ích</a><a class="project-jump-link" href="#bang-gia">Bảng giá</a><a class="project-jump-link" href="#project-heading-legal">Pháp lý</a><a class="project-jump-link" href="#tien-do">Tiến độ</a></nav></details>
+<div class="project-search" hidden>
+  <form role="search" aria-label="Tìm thông tin trong dự án">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+    <label for="project-search-input" class="visually-hidden">Tìm thông tin dự án</label>
+    <input id="project-search-input" type="search" placeholder="Tìm thông tin dự án…" autocomplete="off" enterkeyhint="search" aria-controls="project-search-results">
+  </form>
+  <div id="project-search-results" class="project-search-results" hidden>
+    <p role="status" aria-live="polite"></p><ul></ul>
+  </div>
 </div>
 <section id="overview" class="section">
 
