@@ -1,0 +1,23 @@
+/* Match the homepage navigation without changing the article hero or body. */
+body.blog-article > .navbar.index-matched-nav{background:rgba(0,0,0,.96)!important}
+body.blog-article > .navbar.index-matched-nav #menu .nav-link,
+body.blog-article > .navbar.index-matched-nav #menu .nav-link:is(:hover,:focus,:active){
+ color:var(--page-text,#f4efe3)!important;font-weight:400!important;background:none!important;box-shadow:none!important
+}
+body.blog-article > .navbar.index-matched-nav #menu .nav-link strong{font-weight:inherit!important}
+body.blog-article > .navbar.index-matched-nav #menu .nav-link:focus-visible{outline:2px solid #f4d06f;outline-offset:2px}
+@media(min-width:992px) and (max-width:1366px){
+ body.blog-article > .navbar.index-matched-nav #menu{flex:1 1 auto;min-width:0}
+ body.blog-article > .navbar.index-matched-nav #menu .navbar-nav{display:grid;width:min(100%,440px);grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;margin-inline-start:auto}
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item{width:100%;min-width:0}
+ body.blog-article > .navbar.index-matched-nav #menu .nav-link{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;margin:0!important;padding:8px 4px;text-align:center}
+}
+@media(max-width:991.98px){
+ body.blog-article > .navbar.index-matched-nav > .container{flex-wrap:wrap}
+ body.blog-article > .navbar.index-matched-nav #menu{flex:0 0 100%;width:100%;min-width:0}
+ body.blog-article > .navbar.index-matched-nav #menu .navbar-nav{display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:0;margin:8px 0 0!important}
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item{width:100%;min-width:0}
+ body.blog-article > .navbar.index-matched-nav #menu .nav-link{display:flex;justify-content:flex-start;align-items:center;width:100%;min-height:44px;margin:0!important;padding:8px 12px;text-align:left}
+ body.blog-article > .navbar.index-matched-nav .navbar-logo{width:auto;max-width:145px;height:38px;object-fit:contain}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler{min-width:46px;min-height:46px}
+}
