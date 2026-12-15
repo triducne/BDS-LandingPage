@@ -561,3 +561,6 @@ footer .bio-footer-bottom nav {
         transition-duration: .01ms !important;
     }
 }
+
+/* Neutral fallback for links without their own component color, including visited and detected links. */
+a:where(:any-link,[x-apple-data-detectors]) {color:inherit}

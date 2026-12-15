@@ -88,3 +88,14 @@ body .site-footer.site-footer-v2 .foot-group a.foot-link {justify-content:center
 @media (pointer:coarse) {
     body .site-footer.site-footer-v2 a.foot-link {min-height:44px}
 }
+
+/* Keep footer links ivory even after visiting them; interaction remains gold. */
+body #footer.site-footer-v2 a:any-link,
+body #footer.site-footer-v2 a[x-apple-data-detectors] {
+    color:var(--foot-paper)!important;
+    -webkit-text-fill-color:var(--foot-paper)!important;
+}
+body #footer.site-footer-v2 a:is(:hover,:focus-visible,:active) {
+    color:var(--foot-hover)!important;
+    -webkit-text-fill-color:var(--foot-hover)!important;
+}

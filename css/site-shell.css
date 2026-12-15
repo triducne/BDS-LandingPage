@@ -66,3 +66,6 @@ body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header
  body nav.navbar.navbar-expand-lg .navbar-toggler-icon::before,body nav.navbar.navbar-expand-lg .navbar-toggler-icon::after,
  body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::before,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::after{transition:none}
 }
+
+/* Neutral fallback for links without their own component color, including visited and detected links. */
+a:where(:any-link,[x-apple-data-detectors]) {color:inherit}
