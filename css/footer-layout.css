@@ -84,10 +84,6 @@ body .site-footer.site-footer-v2 a.foot-link:is(:hover,:focus-visible,:active) {
 .site-footer-v2 .foot-disclosure p {margin:0;color:var(--foot-muted);font-size:.75rem;line-height:1.5}
 .site-footer-v2 .foot-disclosure .foot-pledges {margin:0 0 .23rem;color:var(--foot-paper);font-weight:650}
 .site-footer-v2 .foot-copyright {margin:8px 0 0;padding:0;text-align:center;color:var(--foot-muted);font-size:.73rem;line-height:1.45}
-@media (min-width:660px) {
-    .site-footer-v2 .foot-grid {grid-template-columns:1.25fr 1fr}
-    .site-footer-v2 .foot-group:first-child .foot-links {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.7rem}
-}
 @media (pointer:coarse) {
     body .site-footer.site-footer-v2 a.foot-link {min-height:44px}
 }
