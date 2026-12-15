@@ -67,5 +67,28 @@ body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header
  body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::before,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::after{transition:none}
 }
 
-/* Neutral fallback for links without their own component color, including visited and detected links. */
-a:where(:any-link,[x-apple-data-detectors]) {color:inherit}
+/* Match footer colors for standard text links across all site templates.
+   Visual controls retain component colors for contrast on filled backgrounds. */
+body {
+  --site-link-paper:#f5f0e7;
+  --site-link-gold:#f5d68e;
+  --bs-link-color:var(--site-link-paper);
+  --bs-link-color-rgb:245,240,231;
+  --bs-link-hover-color:var(--site-link-gold);
+  --bs-link-hover-color-rgb:245,214,142;
+}
+body a:is(:any-link,[x-apple-data-detectors]):not(:where(
+  .navbar a,.navbar-brand,.btn,[role="button"],.floating-btn,.home-bio-pill,
+  .watch-brand,.watch-register,.policy-jump,.policy-toc a,.site-footer-v2 a,
+  .bio-card .brand,.bio-card .link,.bio-card .project,.bio-card .quick-nav a
+)) {
+  color:var(--site-link-paper)!important;
+  -webkit-text-fill-color:currentColor!important;
+  -webkit-tap-highlight-color:#f5d68e26;
+}
+body a:is(:any-link,[x-apple-data-detectors]):is(:hover,:active,:focus-visible):not(:where(
+  .navbar a,.navbar-brand,.btn,[role="button"],.floating-btn,.home-bio-pill,
+  .watch-brand,.watch-register,.policy-jump,.policy-toc a,.site-footer-v2 a,
+  .bio-card .brand,.bio-card .link,.bio-card .project,.bio-card .quick-nav a
+)) {color:var(--site-link-gold)!important}
+body.site-redirect {background:#0c0b0a;color:var(--site-link-paper);font:1rem/1.6 system-ui,sans-serif;padding:1rem}

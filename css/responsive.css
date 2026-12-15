@@ -888,20 +888,7 @@ body #leadForm select#project.form-select option {
     }
 }
 
-body a[href]:not(:where(
-    .navbar a,
-    .btn,
-    .floating-btn,
-    .project-card-slide a,
-    .featured-projects-item,
-    .bio-card .brand,
-    .bio-card .link,
-    .bio-card .project,
-    .bio-card .quick-nav a
-)),
-.site-footer-phone strong {
-    color: #6ea8fe !important;
-}
+.site-footer-phone strong { color: inherit; }
 
 @media (max-width: 767.98px) {
     #about .about-layout {
