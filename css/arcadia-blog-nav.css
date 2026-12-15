@@ -49,3 +49,33 @@ body.blog-article > .navbar.index-matched-nav #menu .nav-link:focus-visible{outl
 @media(prefers-reduced-motion:reduce){
  body.blog-article > .navbar.index-matched-nav .navbar-toggler,body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::before,body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::after{transition:none}
 }
+
+/* Keep the expanded panel opaque and visually separate from the hero. */
+@media(max-width:991.98px){
+ body.blog-article > .navbar.index-matched-nav #menu .navbar-nav{
+   width:100%;max-height:72vh;max-height:72svh;overflow:auto;overscroll-behavior:contain;
+   gap:1px;padding:6px;margin:6px 0 4px!important;border:1px solid #58452c;border-radius:15px;
+   background:linear-gradient(160deg,#1c1812 0%,#100e0c 65%);box-shadow:0 15px 30px #000a
+ }
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item{padding:0 4px;border:0}
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item + .nav-item{
+   border-top:1px solid rgba(239,209,144,.14)
+ }
+ body.blog-article > .navbar.index-matched-nav #menu .nav-link{
+   min-height:44px;justify-content:flex-start;padding:9px 12px!important;border-radius:8px;
+   letter-spacing:.01em;text-transform:none
+ }
+ body.blog-article > .navbar.index-matched-nav #menu .nav-link:hover{
+   background:rgba(242,207,139,.09)!important
+ }
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item:last-child{
+   padding:5px 4px 3px
+ }
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item:last-child .nav-link{
+   justify-content:center;background:#eacc82!important;border:1px solid #f2d995;
+   color:#201809!important;min-height:44px
+ }
+ body.blog-article > .navbar.index-matched-nav #menu .nav-item:last-child .nav-link:is(:hover,:focus-visible){
+   background:#f3d995!important;color:#201809!important
+ }
+}
