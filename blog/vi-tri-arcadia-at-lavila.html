@@ -87,6 +87,12 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
     aspect-ratio:9 / 16!important;border-radius:0!important;
   }
 }
+/* Keep the existing portrait player immediately below this article's hero. */
+body.blog-article .blog-video-lead{padding-block:clamp(16px,3vw,32px) 0;text-align:center}
+body.blog-article .blog-video-lead .article-video{width:100%;max-width:680px;margin:0 auto;text-align:center}
+body.blog-article .blog-video-lead h2{margin:0 0 .7rem;font-size:clamp(20px,3vw,26px);line-height:1.25;text-transform:none}
+body.blog-article .blog-video-lead p{margin:.5rem auto .85rem;max-width:52ch}
+body.blog-article .blog-video-lead .btn{margin:0 .16rem .4rem;max-width:100%;white-space:normal}
 </style>
 </head>
 <body class="project-page blog-article">
@@ -118,6 +124,18 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
       <div class="hero-actions"><a href="#article" class="btn btn-gold hero-btn">ĐỌC BÀI VIẾT</a></div>
     </div></div>
   </section>
+  <section class="bg-light blog-video-lead" aria-labelledby="blog-video-title">
+    <div class="container">
+      <aside class="article-video">
+          <h2 id="blog-video-title">Xem video của em Đức</h2>
+          <div class="mb-3 mx-auto tiktok-portrait-frame" style="width:100%;max-width:360px;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#111">
+            <iframe src="https://www.tiktok.com/player/v1/7717523062786313473?autoplay=0&amp;loop=0&amp;rel=0" title="Video TikTok: Vị trí Arcadia và hạ tầng khu Nam" width="360" height="640" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
+          </div>
+          <a class="btn btn-gold" href="https://www.tiktok.com/@realty.triduc/video/7717523062786313473" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok me-2" aria-hidden="true"></i>Mở trên TikTok</a>
+          <a class="btn btn-outline-light" href="/video/vi-tri-arcadia-at-lavila.html">Xem trang video riêng</a>
+        </aside>
+    </div>
+  </section>
   <section class="section bg-light" id="article">
     <div class="container">
       <article class="news-main" aria-labelledby="blog-title">
@@ -131,14 +149,6 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
 <h2>Metro 4, Metro 10 và các kết nối còn phải theo dõi</h2>
 <p>Metro 4 và Metro 10 là hạ tầng tương lai, chưa phải lựa chọn đi làm thực tế tại dự án. Anh chị có thể theo dõi hướng tuyến, vị trí ga và ngày vận hành khi cơ quan có thẩm quyền công bố; không dùng khoảng cách tới ga ước tính để tính thời gian đi lại. Cầu cạn Nguyễn Văn Linh cũng nên được đọc theo tình trạng hồ sơ, không như đường đã mở. Với các cầu và Vành đai 3, hãy kiểm tra riêng từng đoạn hoặc nút giao mà mình dự định đi qua.</p>
 <p>Nếu phải chốt một việc trước khi đi xem Arcadia, em Đức sẽ thử tuyến đi hằng ngày ngay bây giờ. Hạ tầng tương lai là thông tin để cân nhắc thêm, không thay cho hành trình thực tế.</p>
-        <aside class="article-video my-4" aria-label="Video liên quan">
-          <h2>Xem video của em Đức</h2>
-          <div class="mb-3 mx-auto tiktok-portrait-frame" style="width:100%;max-width:360px;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#111">
-            <iframe src="https://www.tiktok.com/player/v1/7717523062786313473?autoplay=0&amp;loop=0&amp;rel=0" title="Video TikTok: Vị trí Arcadia và hạ tầng khu Nam" width="360" height="640" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
-          </div>
-          <a class="btn btn-gold" href="https://www.tiktok.com/@realty.triduc/video/7717523062786313473" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok me-2" aria-hidden="true"></i>Mở trên TikTok</a>
-          <a class="btn btn-outline-light" href="/video/vi-tri-arcadia-at-lavila.html">Xem trang video riêng</a>
-        </aside>
         <aside class="article-cta" aria-label="Xem dự án Arcadia at Lavila">
           <h2>Xem thêm về Arcadia at Lavila</h2>
           <p>Xem vị trí, mặt bằng và các thông tin khác trong trang dự án. Em Đức hỗ trợ tư vấn miễn phí, không nhận đặt cọc qua website.</p>

@@ -87,6 +87,12 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
     aspect-ratio:9 / 16!important;border-radius:0!important;
   }
 }
+/* Keep the existing portrait player immediately below this article's hero. */
+body.blog-article .blog-video-lead{padding-block:clamp(16px,3vw,32px) 0;text-align:center}
+body.blog-article .blog-video-lead .article-video{width:100%;max-width:680px;margin:0 auto;text-align:center}
+body.blog-article .blog-video-lead h2{margin:0 0 .7rem;font-size:clamp(20px,3vw,26px);line-height:1.25;text-transform:none}
+body.blog-article .blog-video-lead p{margin:.5rem auto .85rem;max-width:52ch}
+body.blog-article .blog-video-lead .btn{margin:0 .16rem .4rem;max-width:100%;white-space:normal}
 </style>
 </head>
 <body class="project-page blog-article">
@@ -118,6 +124,18 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
       <div class="hero-actions"><a href="#article" class="btn btn-gold hero-btn">ĐỌC BÀI VIẾT</a></div>
     </div></div>
   </section>
+  <section class="bg-light blog-video-lead" aria-labelledby="blog-video-title">
+    <div class="container">
+      <aside class="article-video">
+<h2 id="blog-video-title">Xem video của em Đức</h2>
+<div class="mb-3 mx-auto tiktok-portrait-frame" style="width:100%;max-width:360px;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#111">
+            <iframe src="https://www.tiktok.com/player/v1/7708684593401990408?autoplay=0&amp;loop=0&amp;rel=0" title="Video TikTok: Cảnh quan Lavila Township" width="360" height="640" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
+          </div>
+          <a class="btn btn-gold" style="white-space:normal" href="https://www.tiktok.com/@triduc.realty/video/7708684593401990408" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok me-2" aria-hidden="true"></i>Mở trên TikTok</a>
+          <a class="btn btn-outline-light" href="/video/canh-quan-lavila-township.html">Xem trang video riêng</a>
+</aside>
+    </div>
+  </section>
   <section class="section bg-light" id="article">
     <div class="container">
       <article class="news-main" aria-labelledby="blog-title">
@@ -129,14 +147,6 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
 <h2>Nhìn rõ ranh giới giữa toàn khu và phân khu Arcadia</h2>
 <p>Không gian xanh của Lavila Township và các tiện ích bên trong Arcadia không phải cùng một danh mục. Khi xem sơ đồ hoặc clip, anh chị nên hỏi: lối nào đang đi được, khu nào cần quyền ra vào, hạng mục nào mới thể hiện trong quy hoạch hoặc phối cảnh? Có hướng nhìn ra hồ cũng không có nghĩa lối đi xuống hồ nằm ngay dưới sảnh.</p>
 <p>Trước khi chọn một căn vì thích cảnh quan, em Đức gợi ý đánh dấu trên sơ đồ đúng tòa, sảnh ra vào và điểm anh chị muốn đến. Sau đó kiểm tra tuyến đi thực tế. Nếu anh chị muốn hiểu những tiện ích phía bên trong các tòa, em có bài riêng về <a href="/blog/tien-ich-arcadia-at-lavila.html">tiện ích Arcadia từ phố Arcades đến vườn trên cao</a>.</p>
-<aside class="article-video my-4" aria-label="Video liên quan">
-<h2>Xem video của em Đức</h2>
-<div class="mb-3 mx-auto tiktok-portrait-frame" style="width:100%;max-width:360px;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#111">
-            <iframe src="https://www.tiktok.com/player/v1/7708684593401990408?autoplay=0&amp;loop=0&amp;rel=0" title="Video TikTok: Cảnh quan Lavila Township" width="360" height="640" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:100%;border:0"></iframe>
-          </div>
-          <a class="btn btn-gold" style="white-space:normal" href="https://www.tiktok.com/@triduc.realty/video/7708684593401990408" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok me-2" aria-hidden="true"></i>Mở trên TikTok</a>
-          <a class="btn btn-outline-light" href="/video/canh-quan-lavila-township.html">Xem trang video riêng</a>
-</aside>
 <aside class="article-cta" aria-label="Đọc thêm về Arcadia">
 <h2>Đọc thêm về Arcadia</h2>
 <ul><li><a href="/arcadia-at-lavila.html">Xem trang dự án Arcadia at Lavila</a></li><li><a href="/blog/can-ho-khu-do-thi-60ha-khac-gi-can-ho-rieng-le.html">Căn hộ trong khu đô thị 60 ha khác gì căn hộ riêng lẻ?</a></li></ul>
