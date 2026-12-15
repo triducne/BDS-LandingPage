@@ -322,7 +322,10 @@ body.project-page.project-appearance :is(main,#main-content) #amenities .ameniti
     overflow-wrap: anywhere;
     line-height: 1.3;
 }
-body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-card :is(h3,h4,p) {
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-card :is(h3,h4) {
+    text-align: left;
+}
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-card p {
     text-align: center;
 }
 body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-card > ul {
