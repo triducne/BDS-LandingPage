@@ -99,7 +99,12 @@ body.blog-article #form{scroll-margin-top:96px}
 @media (max-width:767.98px) {
   .article-video .tiktok-portrait-frame{position:relative;aspect-ratio:auto!important}
   .article-video .tiktok-portrait-frame::before{content:"";display:block;padding-top:177.7778%}
-  .article-video .tiktok-portrait-frame>iframe{position:absolute;inset:0}
+  /* The shared project CSS applies a landscape aspect ratio to iframes at <=576px. */
+  body.project-page.blog-article .article-video .tiktok-portrait-frame>iframe{
+    position:absolute;inset:0;
+    width:100%!important;height:100%!important;max-height:none!important;
+    aspect-ratio:9 / 16!important;border-radius:0!important;
+  }
 }
 </style>
 </head>
