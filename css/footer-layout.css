@@ -8,7 +8,7 @@
     min-width:0;
     margin:0;
     border:0;
-    background:radial-gradient(ellipse at 50% -55%,#302315 0,transparent 68%),#0c0b0a;
+    background:#080808;
     color:var(--foot-paper);
     text-align:left;
     padding:clamp(20px,4vw,38px) max(12px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
@@ -28,7 +28,7 @@
     padding:clamp(10px,2.3vw,20px) clamp(9px,2.7vw,25px);
     border:0;
     border-radius:clamp(12px,2vw,16px);
-    background:#ffffff06;
+    background:transparent;
 }
 .site-footer-v2 .foot-group h2 {
     margin:0 0 .25rem;

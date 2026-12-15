@@ -124,6 +124,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     initAnchorNav();
 
+    if (document.body.classList.contains('homepage')) {
+        const newsJump = document.querySelector('.site-info-navbar [data-news-jump]');
+        newsJump?.addEventListener('click', () => {
+            const menu = newsJump.closest('.navbar-collapse');
+            if (menu?.classList.contains('show') && window.bootstrap?.Collapse) {
+                window.bootstrap.Collapse.getOrCreateInstance(menu, {toggle: false}).hide();
+            }
+        });
+    }
+
     // Don't auto-scroll to hash on initial page load
     // This prevents jumping on fresh visits
     // Users can still navigate by clicking links or directly using anchors

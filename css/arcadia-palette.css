@@ -1,14 +1,17 @@
 /* Arcadia only. Keep the hero, media, geometry and shared price/related panels intact. */
 body.project-page.arcadia {
-    --arcadia-canvas: #0a0908;
-    --arcadia-section: #10100e;
-    --arcadia-panel: #171510;
-    --arcadia-field: #11100e;
+    --arcadia-canvas: #080808;
+    --arcadia-section: #080808;
+    --arcadia-panel: #080808;
+    --arcadia-field: #080808;
     --arcadia-rule: #534629;
     --gold: #d4af37;
     --gold-dark: #b8882c;
     --gold-soft: #d4af3726;
     --project-table-gold: var(--gold);
+    --project-table-surface: var(--arcadia-section);
+    --project-table-row: var(--arcadia-section);
+    --project-table-heading: var(--arcadia-section);
     --page-text: #f4efe3;
     --muted: #cbbda8;
     background: var(--arcadia-canvas) !important;
@@ -53,7 +56,7 @@ body.project-page.arcadia #main-content #amenities .amenities-tab:focus-visible 
     outline-offset: 2px;
 }
 body.project-page.arcadia #main-content .faq-item[open] > summary {
-    background: #241e13;
+    background: var(--arcadia-section);
     color: var(--gold);
 }
 body.project-page.arcadia #main-content .featured-projects-item i {
@@ -66,4 +69,19 @@ body.project-page.arcadia #main-content :is(.faq-item:not([open]) > summary, .sc
 body.project-page.arcadia #main-content .hero-highlights {
     --page-text: #ffffff;
     --gold: #d4af37;
+}
+
+/* Only the background is unified: keep information hierarchy, gold controls and imagery. */
+body.project-page.arcadia #main-content :is(.hero-highlights, .quick-card, .featured-projects-card,
+    .carousel-inner, .carousel-img-container, .carousel-caption, .carousel-counter, .carousel-thumbnails,
+    .faq-scroll, .faq-sidebar, .contact-copy) {
+    background: var(--arcadia-section) !important;
+    box-shadow: none !important;
+}
+body.project-page.arcadia #main-content :is(.featured-projects-icon, .faq-progress, .carousel-progress-bar-track) {
+    background: var(--arcadia-section) !important;
+}
+body.project-page.arcadia #main-content .featured-projects-card .featured-projects-icon {
+    outline: 1px solid var(--arcadia-rule);
+    outline-offset: -1px;
 }
