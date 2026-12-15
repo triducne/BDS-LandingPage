@@ -244,15 +244,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            if (message) {
-                message.innerHTML = `
-                <div class="alert alert-success mt-3">
-                    ✅ Đăng ký thành công!<br>
-                    Trí Đức Realty sẽ liên hệ với anh/chị trong thời gian sớm nhất.
-                </div>
-                `;
-            }
-
             form.reset();
             const currentPage = window.location.pathname || '/index.html';
             const normalizedPage = currentPage.startsWith('/') ? currentPage : `/${currentPage}`;
