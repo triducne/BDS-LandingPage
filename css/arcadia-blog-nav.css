@@ -21,3 +21,31 @@ body.blog-article > .navbar.index-matched-nav #menu .nav-link:focus-visible{outl
  body.blog-article > .navbar.index-matched-nav .navbar-logo{width:auto;max-width:145px;height:38px;object-fit:contain}
  body.blog-article > .navbar.index-matched-nav .navbar-toggler{min-width:46px;min-height:46px}
 }
+
+/* Compact homepage-style menu button, with a clear open/close state. */
+@media(max-width:991.98px){
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler{
+  display:grid;place-items:center;width:46px;height:46px;padding:0!important;
+  color:#f3d38a;border:1px solid #b996526b!important;border-radius:12px;
+  background:linear-gradient(155deg,#262016,#12100e)!important;
+  box-shadow:inset 0 1px 0 #f7dfaa15;transition:background .18s ease,border-color .18s ease
+ }
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler:hover,body.blog-article > .navbar.index-matched-nav .navbar-toggler[aria-expanded="true"]{border-color:#e0bb6c!important;background:linear-gradient(155deg,#362b19,#19140e)!important}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler:focus-visible{outline:2px solid #f3d38a;outline-offset:3px}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon{
+  display:block;position:relative;width:26px!important;height:26px!important;
+  background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat!important
+ }
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::before,body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::after{
+  content:"";position:absolute;left:4px;top:12px;width:18px;height:2px;border-radius:2px;
+  background:currentColor;transition:transform .2s ease
+ }
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::before{transform:translateY(-6px)}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::after{transform:translateY(6px)}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon{background:none!important}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before{transform:rotate(45deg)}
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after{transform:rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.blog-article > .navbar.index-matched-nav .navbar-toggler,body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::before,body.blog-article > .navbar.index-matched-nav .navbar-toggler .navbar-toggler-icon::after{transition:none}
+}
