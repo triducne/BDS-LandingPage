@@ -34,7 +34,7 @@
     margin:0 0 .25rem;
     padding:0;
     color:#f3d89b;
-    text-align:left;
+    text-align:center;
     text-shadow:none;
     text-transform:none;
     font-family:inherit;
@@ -80,6 +80,7 @@ body .site-footer.site-footer-v2 a.foot-link:is(:hover,:focus-visible,:active) {
 .site-footer-v2 .foot-pages {margin:9px auto 0}
 .site-footer-v2 .foot-page-links {display:flex;justify-content:center;flex-wrap:wrap;gap:0 clamp(10px,4vw,32px)}
 .site-footer-v2 .foot-page-links .foot-link {width:auto}
+body .site-footer.site-footer-v2 .foot-group a.foot-link {justify-content:center;text-align:center}
 .site-footer-v2 .foot-disclosure {max-width:66ch;margin:6px auto 0;padding:0 2px;border:0;color:var(--foot-muted);text-align:center}
 .site-footer-v2 .foot-disclosure p {margin:0;color:var(--foot-muted);font-size:.75rem;line-height:1.5}
 .site-footer-v2 .foot-disclosure .foot-pledges {margin:0 0 .23rem;color:var(--foot-paper);font-weight:650}
