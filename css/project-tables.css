@@ -1,11 +1,10 @@
 /* Shared table colors for the project detail templates. No layout changes to accordions or tabs. */
 body.project-page {
-    --project-table-surface:#100e0b;
-    --project-table-row:#16130f;
-    --project-table-row-alt:#1b1711;
-    --project-table-heading:#2a2115;
-    --project-table-border:#58452c;
-    --project-table-rule:#4e3d28;
+    --project-table-surface:#101010;
+    --project-table-row:#141414;
+    --project-table-heading:#1c1914;
+    --project-table-border:#655436;
+    --project-table-rule:#3b3225;
     --project-table-paper:#f5f0e7;
     --project-table-muted:#d8cebd;
     --project-table-gold:#f5d68e;
@@ -32,8 +31,11 @@ body.project-page .project-data-card .project-data-table thead th {
     --bs-table-bg:var(--project-table-heading);
     --bs-table-color:var(--project-table-gold);
 }
-body.project-page .project-data-card .project-data-table tbody tr:nth-child(even) > * {
-    --bs-table-bg:var(--project-table-row-alt);
+body.project-page .project-data-card .project-data-table > :is(thead,tbody) > tr > :is(th,td) {
+    background:var(--bs-table-bg)!important;
+    border-color:var(--project-table-rule)!important;
+    color:var(--bs-table-color)!important;
+    box-shadow:none!important;
 }
 body.project-page .project-data-card .project-data-table[aria-labelledby="bang-gia"] tbody td {
     --bs-table-color:var(--project-table-gold);
@@ -58,12 +60,47 @@ body.project-page #du-an-noi-bat-khac .featured-projects-item {
     background:var(--project-table-row);
     border-color:var(--project-table-rule);
 }
-body.project-page #du-an-noi-bat-khac .featured-projects-item:nth-child(even) {
-    background:var(--project-table-row-alt);
-}
 body.project-page #du-an-noi-bat-khac .featured-projects-item:is(:hover,:focus-visible,:active) {
-    background:var(--project-table-heading);
+    background:var(--project-table-row);
+    transform:none;
+    box-shadow:none;
+}
+body.project-page #du-an-noi-bat-khac .featured-projects-item:focus-visible {
+    outline:2px solid var(--project-table-gold);
+    outline-offset:-2px;
 }
 body.project-page #du-an-noi-bat-khac .featured-projects-item .project-name {color:var(--project-table-paper)}
 body.project-page #du-an-noi-bat-khac .featured-projects-item .project-location {color:var(--project-table-muted)}
 body.project-page #du-an-noi-bat-khac .featured-projects-item .project-price {color:var(--project-table-gold)}
+
+/* Match the price summaries and pricing/payment tabs without restyling CTAs or other sections. */
+body.project-page :is(#price .info-box, #payment .info-box#price, #payment .payment-frame) {
+    background:var(--project-table-surface)!important;
+    border-color:var(--project-table-border)!important;
+    color:var(--project-table-paper)!important;
+    box-shadow:0 12px 30px #0005!important;
+}
+body.project-page #payment :is(.payment-tabs, .pay-panel ul li) {
+    background:var(--project-table-row)!important;
+    border-color:var(--project-table-rule)!important;
+    color:var(--project-table-paper)!important;
+    box-shadow:none!important;
+}
+body.project-page #payment :is(.tab-btn, .tab-btn:hover, .tab-btn:active, .tab-btn:focus-visible, .tab-btn.active) {
+    background:var(--project-table-row)!important;
+    color:var(--project-table-paper)!important;
+    border-color:var(--project-table-rule)!important;
+    box-shadow:none!important;
+    transition:none;
+    transform:none;
+}
+body.project-page #payment .tab-btn.active {
+    color:var(--project-table-gold)!important;
+    border-color:#9d8253!important;
+}
+body.project-page #payment .tab-btn:focus-visible {
+    outline:2px solid var(--project-table-gold);
+    outline-offset:2px;
+}
+body.project-page #payment .pay-panel .card-head {border-color:var(--project-table-rule)}
+body.project-page #payment .pay-panel .card-head h4 {color:var(--project-table-gold)}
