@@ -5,28 +5,29 @@ body.project-page.arcadia {
     --arcadia-panel: #171510;
     --arcadia-field: #11100e;
     --arcadia-rule: #534629;
-    --gold: #d0ad60;
-    --gold-dark: #ad8742;
-    --gold-soft: #d0ad6026;
+    --gold: #d4af37;
+    --gold-dark: #b8882c;
+    --gold-soft: #d4af3726;
+    --project-table-gold: var(--gold);
     --page-text: #f4efe3;
     --muted: #cbbda8;
     background: var(--arcadia-canvas) !important;
     color: var(--page-text) !important;
 }
-body.project-page.arcadia #main-content .section:not(.hero) {
+body.project-page.arcadia #main-content .section:not(.hero,.hero-highlights) {
     background: var(--arcadia-section) !important;
     border-color: #2e281d !important;
 }
-body.project-page.arcadia #main-content .section > .container {
+body.project-page.arcadia #main-content .section:not(.hero-highlights) > .container {
     background: transparent !important;
 }
-body.project-page.arcadia #main-content :is(.quick-card, .overview-panel, .location-panel,
+body.project-page.arcadia #main-content :is(.overview-panel, .location-panel,
     .info-box, .legal-schedule, .schedule-card, .faq-item, #form .contact-card, #form .contact-form) {
     background: var(--arcadia-panel) !important;
     border-color: var(--arcadia-rule) !important;
     color: var(--page-text) !important;
 }
-body.project-page.arcadia #main-content :is(.schedule-date, .info-box h4) {
+body.project-page.arcadia #main-content :is(.title, .schedule-date, .info-box h4) {
     color: var(--gold) !important;
 }
 body.project-page.arcadia #main-content #form :is(.form-control, .form-select, .form-check-input) {
@@ -44,7 +45,7 @@ body.project-page.arcadia #main-content #amenities .amenities-tab {
     box-shadow: none !important;
 }
 body.project-page.arcadia #main-content #amenities .amenities-tab:is(.active, :hover) {
-    color: #f5d68e !important;
+    color: var(--gold) !important;
     border-color: #9d8253 !important;
 }
 body.project-page.arcadia #main-content #amenities .amenities-tab:focus-visible {
@@ -53,8 +54,16 @@ body.project-page.arcadia #main-content #amenities .amenities-tab:focus-visible 
 }
 body.project-page.arcadia #main-content .faq-item[open] > summary {
     background: #241e13;
-    color: #f5d68e;
+    color: var(--gold);
 }
 body.project-page.arcadia #main-content .featured-projects-item i {
     color: var(--gold) !important;
+}
+body.project-page.arcadia #main-content :is(.faq-item:not([open]) > summary, .schedule-description) {
+    color: var(--page-text) !important;
+}
+/* Keep the existing quick-card glyph and label colors on every screen. */
+body.project-page.arcadia #main-content .hero-highlights {
+    --page-text: #ffffff;
+    --gold: #d4af37;
 }

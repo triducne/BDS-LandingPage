@@ -204,18 +204,21 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <link rel="stylesheet" href="/css/project-tables.css?v=compact-20261215e">
 <link rel="stylesheet" href="/css/editorial-links.css?v=20261215a">
-<link rel="stylesheet" href="/css/arcadia-palette.css?v=20261215a">
+<link rel="stylesheet" href="/css/arcadia-palette.css?v=20261215b">
 <style id="arcadia-connected-quick-grid">
-body.project-page.arcadia #main-content .section:not(.hero) {
+body.project-page.arcadia #main-content .section:not(.hero,.hero-highlights) {
     padding-block:clamp(26px,4vw,54px);
     border-radius:0;
     box-shadow:none !important;
 }
 body.project-page.arcadia #main-content #schedule {padding-bottom:clamp(14px,2vw,24px)}
 body.project-page.arcadia #main-content #faq {padding-top:clamp(20px,2.6vw,34px)}
+@media (max-width:767.98px) {
 body.project-page.arcadia #main-content .hero-highlights {
     padding:0;
     border-inline:0;
+    border-radius:0;
+    box-shadow:none !important;
 }
 body.project-page.arcadia #main-content .hero-highlights > .container {
     width:100% !important;
@@ -242,6 +245,7 @@ body.project-page.arcadia #main-content .hero-highlights .quick-card {
     max-width:none !important;
     margin:0 !important;
     padding:clamp(11px,2vw,22px) clamp(8px,1.1vw,16px) !important;
+    background:var(--arcadia-panel) !important;
     border:0 !important;
     border-radius:0 !important;
     box-shadow:none !important;
@@ -259,15 +263,6 @@ body.project-page.arcadia #main-content .hero-highlights .quick-card :is(strong,
     font-size:clamp(.875rem,1.15vw,1rem) !important;
     line-height:1.35;
 }
-@media (min-width:768px) {
-    body.project-page.arcadia #main-content .hero-highlights .hero-quick {
-        grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    }
-}
-@media (min-width:1200px) {
-    body.project-page.arcadia #main-content .hero-highlights .hero-quick {
-        grid-template-columns:repeat(6,minmax(0,1fr)) !important;
-    }
 }
 </style>
 </head>
