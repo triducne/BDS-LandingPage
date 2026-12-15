@@ -1085,7 +1085,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- FOOTER -->
 
-<link rel="stylesheet" href="/css/footer-layout.css?v=14-black">
+<link rel="stylesheet" href="/css/footer-layout.css?v=16-line-spacing">
 <footer class="site-footer site-footer-v2" id="footer" aria-label="Chân trang Trí Đức Realty">
     <div class="foot-wrap">
         <div class="foot-grid">
@@ -1293,7 +1293,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     }
     add('Dự án nổi bật','Danh sách dự án căn hộ trên trang chủ.','#projects','Trang chủ');
     add('Tin tức thị trường','Tin bất động sản, hạ tầng và quy hoạch.','#tin-tuc-thi-truong','Trang chủ');
-    add(read(contact,'h2'),clean(contact?.textContent),'#contact','Liên hệ');
+    add(read(contact,'h2'),read(contact,'.business-form-disclosure'),'#contact','Liên hệ','số điện thoại đăng ký tư vấn miễn phí');
     add('Thông tin tư vấn và lưu ý',read(footer,'.foot-disclosure'),'#footer','Chân trang');
     for (const link of document.querySelectorAll('.home-bio-contacts a[href], #about a[href], nav.site-info-navbar .nav-link[href], #footer a[href]')) {
         const href = link.getAttribute('href');
