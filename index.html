@@ -273,17 +273,25 @@ body.homepage #about .about-card-brief{display:none}
 @media(min-width:992px){
  body.homepage > .hero.home-bio > picture.home-desktop-banner{
   position:absolute;inset:max(76px, calc(var(--index-desktop-nav-end, 77px) + 8px)) clamp(12px,1.6vw,26px) clamp(12px,1.6vw,24px);
-  overflow:hidden;border-radius:26px;isolation:isolate
+  overflow:hidden;border-radius:26px;isolation:isolate;z-index:0
  }
  body.homepage > .hero.home-bio::before{content:none!important}
  body.homepage > .hero.home-bio > picture.home-desktop-banner::before{
-  content:"";position:absolute;inset:0;z-index:1;background:#0005;pointer-events:none
+  content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 48%,rgba(5,8,14,.67) 0%,rgba(5,8,14,.43) 45%,rgba(5,8,14,.16) 100%);pointer-events:none
  }
  body.homepage > .hero.home-bio > picture.home-desktop-banner::after{
   content:"";position:absolute;inset:0;z-index:2;border:2px solid #d4af37;
   border-radius:inherit;pointer-events:none
  }
- body.homepage > .hero.home-bio .home-bio-card{border-color:#ffffff26}
+ body.homepage > .hero.home-bio > picture.home-desktop-banner img.hero-lcp{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  filter:none!important;transform:none!important;opacity:1!important;z-index:0
+ }
+ body.homepage > .hero.home-bio .home-bio-card{
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+  text-shadow:0 2px 12px #000c
+ }
+ body.homepage > .hero.home-bio .home-bio-card .home-bio-pill{text-shadow:none}
 }
 </style>
 </head>
