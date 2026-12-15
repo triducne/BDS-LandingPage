@@ -31,16 +31,29 @@
             while (document.getElementById(id)) id += '-x';
             node.id = id;
         }
-        return { node, title, key: fold(title), body: fold(parts(node)), featured: node.hasAttribute('data-project-jump-target') };
+        return { node, title, key: fold(title), body: fold(parts(node)) };
     }).filter(Boolean);
     if (!entries.length) return;
     root.hidden = false;
 
-    const close = () => { results.hidden = true; };
+    const close = () => {
+        results.hidden = true;
+        root.dispatchEvent(new Event('project-search-closed'));
+    };
+    root.addEventListener('project-search-dismiss', () => {
+        close();
+        input.blur();
+    });
     const show = () => {
         const q = fold(input.value);
         const terms = q.split(' ').filter(Boolean);
-        const options = !terms.length ? entries.filter(x => x.featured) : entries
+        if (!terms.length) {
+            results.hidden = true;
+            status.textContent = '';
+            list.replaceChildren();
+            return;
+        }
+        const options = entries
             .filter(x => terms.every(term => (x.key + ' ' + x.body).includes(term)))
             .map(x => ({...x, score: (x.key === q ? 100 : 0) + (x.key.includes(q) ? 40 : 0)
                 + terms.filter(term => x.key.split(' ').includes(term)).length * 9
@@ -48,7 +61,7 @@
             .sort((a,b) => b.score - a.score);
 
         list.replaceChildren();
-        status.textContent = terms.length ? (options.length ? 'Tìm thấy ' + options.length + ' mục.' : 'Không tìm thấy mục phù hợp.') : 'Các mục thường xem';
+        status.textContent = options.length ? 'Tìm thấy ' + options.length + ' mục.' : 'Không tìm thấy mục phù hợp.';
         for (const entry of options) {
             const li = document.createElement('li');
             const anchor = document.createElement('a');
@@ -101,10 +114,13 @@
     input.addEventListener('input', show);
     input.addEventListener('search', show);
     root.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') { close(); input.focus(); close(); }
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            root.dispatchEvent(new Event('project-search-dismiss'));
+        }
     });
     document.addEventListener('click', (event) => {
-        if (!root.contains(event.target)) close();
+        if (!root.contains(event.target) && !event.target.closest('.project-search-nav-button')) close();
     });
     form.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -187,9 +203,27 @@
         button.setAttribute('aria-label', 'Tìm thông tin dự án');
         button.setAttribute('aria-controls', input.id);
         button.title = 'Tìm thông tin dự án';
+        const setActive = (active) => {
+            const label = active ? 'Đóng tìm thông tin dự án' : 'Tìm thông tin dự án';
+            button.setAttribute('aria-pressed', String(active));
+            button.setAttribute('aria-label', label);
+            button.title = label;
+        };
+        setActive(false);
+        input.addEventListener('focus', () => setActive(true));
+        search.addEventListener('project-search-closed', () => setActive(false));
+        search.addEventListener('focusout', () => requestAnimationFrame(() => {
+            if (document.activeElement !== button && !search.contains(document.activeElement)) setActive(false);
+        }));
         button.append(glyph.cloneNode(true));
         toggler.before(button);
         button.addEventListener('click', () => {
+            if (button.getAttribute('aria-pressed') === 'true') {
+                search.dispatchEvent(new Event('project-search-dismiss'));
+                button.focus({preventScroll:true});
+                return;
+            }
+            setActive(true);
             const menu = nav.querySelector('.navbar-collapse.show');
             if (menu && window.bootstrap?.Collapse) {
                 window.bootstrap.Collapse.getOrCreateInstance(menu, { toggle:false }).hide();
