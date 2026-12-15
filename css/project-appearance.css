@@ -352,3 +352,40 @@ body.project-page.project-appearance nav.site-info-navbar.fixed-top {
     background: linear-gradient(180deg, #17140e 0%, #0b0a08 100%) !important;
     border-bottom-color: #54452a !important;
 }
+
+/* Search and full-list controls inside long related-content panels. */
+body.project-appearance .featured-projects-list .featured-projects-item[hidden],
+body.project-appearance .related-list-toggle[hidden] { display:none !important; }
+body.project-appearance .related-list-tools,
+body.project-appearance .related-list-footer {
+    padding: .45rem .8rem;
+}
+body.project-appearance .related-list-tools { border-top: 1px solid var(--project-appearance-divider); }
+body.project-appearance .related-list-tools input[type="search"] {
+    width: 100%;
+    min-height: 44px;
+    padding: .45rem .7rem;
+    border: 1px solid var(--project-appearance-rule) !important;
+    border-radius: 8px;
+    background: var(--project-appearance-field) !important;
+    color: var(--page-text) !important;
+    box-shadow: none !important;
+    font-size: .95rem;
+}
+body.project-appearance .related-list-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+}
+body.project-appearance .related-list-toggle {
+    min-height: 42px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--gold);
+    padding: .35rem .6rem;
+}
+body.project-appearance :is(.related-list-toggle,.related-list-tools input):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}

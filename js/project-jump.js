@@ -116,3 +116,55 @@
         if (direct) go(direct, false);
     }
 })();
+
+/* Keep long related lists compact, without dropping links from search or the full view. */
+(() => {
+    if (!document.body.classList.contains('project-appearance')) return;
+    const fold = (s) => s.toLowerCase().normalize('NFD')
+        .replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+    const limit = 3;
+    for (const panel of document.querySelectorAll('details.featured-projects-card')) {
+        const list = panel.querySelector(':scope > .featured-projects-list');
+        if (!list) continue;
+        const rows = [...list.querySelectorAll(':scope > .featured-projects-item')];
+        if (rows.length <= limit) continue;
+        const keys = rows.map(row => fold(row.textContent));
+        const controls = document.createElement('div');
+        controls.className = 'related-list-tools';
+        const input = document.createElement('input');
+        input.type = 'search';
+        input.placeholder = 'Tìm trong mục này…';
+        input.autocomplete = 'off';
+        input.setAttribute('aria-label', 'Tìm trong ' + (panel.querySelector('summary > span')?.textContent.trim() || 'danh sách'));
+        controls.append(input);
+        list.before(controls);
+        const status = document.createElement('p');
+        status.className = 'related-list-status mb-0';
+        status.setAttribute('role','status');
+        const footer = document.createElement('div');
+        footer.className = 'related-list-footer';
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'related-list-toggle';
+        footer.append(toggle,status);
+        list.after(footer);
+
+        let expanded = false;
+        const render = () => {
+            const words = fold(input.value).split(' ').filter(Boolean);
+            let shown = 0;
+            rows.forEach((row,i) => {
+                const visible = words.length ? words.every(w => keys[i].includes(w)) : (expanded || i < limit);
+                row.hidden = !visible;
+                if (visible) shown++;
+            });
+            toggle.hidden = words.length > 0;
+            toggle.textContent = expanded ? 'Thu gọn' : 'Xem tất cả (' + rows.length + ')';
+            status.textContent = words.length ? (shown ? 'Tìm thấy ' + shown + ' mục.' : 'Không tìm thấy mục phù hợp.') : '';
+        };
+        input.addEventListener('input',render);
+        input.addEventListener('search',render);
+        toggle.addEventListener('click',() => { expanded = !expanded; render(); });
+        render();
+    }
+})();
