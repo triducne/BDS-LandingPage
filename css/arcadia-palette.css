@@ -19,7 +19,7 @@ body.project-page.arcadia {
 }
 body.project-page.arcadia #main-content .section:not(.hero,.hero-highlights) {
     background: var(--arcadia-section) !important;
-    border-color: #2e281d !important;
+    border-color: transparent !important;
 }
 body.project-page.arcadia #main-content .section > .container {
     background: transparent !important;
@@ -84,4 +84,18 @@ body.project-page.arcadia #main-content :is(.featured-projects-icon, .faq-progre
 body.project-page.arcadia #main-content .featured-projects-card .featured-projects-icon {
     outline: 1px solid var(--arcadia-rule);
     outline-offset: -1px;
+}
+
+/* The page itself stays unboxed; use one thin outline for individual content panels. */
+body.project-page.arcadia #main-content .hero-highlights.section {
+    border-color: transparent !important;
+}
+body.project-page.arcadia #main-content :is(.info-box, .schedule-card, .faq-item,
+    .featured-projects-card, .project-data-card, #form .contact-card) {
+    border-color: var(--arcadia-rule) !important;
+}
+@media (min-width:768px) {
+    body.project-page.arcadia #main-content .hero-highlights .quick-card {
+        border-color: var(--arcadia-rule) !important;
+    }
 }
