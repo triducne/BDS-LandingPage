@@ -55,16 +55,16 @@ content="Nguyễn Trí Đức">
 
 
 
-<meta property="og:image" content="images/thewincity/wincity.webp">
+<meta property="og:image" content="https://triducrealty.com/images/thewincity/wincity.webp">
 <meta name="twitter:card" content="summary_large_image">
 
 
-<meta name="twitter:image" content="images/thewincity/wincity.webp">
-<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180x180.png">
-<link rel="shortcut icon" href="images/favicon-32x32.png">
+<meta name="twitter:image" content="https://triducrealty.com/images/thewincity/wincity.webp">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180x180.png">
+<link rel="shortcut icon" href="/images/favicon-32x32.png">
 
 <!-- Critical inline CSS for above-fold content -->
 <style>
@@ -78,12 +78,12 @@ content="Nguyễn Trí Đức">
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
 <!-- Optimized Google Fonts -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@700;800&display=swap"></noscript>
 <!-- LCP image preload with responsive sizes -->
-<link rel="preload" as="image" href="images/hero-banner.webp?v=2" media="(min-width:992px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/hero-banner.webp?v=2" media="(min-width:992px)" fetchpriority="high">
     <link rel="stylesheet" href="/css/responsive.css?v=footer-palette-20261215a">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&amp;family=Cormorant+Garamond:wght@700&amp;display=swap">
@@ -106,7 +106,7 @@ body.homepage > .hero.home-bio .hero-lcp{
   position:relative;z-index:2;display:grid;gap:14px;min-width:0;width:min(100%,540px);
   padding:clamp(18px,3vh,26px) clamp(15px,4vw,28px);color:var(--bio-paper);text-align:center;
   border:1px solid #d4af37b3;border-radius:25px;
-  background:linear-gradient(150deg,#000b,#000d),url('images/bio.png') center/cover no-repeat,#11100e;
+  background:linear-gradient(150deg,#000b,#000d),url('/images/bio.png') center/cover no-repeat,#11100e;
   box-shadow:0 25px 90px #000a,0 0 22px #d4af3714;
   font:500 .9rem/1.5 'Be Vietnam Pro',system-ui,sans-serif
 }
@@ -298,69 +298,18 @@ body.homepage #about .about-card-brief{display:none}
 
 <!-- NAVBAR -->
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-
-<div class="container">
-
-<a class="navbar-brand" href="#" aria-label="TRÍ ĐỨC REALTY">
-    <img src="images/logo.svg" alt="TRÍ ĐỨC REALTY" class="navbar-logo" width="180" height="50">
-</a>
-
-<button class="navbar-toggler"
-type="button"
-data-bs-toggle="collapse"
-data-bs-target="#menu"
-aria-controls="menu"
-aria-expanded="false"
-aria-label="Toggle navigation">
-
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
-<div class="collapse navbar-collapse" id="menu">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link" href="/about.html"><strong>Giới thiệu</strong></a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#projects"><strong>Dự án</strong></a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#news"><strong>Tin tức</strong></a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="/contact.html"><strong>Liên hệ</strong></a>
-</li>
-
-<li class="nav-item"><a class="nav-link" href="/ha-tang/">Hạ tầng</a></li>
-<li class="nav-item d-flex align-items-center">
-<a class="nav-link ms-3" href="#contact"><strong>Đăng ký</strong></a>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</nav>
+<div data-include="/shared/site-navbar.html?v=20261215"></div>
 
 <!-- HERO -->
 
 <section class="hero home-bio" aria-labelledby="home-title">
     <picture class="home-desktop-banner" aria-hidden="true">
         <source media="(max-width:991.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-        <img class="hero-lcp" src="images/hero-banner.webp?v=2" alt="" aria-hidden="true" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
+        <img class="hero-lcp" src="/images/hero-banner.webp?v=2" alt="" aria-hidden="true" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
     </picture>
     <div class="home-bio-card">
         <header>
-            <span class="home-bio-avatar"><span class="home-bio-avatar-clip"><img src="images/avatar.jpg" width="1752" height="2336" alt="" decoding="async"></span></span>
+            <span class="home-bio-avatar"><span class="home-bio-avatar-clip"><img src="/images/avatar.jpg" width="1752" height="2336" alt="" decoding="async"></span></span>
             <h1 class="home-bio-name" id="home-title">Nguyễn Trí Đức</h1>
             <p class="home-bio-role">Trí Đức Realty · Tư vấn bất động sản độc lập</p>
             <p class="home-bio-intro">Khám phá các dự án nổi bật và những thay đổi về hạ tầng trước khi chọn nhà ở khu Tây và Nam Sài Gòn.</p>
@@ -407,19 +356,19 @@ aria-label="Toggle navigation">
         <section class="featured-projects" aria-labelledby="home-mobile-featured-title">
             <h2 class="section-label" id="home-mobile-featured-title"><span>▣</span> Dự án nổi bật</h2>
             <div class="projects" aria-label="Danh sách dự án">
-                <a class="project" href="https://triducrealty.com/arcadia-at-lavila.html">
+                <a class="project" href="/arcadia-at-lavila.html">
                     <img src="/images/arcadia/arcadia-at-lavila.webp" alt="" width="320" height="180" loading="lazy">
                     <strong>Arcadia At Lavila</strong><small>Kiến trúc Pháp · Lavila 60 ha</small>
                 </a>
-                <a class="project" href="https://triducrealty.com/the-win-city.html">
+                <a class="project" href="/the-win-city.html">
                     <img src="/images/thewincity/wincity.webp" alt="" width="320" height="180" loading="lazy">
                     <strong>The Win City</strong><small>Cửa ngõ Tây Sài Gòn</small>
                 </a>
-                <a class="project" href="https://triducrealty.com/tt-genesis.html">
+                <a class="project" href="/tt-genesis.html">
                     <img src="/images/tt-genesis/tt-genesis-banner.webp" alt="" width="320" height="180" loading="lazy">
                     <strong>TT Genesis</strong><small>Nam Sài Gòn</small>
                 </a>
-                <a class="project" href="https://triducrealty.com/the-peak-garden.html">
+                <a class="project" href="/the-peak-garden.html">
                     <img src="/images/peakgarden/peakgarden.webp" alt="" width="320" height="180" loading="lazy">
                     <strong>The Peak Garden</strong><small>Nam Sài Gòn</small>
                 </a>
@@ -488,7 +437,7 @@ GIỚI THIỆU
 <div class="col-md-4 text-center home-about-portrait">
 
 <span class="avatar avatar-portrait">
-    <img loading="lazy" decoding="async" src="images/avatar.jpg" alt="Nguyễn Trí Đức" width="1752" height="2336">
+    <img loading="lazy" decoding="async" src="/images/avatar.jpg" alt="Nguyễn Trí Đức" width="1752" height="2336">
 </span>
 
 </div>
@@ -565,13 +514,13 @@ GIỚI THIỆU
     <div class="project-carousel-track">
             <div class="project-card-slide">
 
-<a href="arcadia-at-lavila.html" class="text-decoration-none text-white">
+<a href="/arcadia-at-lavila.html" class="text-decoration-none text-white">
 
 <div class="card project">
 
 <div class="project-img-container">
-    <img loading="lazy" decoding="async" src="images/arcadia/arcadia-at-lavila.webp" alt="" aria-hidden="true" class="project-img-blur" width="2048" height="1132">
-    <img loading="lazy" decoding="async" src="images/arcadia/arcadia-at-lavila.webp" alt="Arcadia At Lavila" class="project-img-main" width="2048" height="1132" onerror="this.style.display='none'">
+    <img loading="lazy" decoding="async" src="/images/arcadia/arcadia-at-lavila.webp" alt="" aria-hidden="true" class="project-img-blur" width="2048" height="1132">
+    <img loading="lazy" decoding="async" src="/images/arcadia/arcadia-at-lavila.webp" alt="Arcadia At Lavila" class="project-img-main" width="2048" height="1132" onerror="this.style.display='none'">
 </div>
 
 <div class="card-body">
@@ -593,8 +542,8 @@ Căn hộ kiến trúc Pháp trong khu đô thị Lavila 60 ha, với 8 ha công
             <a href="/the-win-city.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
-    <img loading="lazy" decoding="async" src="images/thewincity/wincity.webp" alt="" aria-hidden="true" class="project-img-blur" width="2561" height="1429">
-    <img loading="lazy" decoding="async" src="images/thewincity/wincity.webp" alt="The Win City" class="project-img-main" width="2561" height="1429">
+    <img loading="lazy" decoding="async" src="/images/thewincity/wincity.webp" alt="" aria-hidden="true" class="project-img-blur" width="2561" height="1429">
+    <img loading="lazy" decoding="async" src="/images/thewincity/wincity.webp" alt="The Win City" class="project-img-main" width="2561" height="1429">
 </div>
 
 <div class="card-body">
@@ -614,13 +563,13 @@ Căn hộ kiến trúc Pháp trong khu đô thị Lavila 60 ha, với 8 ha công
 
 <div class="project-card-slide">
 
-<a href="tt-genesis.html" class="text-decoration-none text-white">
+<a href="/tt-genesis.html" class="text-decoration-none text-white">
 
 <div class="card project">
 
 <div class="project-img-container">
-    <img loading="lazy" decoding="async" src="images/tt-genesis/tt-genesis-banner.webp" alt="" aria-hidden="true" class="project-img-blur" width="1600" height="900">
-    <img loading="lazy" decoding="async" src="images/tt-genesis/tt-genesis-banner.webp" alt="TT Genesis Nhà Bè" class="project-img-main" width="1600" height="900">
+    <img loading="lazy" decoding="async" src="/images/tt-genesis/tt-genesis-banner.webp" alt="" aria-hidden="true" class="project-img-blur" width="1600" height="900">
+    <img loading="lazy" decoding="async" src="/images/tt-genesis/tt-genesis-banner.webp" alt="TT Genesis Nhà Bè" class="project-img-main" width="1600" height="900">
 </div>
 
 <div class="card-body">
@@ -640,13 +589,13 @@ Căn hộ tri thức Nhật Bản tại khu Nam Sài Gòn với hai tòa tháp T
 
 <div class="project-card-slide">
 
-<a href="khai-hoan-prime.html" class="text-decoration-none text-white">
+<a href="/khai-hoan-prime.html" class="text-decoration-none text-white">
 
 <div class="card project">
 
 <div class="project-img-container">
-    <img loading="lazy" decoding="async" src="images/khai-hoan-prime/khai-hoan-prime-banner.webp" alt="" aria-hidden="true" class="project-img-blur" width="1600" height="900">
-    <img loading="lazy" decoding="async" src="images/khai-hoan-prime/khai-hoan-prime-banner.webp" alt="Khải Hoàn Prime" class="project-img-main" width="1600" height="900">
+    <img loading="lazy" decoding="async" src="/images/khai-hoan-prime/khai-hoan-prime-banner.webp" alt="" aria-hidden="true" class="project-img-blur" width="1600" height="900">
+    <img loading="lazy" decoding="async" src="/images/khai-hoan-prime/khai-hoan-prime-banner.webp" alt="Khải Hoàn Prime" class="project-img-main" width="1600" height="900">
 </div>
 
 <div class="card-body">
@@ -665,11 +614,11 @@ Căn hộ ven sông Nam Sài Gòn với ba tòa tháp Vinci, Mika và Gali.
 </div>
 
 <div class="project-card-slide">
-    <a href="terra-luxury.html" class="text-decoration-none text-white">
+    <a href="/terra-luxury.html" class="text-decoration-none text-white">
         <div class="card project">
             <div class="project-img-container">
-                <img loading="lazy" decoding="async" src="images/terra-luxury/exterior.webp" alt="" aria-hidden="true" class="project-img-blur" width="1400" height="790">
-                <img loading="lazy" decoding="async" src="images/terra-luxury/exterior.webp" alt="Phối cảnh Terra Luxury" class="project-img-main" width="1400" height="790">
+                <img loading="lazy" decoding="async" src="/images/terra-luxury/exterior.webp" alt="" aria-hidden="true" class="project-img-blur" width="1400" height="790">
+                <img loading="lazy" decoding="async" src="/images/terra-luxury/exterior.webp" alt="Phối cảnh Terra Luxury" class="project-img-main" width="1400" height="790">
             </div>
             <div class="card-body">
                 <h5>Terra Luxury</h5>
@@ -687,8 +636,8 @@ class="text-decoration-none text-white">
 <div class="card project">
 
 <div class="project-img-container">
-    <img loading="lazy" decoding="async" src="images/vlasta/vlasta.webp" alt="" aria-hidden="true" class="project-img-blur" width="1824" height="1026">
-    <img loading="lazy" decoding="async" src="images/vlasta/vlasta.webp" alt="Vlasta Premier" class="project-img-main" width="1824" height="1026">
+    <img loading="lazy" decoding="async" src="/images/vlasta/vlasta.webp" alt="" aria-hidden="true" class="project-img-blur" width="1824" height="1026">
+    <img loading="lazy" decoding="async" src="/images/vlasta/vlasta.webp" alt="Vlasta Premier" class="project-img-main" width="1824" height="1026">
 </div>
 
 <div class="card-body">
@@ -715,8 +664,8 @@ class="text-decoration-none text-white">
 <div class="card project">
 
 <div class="project-img-container">
-    <img loading="lazy" decoding="async" src="images/peakgarden/peakgarden.webp" alt="" aria-hidden="true" class="project-img-blur" width="7000" height="6153">
-    <img loading="lazy" decoding="async" src="images/peakgarden/peakgarden.webp" alt="The Peak Garden" class="project-img-main" width="7000" height="6153">
+    <img loading="lazy" decoding="async" src="/images/peakgarden/peakgarden.webp" alt="" aria-hidden="true" class="project-img-blur" width="7000" height="6153">
+    <img loading="lazy" decoding="async" src="/images/peakgarden/peakgarden.webp" alt="The Peak Garden" class="project-img-main" width="7000" height="6153">
 </div>
 
 <div class="card-body">
@@ -735,11 +684,11 @@ Biểu tượng sống Wellness giữa lòng Nam Sài Gòn với hồ Thiên Đ�
 </div>
 
 <div class="project-card-slide">
-  <a href="sunshine-sky-city.html" class="text-decoration-none text-white">
+  <a href="/sunshine-sky-city.html" class="text-decoration-none text-white">
     <div class="card project">
       <div class="project-img-container">
-        <img loading="lazy" decoding="async" src="images/sunshine-sky-city/sunshine-hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="2000" height="1133">
-        <img loading="lazy" decoding="async" src="images/sunshine-sky-city/sunshine-hero.webp" alt="Phối cảnh Sunshine Sky City" class="project-img-main" width="2000" height="1133">
+        <img loading="lazy" decoding="async" src="/images/sunshine-sky-city/sunshine-hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="2000" height="1133">
+        <img loading="lazy" decoding="async" src="/images/sunshine-sky-city/sunshine-hero.webp" alt="Phối cảnh Sunshine Sky City" class="project-img-main" width="2000" height="1133">
       </div>
       <div class="card-body"><h5>Sunshine Sky City</h5><p class="project-description">Căn hộ trên trục Phú Thuận, khu Nam TP.HCM, với tiện ích tại khối đế và trên cao.</p></div>
     </div>
@@ -750,8 +699,8 @@ Biểu tượng sống Wellness giữa lòng Nam Sài Gòn với hồ Thiên Đ�
   <a href="/noble-crystal-riverside.html" class="text-decoration-none text-white">
     <div class="card project">
       <div class="project-img-container">
-        <img loading="lazy" decoding="async" src="images/noble-crystal-riverside/hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="1800" height="1013">
-        <img loading="lazy" decoding="async" src="images/noble-crystal-riverside/hero.webp" alt="Phối cảnh Noble Crystal Riverside" class="project-img-main" width="1800" height="1013">
+        <img loading="lazy" decoding="async" src="/images/noble-crystal-riverside/hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="1800" height="1013">
+        <img loading="lazy" decoding="async" src="/images/noble-crystal-riverside/hero.webp" alt="Phối cảnh Noble Crystal Riverside" class="project-img-main" width="1800" height="1013">
       </div>
       <div class="card-body"><h5>Noble Crystal Riverside</h5><p class="project-description">Căn hộ ven sông Sài Gòn trên đường Đào Trí, phường Phú Thuận, với cảnh quan nghỉ dưỡng giữa các tòa.</p></div>
     </div>
@@ -760,7 +709,7 @@ Biểu tượng sống Wellness giữa lòng Nam Sài Gòn với hồ Thiên Đ�
 
 <div class="project-card-slide">
 
-<a href="destino-centro.html"
+<a href="/destino-centro.html"
 class="text-decoration-none text-white">
 
 <div class="card project">
@@ -927,8 +876,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
             <a href="/ha-tang/vanh-dai-3.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
-                        <img loading="lazy" decoding="async" src="images/news/vanh-dai-3.webp" alt="" aria-hidden="true" class="project-img-blur" width="730" height="526">
-                        <img loading="lazy" src="images/news/vanh-dai-3.webp" alt="Vành Đai 3" class="project-img-main" width="730" height="526">
+                        <img loading="lazy" decoding="async" src="/images/news/vanh-dai-3.webp" alt="" aria-hidden="true" class="project-img-blur" width="730" height="526">
+                        <img loading="lazy" src="/images/news/vanh-dai-3.webp" alt="Vành Đai 3" class="project-img-main" width="730" height="526">
                     </div>
                     <div class="card-body">
                         <h5>Vành Đai 3</h5>
@@ -942,8 +891,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
             <a href="/ha-tang/vanh-dai-4.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
-                        <img loading="lazy" decoding="async" src="images/news/vanh-dai-4.webp" alt="" aria-hidden="true" class="project-img-blur" width="1500" height="985">
-                        <img loading="lazy" src="images/news/vanh-dai-4.webp" alt="Vành Đai 4" class="project-img-main" width="1500" height="985">
+                        <img loading="lazy" decoding="async" src="/images/news/vanh-dai-4.webp" alt="" aria-hidden="true" class="project-img-blur" width="1500" height="985">
+                        <img loading="lazy" src="/images/news/vanh-dai-4.webp" alt="Vành Đai 4" class="project-img-main" width="1500" height="985">
                     </div>
                     <div class="card-body">
                         <h5>Vành Đai 4</h5>
@@ -957,8 +906,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
             <a href="/ha-tang/metro-so-4.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
-                        <img loading="lazy" decoding="async" src="images/news/metro-so-4.webp" alt="" aria-hidden="true" class="project-img-blur" width="850" height="534">
-                        <img loading="lazy" src="images/news/metro-so-4.webp" alt="Metro số 4" class="project-img-main" width="850" height="534">
+                        <img loading="lazy" decoding="async" src="/images/news/metro-so-4.webp" alt="" aria-hidden="true" class="project-img-blur" width="850" height="534">
+                        <img loading="lazy" src="/images/news/metro-so-4.webp" alt="Metro số 4" class="project-img-main" width="850" height="534">
                     </div>
                     <div class="card-body">
                         <h5>Metro số 4</h5>
@@ -972,8 +921,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
             <a href="/ha-tang/vo-van-kiet-noi-dai.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
-                        <img loading="lazy" decoding="async" src="images/news/vo-van-kiet-noi-dai.webp" alt="" aria-hidden="true" class="project-img-blur" width="1020" height="680">
-                        <img loading="lazy" src="images/news/vo-van-kiet-noi-dai.webp" alt="Võ Văn Kiệt nối dài" class="project-img-main" width="1020" height="680">
+                        <img loading="lazy" decoding="async" src="/images/news/vo-van-kiet-noi-dai.webp" alt="" aria-hidden="true" class="project-img-blur" width="1020" height="680">
+                        <img loading="lazy" src="/images/news/vo-van-kiet-noi-dai.webp" alt="Võ Văn Kiệt nối dài" class="project-img-main" width="1020" height="680">
                     </div>
                     <div class="card-body">
                         <h5>Võ Văn Kiệt nối dài</h5>
@@ -987,8 +936,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
             <a href="/ha-tang/cau-phuoc.html" class="text-decoration-none text-white">
                 <div class="card project">
                     <div class="project-img-container">
-                        <img loading="lazy" decoding="async" src="images/news/cau-phuoc-khanh.webp" alt="" aria-hidden="true" class="project-img-blur" width="1918" height="1079">
-                        <img loading="lazy" src="images/news/cau-phuoc-khanh.webp" alt="Cầu Phước Khánh" class="project-img-main" width="1918" height="1079">
+                        <img loading="lazy" decoding="async" src="/images/news/cau-phuoc-khanh.webp" alt="" aria-hidden="true" class="project-img-blur" width="1918" height="1079">
+                        <img loading="lazy" src="/images/news/cau-phuoc-khanh.webp" alt="Cầu Phước Khánh" class="project-img-main" width="1918" height="1079">
                     </div>
                     <div class="card-body">
                         <h5>Cầu Phước Khánh</h5>
@@ -1133,9 +1082,9 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="js/main.js?v=lead-post-20261215" defer></script>
+<script src="/js/main.js?v=lead-post-20261215" defer></script>
 <script src="/js/section-search.js?v=news-search-2" defer></script>
-<script src="js/mobile-performance.js" defer></script>
+<script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
 <script>
 if('requestIdleCallback' in window){requestIdleCallback(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/the-win-city.html';document.head.appendChild(link);});}else{setTimeout(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/the-win-city.html';document.head.appendChild(link);},2000);}
