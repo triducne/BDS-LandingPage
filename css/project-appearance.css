@@ -235,3 +235,76 @@ body.project-page.project-appearance :is(main,#main-content) .hero-highlights .q
     font-size:.8125rem !important;
 }
 }
+
+/* Project-local navigation; distinct from the shared site menu. */
+body.project-appearance [data-project-jump-target] {
+    scroll-margin-top: 100px;
+}
+@media (min-width:992px) {
+    body.project-appearance [data-project-jump-target] { scroll-margin-top: 145px; }
+}
+body.project-appearance .project-jump {
+    width: min(calc(100% - 24px), 1056px);
+    margin: 14px auto 0;
+    color: var(--page-text);
+}
+body.project-appearance .project-jump-desktop {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 6px 0;
+}
+body.project-appearance .project-jump-label {
+    color: var(--muted);
+    font-size: .82rem;
+    margin-inline-end: 6px;
+}
+body.project-appearance .project-jump a.project-jump-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 0;
+    padding: .35rem .65rem;
+    border-radius: 8px;
+    color: var(--page-text);
+    text-align: center;
+    text-decoration: none;
+    font-size: .9rem;
+    line-height: 1.25;
+}
+body.project-appearance .project-jump a.project-jump-link:hover {
+    background: #17140f;
+}
+body.project-appearance .project-jump :is(.project-jump-link, summary):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+body.project-appearance .project-jump-mobile {
+    display: none;
+}
+@media (max-width:767.98px) {
+    body.project-appearance .project-jump { margin-top: 8px; }
+    body.project-appearance .project-jump-desktop { display: none; }
+    body.project-appearance .project-jump-mobile {
+        display: block;
+        border: 1px solid var(--project-appearance-rule);
+        border-radius: 10px;
+        background: var(--project-appearance-field);
+    }
+    body.project-appearance .project-jump-mobile > summary {
+        min-height: 44px;
+        padding: .65rem .9rem;
+        color: var(--gold);
+        cursor: pointer;
+    }
+    body.project-appearance .project-jump-mobile nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        padding: 4px;
+        border-top: 1px solid var(--project-appearance-divider);
+    }
+}

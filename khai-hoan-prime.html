@@ -93,7 +93,8 @@ body { margin: 0; padding: 0; }
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <link rel="stylesheet" href="/css/project-tables.css?v=compact-20261215e">
 <link rel="stylesheet" href="/css/editorial-links.css?v=20261215a">
-<link rel="stylesheet" href="/css/project-appearance.css?v=20261215">
+<link rel="stylesheet" href="/css/project-appearance.css?v=20261215-jump">
+<script defer src="/js/project-jump.js?v=20261215"></script>
 </head>
 
 <body class="project-page project-appearance khai-hoan-prime">
@@ -141,9 +142,13 @@ body { margin: 0; padding: 0; }
     </div>
 </section>
 
+<div class="project-jump">
+  <nav class="project-jump-desktop" aria-label="Điều hướng trong dự án"><span class="project-jump-label" aria-hidden="true">Trong trang này</span><a class="project-jump-link" href="#project-heading-overview">Tổng quan</a><a class="project-jump-link" href="#project-heading-location">Vị trí</a><a class="project-jump-link" href="#project-heading-amenities">Tiện ích</a><a class="project-jump-link" href="#project-heading-price">Bảng giá</a><a class="project-jump-link" href="#project-heading-legal">Pháp lý</a><a class="project-jump-link" href="#project-heading-schedule">Tiến độ</a></nav>
+  <details class="project-jump-mobile"><summary>Trong trang này</summary><nav aria-label="Điều hướng trong dự án"><a class="project-jump-link" href="#project-heading-overview">Tổng quan</a><a class="project-jump-link" href="#project-heading-location">Vị trí</a><a class="project-jump-link" href="#project-heading-amenities">Tiện ích</a><a class="project-jump-link" href="#project-heading-price">Bảng giá</a><a class="project-jump-link" href="#project-heading-legal">Pháp lý</a><a class="project-jump-link" href="#project-heading-schedule">Tiến độ</a></nav></details>
+</div>
 <section id="overview" class="section">
     <div class="container">
-        <h2 class="title">TỔNG QUAN DỰ ÁN KHẢI HOÀN PRIME</h2>
+        <h2 class="title" data-project-jump-target id="project-heading-overview">TỔNG QUAN DỰ ÁN KHẢI HOÀN PRIME</h2>
         <div class="overview-stack">
             <div class="overview-media">
                 <img loading="lazy" src="/images/khai-hoan-prime/khai-hoan-prime-overview.webp" alt="Hình ảnh tổng quan dự án Khải Hoàn Prime" class="overview-img">
@@ -166,7 +171,7 @@ body { margin: 0; padding: 0; }
 
 <section id="location" class="section bg-light location">
     <div class="container">
-        <h2 class="title">VỊ TRÍ DỰ ÁN KHẢI HOÀN PRIME</h2>
+        <h2 class="title" data-project-jump-target id="project-heading-location">VỊ TRÍ DỰ ÁN KHẢI HOÀN PRIME</h2>
         <div class="map-fullwidth mb-4">
             <div class="map-card">
                 <iframe title="Bản đồ khu vực Khải Hoàn Prime tại Hiệp Phước" src="https://www.google.com/maps?q=Kh%E1%BA%A3i%20Ho%C3%A0n%20Prime%2C%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20TP.HCM&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -207,7 +212,7 @@ body { margin: 0; padding: 0; }
 
 <section id="amenities" class="section bg-light">
     <div class="container">
-        <h2 class="title">TIỆN ÍCH KHẢI HOÀN PRIME</h2>
+        <h2 class="title" data-project-jump-target id="project-heading-amenities">TIỆN ÍCH KHẢI HOÀN PRIME</h2>
         <div class="amenities-tabs mb-4">
             <button type="button" class="amenities-tab active" data-target="amenity-internal">Tiện ích nội khu</button>
             <button type="button" class="amenities-tab" data-target="amenity-external">Tiện ích ngoại khu</button>
@@ -281,7 +286,7 @@ body { margin: 0; padding: 0; }
 
 <section id="price" class="section bg-light">
     <div class="container">
-        <h2 class="title">GIÁ BÁN KHẢI HOÀN PRIME</h2>
+        <h2 class="title" data-project-jump-target id="project-heading-price">GIÁ BÁN KHẢI HOÀN PRIME</h2>
         <div class="info-box">
             <p>Theo thông tin Khải Hoàn Land công bố ngày 19/10/2026, giá tham khảo từ <strong>66 triệu đồng/m²</strong>.</p>
             <p>Giá thực tế phụ thuộc diện tích, vị trí căn, tầng, hướng nhìn, phương thức thanh toán và chính sách tại thời điểm giao dịch.</p>
@@ -350,7 +355,7 @@ body { margin: 0; padding: 0; }
 
 <section id="legal" class="section bg-light">
     <div class="container">
-        <h2 class="title">THÔNG TIN PHÁP LÝ KHẢI HOÀN PRIME</h2>
+        <h2 class="title" data-project-jump-target id="project-heading-legal">THÔNG TIN PHÁP LÝ KHẢI HOÀN PRIME</h2>
         <div class="info-box card-dark legal-info-single">
             <p>Dự án đã đủ điều kiện bán nhà ở hình thành trong tương lai đối với 1.296 căn hộ theo văn bản của Sở Xây dựng TP.HCM ngày 26/12/2025.</p>
             <ul class="mt-3">
@@ -373,7 +378,7 @@ body { margin: 0; padding: 0; }
 
 <section id="schedule" class="section">
     <div class="container">
-        <h2 class="title">TIẾN ĐỘ XÂY DỰNG VÀ BÀN GIAO</h2>
+        <h2 class="title" data-project-jump-target id="project-heading-schedule">TIẾN ĐỘ XÂY DỰNG VÀ BÀN GIAO</h2>
         <div class="legal-schedule card-dark">
             <div class="schedule-grid">
                 <div class="schedule-card"><div class="schedule-date">07/2026</div><div class="schedule-description">Theo thông tin từ đơn vị phát triển, dự án đã tổ chức lễ cất nóc.</div></div>

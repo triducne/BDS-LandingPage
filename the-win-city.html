@@ -82,7 +82,8 @@ content="Trí Đức Realty">
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <link rel="stylesheet" href="/css/project-tables.css?v=compact-20261215e">
 <link rel="stylesheet" href="/css/editorial-links.css?v=20261215a">
-<link rel="stylesheet" href="/css/project-appearance.css?v=20261215">
+<link rel="stylesheet" href="/css/project-appearance.css?v=20261215-jump">
+<script defer src="/js/project-jump.js?v=20261215"></script>
 </head>
 
 <body class="project-page project-appearance thewincity">
@@ -169,11 +170,15 @@ content="Trí Đức Realty">
 </section>
 
 <!-- TỔNG QUAN -->
+<div class="project-jump">
+  <nav class="project-jump-desktop" aria-label="Điều hướng trong dự án"><span class="project-jump-label" aria-hidden="true">Trong trang này</span><a class="project-jump-link" href="#project-heading-overview">Tổng quan</a><a class="project-jump-link" href="#vi-tri">Vị trí</a><a class="project-jump-link" href="#tien-ich">Tiện ích</a><a class="project-jump-link" href="#bang-gia">Bảng giá</a><a class="project-jump-link" href="#project-heading-legal">Pháp lý</a><a class="project-jump-link" href="#tien-do">Tiến độ</a></nav>
+  <details class="project-jump-mobile"><summary>Trong trang này</summary><nav aria-label="Điều hướng trong dự án"><a class="project-jump-link" href="#project-heading-overview">Tổng quan</a><a class="project-jump-link" href="#vi-tri">Vị trí</a><a class="project-jump-link" href="#tien-ich">Tiện ích</a><a class="project-jump-link" href="#bang-gia">Bảng giá</a><a class="project-jump-link" href="#project-heading-legal">Pháp lý</a><a class="project-jump-link" href="#tien-do">Tiến độ</a></nav></details>
+</div>
 <section id="overview" class="section">
 
 <div class="container">
 
-<h2 class="title">
+<h2 class="title" data-project-jump-target id="project-heading-overview">
 TỔNG QUAN DỰ ÁN THE WIN CITY
 </h2>
 
@@ -229,7 +234,7 @@ Tập đoàn quản lý bất động sản hàng đầu thế giới.
 
 <div class="container">
 
-<h2 class="title" id="vi-tri">
+<h2 class="title" id="vi-tri" data-project-jump-target>
 VỊ TRÍ DỰ ÁN THE WIN CITY
 </h2>
 
@@ -265,7 +270,7 @@ VỊ TRÍ DỰ ÁN THE WIN CITY
 
 <div class="container">
 
-<h2 class="title" id="tien-ich">
+<h2 class="title" id="tien-ich" data-project-jump-target>
 TIỆN ÍCH NỔI BẬT THE WIN CITY
 </h2>
 
@@ -601,7 +606,7 @@ data-bs-slide="next">
 
 <div class="container">
 
-<h2 class="title" id="bang-gia">
+<h2 class="title" id="bang-gia" data-project-jump-target>
 BẢNG GIÁ THE WIN CITY
 </h2>
 <p class="section-note project-payment-note">Hãy kiểm tra thông tin thanh toán qua kênh chính thức của dự án trước khi giao dịch. <a href="/terms-of-use.html">Điều khoản sử dụng</a>.</p>
@@ -691,7 +696,7 @@ CHÍNH SÁCH THANH TOÁN THE WIN CITY
 <section id="legal" class="section">
 	<div class="container">
 
-	<h2 class="title">
+	<h2 class="title" data-project-jump-target id="project-heading-legal">
 	PHÁP LÝ DỰ ÁN THE WIN CITY
 	</h2>
 
@@ -764,7 +769,7 @@ CHÍNH SÁCH THANH TOÁN THE WIN CITY
 
 <section id="schedule" class="section">
 	<div class="container">
-		<h2 class="title" id="tien-do">TIẾN ĐỘ BÀN GIAO THE WIN CITY</h2>
+		<h2 class="title" id="tien-do" data-project-jump-target>TIẾN ĐỘ BÀN GIAO THE WIN CITY</h2>
 		<div class="legal-schedule card-dark">
 				<div class="schedule-grid">
 					<div class="schedule-card">
