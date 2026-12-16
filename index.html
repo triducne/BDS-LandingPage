@@ -333,11 +333,11 @@ body.homepage #about .about-card-brief{display:none}
  body.homepage > #home-opening.hero.home-bio p.home-bio-role{
   color:#fff!important;font-size:.85rem
  }
- body.homepage > #home-opening.hero.home-bio :is(.home-bio-intro,.home-bio-links a[data-wide-href="#about"]){
+ body.homepage > #home-opening.hero.home-bio .home-bio-intro{
   display:none!important
  }
  body.homepage > #home-opening.hero.home-bio .home-bio-links{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;border:0;background:none
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;border:0;background:none
  }
  body.homepage > #home-opening.hero.home-bio .home-bio-links a[href]{
   min-height:52px;border:1px solid var(--border-gold);background:color-mix(in srgb,var(--bg-header) 65%,transparent)
@@ -546,7 +546,7 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
         <nav data-home-link-group class="home-bio-quick" data-wide="home-bio-quick" data-phone="quick-nav" aria-label="Đi nhanh trong trang chủ">
             <p class="home-bio-kicker" data-home-only="wide">Khám phá trang chủ</p>
             <div class="home-bio-links" data-wide="home-bio-links" data-phone="home-quick-group">
-                <a href="#about" data-wide-href="#about" data-phone-href="/about.html"><i data-home-only="wide" class="fa-solid fa-user" aria-hidden="true"></i><span data-home-only="wide">Giới thiệu</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>◇</span><small data-home-only="phone" hidden>Giới thiệu</small></a>
+                <a href="/about.html"><i data-home-only="wide" class="fa-solid fa-user" aria-hidden="true"></i><span data-home-only="wide">Giới thiệu</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>◇</span><small data-home-only="phone" hidden>Giới thiệu</small></a>
                 <a href="#projects"><i data-home-only="wide" class="fa-solid fa-building" aria-hidden="true"></i><span data-home-only="wide">Dự án</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>⌂</span><small data-home-only="phone" hidden>Dự án</small></a>
                 <a href="#news"><i data-home-only="wide" class="fa-solid fa-newspaper" aria-hidden="true"></i><span data-home-only="wide">Tin tức</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>▤</span><small data-home-only="phone" hidden>Tin tức</small></a>
                 <a href="#contact"><i data-home-only="wide" class="fa-solid fa-calendar-check" aria-hidden="true"></i><span data-home-only="wide">Đăng ký</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>♧</span><small data-home-only="phone" hidden>Đăng ký</small></a>
@@ -633,64 +633,6 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
 </script>
 
 <main id="home-main">
-<!-- GIỚI THIỆU -->
-
-<section id="about" class="section">
-
-<div class="container">
-
-<h2 class="title">
-GIỚI THIỆU
-</h2>
-
-<div class="row align-items-center about-layout">
-
-<div class="col-md-4 text-center home-about-portrait">
-
-<span class="avatar avatar-portrait">
-    <img loading="lazy" decoding="async" src="/images/avatar-triduc.webp" alt="Nguyễn Trí Đức" width="1752" height="2336">
-</span>
-
-</div>
-
-<div class="col-md-8">
-
-<div class="about-panel">
-<div class="about-copy">
-<h3>NGUYỄN TRÍ ĐỨC</h3>
-<p class="lead"><span class="home-desktop-intro">Em Đức tư vấn dự án căn hộ tại Tây Sài Gòn và Nam Sài Gòn, từ lúc anh/chị chọn khu vực đến khi nhận nhà.</span></p>
-<dl class="about-services">
-    <div>
-        <dt>Phân tích dòng tiền</dt>
-        <dd><span class="about-card-full">So sánh vốn ban đầu, các đợt thanh toán và khoản vay dự kiến.</span></dd>
-    </div>
-    <div>
-        <dt>Pháp lý dự án</dt>
-        <dd><span class="about-card-full">Đối chiếu hồ sơ công bố và chỉ rõ những điểm cần xác minh.</span></dd>
-    </div>
-    <div>
-        <dt>Hạ tầng và kết nối</dt>
-        <dd><span class="about-card-full">Xem đường đi thực tế và tiến độ các tuyến kết nối.</span></dd>
-    </div>
-    <div>
-        <dt>Đồng hành sau bán hàng</dt>
-        <dd><span class="about-card-full">Hỗ trợ theo dõi thủ tục và các mốc đến khi nhận nhà.</span></dd>
-    </div>
-</dl>
-<div class="about-site-note">
-    <a href="/about.html#quang-cao">Công khai quảng cáo và tiếp thị</a>
-</div>
-</div>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
 <!-- DỰ ÁN -->
 
 <section id="projects" class="section bg-light" data-section-search="dự án">
@@ -1484,19 +1426,15 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
         }
     }
     const hero = document.getElementById('home-opening');
-    const about = document.querySelector('#about');
     const contact = document.querySelector('#contact');
     const footer = document.querySelector('#footer');
     add(read(hero,'h1'),read(hero,'[data-home-only="wide"]:is(.home-bio-intro > span,.intro > span)'),'#home-title','Giới thiệu',read(hero,'[data-role-copy="wide"]'));
-    add(read(about,'h2'),read(about,'p'),'#about','Trang chủ');
-    for (const term of about?.querySelectorAll('dt') || []) {
-        add(term.textContent,term.nextElementSibling?.textContent,'#about','Giới thiệu');
-    }
+    add('Giới thiệu Trí Đức Realty','Nguyễn Trí Đức, tư vấn bất động sản độc lập.','/about.html','Giới thiệu','công khai quảng cáo tiếp thị tài trợ pháp lý dòng tiền');
     add('Dự án nổi bật','Danh sách dự án căn hộ trên trang chủ.','#projects','Trang chủ');
     add('Tin tức thị trường','Tin bất động sản, hạ tầng và quy hoạch.','#tin-tuc-thi-truong','Trang chủ');
     add(read(contact,'h2'),read(contact,'.business-form-disclosure'),'#contact','Liên hệ','số điện thoại đăng ký tư vấn miễn phí');
     add('Thông tin tư vấn và lưu ý',read(footer,'.foot-disclosure'),'#footer','Chân trang');
-    for (const link of document.querySelectorAll('[data-wide="home-bio-contacts"] a[href]:not([data-home-only]), #about a[href], nav.site-info-navbar .nav-link[href], #footer a[href]')) {
+    for (const link of document.querySelectorAll('[data-wide="home-bio-contacts"] a[href]:not([data-home-only]), nav.site-info-navbar .nav-link[href], #footer a[href]')) {
         const href = link.dataset.wideHref || link.getAttribute('href');
         if (!href || href === '/' || href === '/#projects' || href === '/#tin-tuc-thi-truong' || href === '/#contact') continue;
         const openingLabel = link.querySelector('[data-wide-text]');
