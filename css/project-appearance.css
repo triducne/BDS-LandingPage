@@ -430,12 +430,15 @@ body.project-appearance .site-info-navbar .project-search-nav-button:focus-visib
     }
 }
 
-/* Slightly brighten project hero photographs without recoloring the overlay or UI. */
+/* Show the original hero photo without a darkening filter or overlay. */
 body.project-page.project-appearance .hero.project-hero > .hero-lcp {
-  filter: brightness(.66);
+  filter: none !important;
+}
+body.project-page.project-appearance .hero.project-hero::before {
+  content: none !important;
 }
 
-/* Only the description uses white text with a fine black edge. */
+/* The title retains its original gold. Only the subtitle is outlined white. */
 body.project-page.project-appearance .hero.project-hero .hero-subtitle {
   color: #fff !important;
   -webkit-text-stroke-color: rgba(0,0,0,.9);
