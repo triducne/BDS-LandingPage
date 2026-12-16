@@ -396,6 +396,21 @@ html body.homepage #home-main :is(#projects,#news) .project-card-slide :is(.home
   margin: 0 auto !important;
 }
 </style>
+<style id="home-featured-caption-width">
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+  html body.homepage #home-main #projects .project-card-slide .card-body {
+    padding-inline: clamp(10px,3.25vw,14px) !important;
+    grid-template-columns: minmax(0,1fr);
+  }
+  html body.homepage #home-main #projects .project-card-slide .card-body > :is(.home-card-heading,.project-description) {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    text-align: center !important;
+    text-wrap: wrap;
+  }
+}
+</style>
 <style id="home-carousel-a11y">
 /* Preserve the existing card typography after using actual level-3 headings. */
 body.homepage #home-main :is(#projects,#news) .project-card-slide .home-card-heading {
