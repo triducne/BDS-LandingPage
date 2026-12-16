@@ -603,6 +603,120 @@ document.addEventListener("DOMContentLoaded", async () => {
         let pages = Math.max(1, Math.ceil(cards.length / groupSize));
         let activePage = 0;
 
+        const pagesHost = homeRail ? section.querySelector('[data-home-card-pages]') : null;
+        let pageWindowKey = '';
+        let railIdleTimer;
+
+        const buildPageButton = (page) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.page = String(page);
+            button.textContent = String(page + 1);
+            button.setAttribute('aria-label', `Đến nhóm ${page + 1} trên ${pages}`);
+            return button;
+        };
+
+        const visiblePageNumbers = () => {
+            if (pages <= 4) return Array.from({length: pages}, (_, i) => i);
+            const last = pages - 1;
+            if (activePage <= 1 || activePage >= last - 1) return [0, 1, -1, last - 1, last];
+            if (activePage < pages / 2) {
+                return [activePage - 1, activePage, -1, last - 1, last];
+            }
+            return [0, 1, -1, activePage, Math.min(last, activePage + 1)];
+        };
+
+        const renderPageChooser = () => {
+            if (!pagesHost) return;
+            const windowPages = visiblePageNumbers();
+            const key = `${pages}:${windowPages.join(',')}`;
+            if (key !== pageWindowKey) {
+                const focused = pagesHost.contains(document.activeElement) ? document.activeElement : null;
+                const pageWithFocus = focused?.dataset.page;
+                pageWindowKey = key;
+                const fragment = document.createDocumentFragment();
+                for (const page of windowPages) {
+                    if (page !== -1) {
+                        fragment.appendChild(buildPageButton(page));
+                        continue;
+                    }
+                    const menu = document.createElement('details');
+                    menu.className = 'home-card-page-menu';
+                    const summary = document.createElement('summary');
+                    summary.textContent = '…';
+                    summary.setAttribute('aria-label', 'Chọn nhanh nhóm thẻ');
+                    const all = document.createElement('div');
+                    all.className = 'home-card-all-pages';
+                    for (let i = 0; i < pages; i++) all.appendChild(buildPageButton(i));
+                    menu.append(summary, all);
+                    fragment.appendChild(menu);
+                }
+                pagesHost.replaceChildren(fragment);
+                if (focused) {
+                    const replacement = pageWithFocus != null
+                        ? pagesHost.querySelector(`:scope > button[data-page="${pageWithFocus}"]`)
+                        : pagesHost.querySelector('summary');
+                    (replacement || pagesHost.querySelector(`:scope > button[data-page="${activePage}"]`))
+                        ?.focus({preventScroll: true});
+                }
+            }
+            pagesHost.querySelectorAll('button[data-page]').forEach(button => {
+                if (Number(button.dataset.page) === activePage) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            });
+        };
+
+        if (pagesHost) {
+            pagesHost.addEventListener('click', event => {
+                const item = event.target.closest('button[data-page]');
+                if (!item) return;
+                const menu = item.closest('details');
+                scrollToPage(Number(item.dataset.page));
+                if (menu) {
+                    pagesHost.querySelector('details')?.removeAttribute('open');
+                    pagesHost.querySelector(`:scope > button[data-page="${activePage}"]`)
+                        ?.focus({preventScroll: true});
+                }
+            });
+            pagesHost.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                const menu = pagesHost.querySelector('details[open]');
+                if (!menu) return;
+                menu.open = false;
+                menu.querySelector('summary')?.focus({preventScroll: true});
+            });
+            document.addEventListener('click', event => {
+                if (!pagesHost.contains(event.target)) pagesHost.querySelector('details[open]')?.removeAttribute('open');
+            });
+            // Wait for a native swipe or smooth scroll to settle before reading the active group.
+            track.addEventListener('scroll', () => {
+                clearTimeout(railIdleTimer);
+                railIdleTimer = setTimeout(() => {
+                    const maximum = Math.max(0, track.scrollWidth - track.clientWidth);
+                    const left = track.scrollLeft;
+                    let nearest = 0;
+                    if (maximum > 2 && left >= maximum - 2) {
+                        nearest = pages - 1;
+                    } else if (left > 2) {
+                        const box = track.getBoundingClientRect();
+                        const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+                        let best = Infinity;
+                        for (let page = 0; page < pages; page++) {
+                            const card = cards[Math.min(page * groupSize, cards.length - 1)];
+                            const goal = Math.min(maximum, Math.max(0, left + card.getBoundingClientRect().left - box.left - track.clientLeft - pad));
+                            const delta = Math.abs(goal - left);
+                            if (delta < best) { nearest = page; best = delta; }
+                        }
+                    }
+                    if (nearest !== activePage) {
+                        activePage = nearest;
+                        updateButtons();
+                        updateDots();
+                    }
+                }, 140);
+            }, {passive: true});
+        }
+
         const createDots = () => {
             if (!dotsContainer) return;
             dotsContainer.innerHTML = '';
@@ -623,6 +737,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
 
         const updateDots = () => {
+            renderPageChooser();
             if (counter && counterCurrent && counterTotal && counterStatus) {
                 const current = activePage + 1;
                 const label = sectionId === 'projects' ? 'Dự án nổi bật' : 'Tin tức thị trường';
@@ -651,6 +766,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         let activeObserver;
         const observeCards = () => {
+            if (pagesHost) return;
             if (activeObserver) {
                 activeObserver.disconnect();
             }
@@ -685,7 +801,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             const index = activePage * groupSize;
             const card = cards[Math.min(index, cards.length - 1)];
             if (card) {
-                const behavior = (smooth && !isMobile) ? 'smooth' : 'auto';
+                const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const behavior = (smooth && !isMobile && !noMotion) ? 'smooth' : 'auto';
                 if (homeRail) {
                     // Scroll only the card rail; scrollIntoView can also scroll the page vertically.
                     const padding = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;

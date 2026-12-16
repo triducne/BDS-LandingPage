@@ -450,6 +450,7 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
     }
 }
 </style>
+<link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216">
 </head>
 
 <body class="homepage">
@@ -697,12 +698,6 @@ GIỚI THIỆU
 </div>
 
 <div class="project-carousel position-relative">
-    <button class="carousel-nav carousel-nav-prev" aria-label="Dự án trước">
-        <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <button class="carousel-nav carousel-nav-next" aria-label="Dự án sau">
-        <i class="fa-solid fa-chevron-right"></i>
-    </button>
     <div class="project-carousel-track">
             <div class="project-card-slide">
 
@@ -928,7 +923,16 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
 
 </div>
     </div>
-    <p class="home-card-counter" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
+    <nav class="home-card-pager" aria-label="Chọn nhóm, Dự án nổi bật">
+        <button class="carousel-nav carousel-nav-prev" aria-label="Dự án trước">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+        <div class="home-card-page-choices" data-home-card-pages></div>
+        <button class="carousel-nav carousel-nav-next" aria-label="Dự án sau">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    </nav>
+    <p class="home-card-counter visually-hidden" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
 </div>
 
 </section>
@@ -963,12 +967,6 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
 </div>
 
 <div class="project-carousel position-relative">
-    <button class="carousel-nav carousel-nav-prev" aria-label="Tin trước">
-        <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <button class="carousel-nav carousel-nav-next" aria-label="Tin sau">
-        <i class="fa-solid fa-chevron-right"></i>
-    </button>
     <div class="project-carousel-track">
 
 <div class="project-card-slide">
@@ -1148,7 +1146,16 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
         </div>
 
     </div>
-    <p class="home-card-counter" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
+    <nav class="home-card-pager" aria-label="Chọn nhóm, Tin tức thị trường">
+        <button class="carousel-nav carousel-nav-prev" aria-label="Tin trước">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+        <div class="home-card-page-choices" data-home-card-pages></div>
+        <button class="carousel-nav carousel-nav-next" aria-label="Tin sau">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    </nav>
+    <p class="home-card-counter visually-hidden" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
 </div>
 
 
@@ -1286,7 +1293,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-deep-navy" defer></script>
+<script src="/js/main.js?v=20261216-quick-carousel-pages" defer></script>
 <script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
