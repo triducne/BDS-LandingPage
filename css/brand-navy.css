@@ -1007,3 +1007,117 @@ html body[data-infra-article] article.news-main :is(.article-meta, .news-meta > 
 html body[data-infra-article] article.news-main :is(.article-meta, .news-meta > span) > time {
   color: var(--gold-text) !important;
 }
+
+
+/* Editorial rhythm after the opening block. Hero, navigation, footer and action controls stay on their own styles. */
+:root {
+  --tdr-content-display: "Cormorant Garamond", Georgia, serif;
+  --tdr-content-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tdr-content-title: clamp(1.55rem, 2.65vw, 2.3rem);
+  --tdr-content-heading: clamp(1.13rem, 1.75vw, 1.45rem);
+  --tdr-content-subheading: clamp(1rem, 1.55vw, 1.22rem);
+  --tdr-content-copy: clamp(.95rem, 1.22vw, 1.03rem);
+  --tdr-content-leading: 1.66;
+  --tdr-heading-gap: clamp(.45rem, 1.15vw, .78rem);
+  --tdr-paragraph-gap: clamp(.55rem, 1.15vw, .82rem);
+}
+
+/* Section headings: keep existing alignment, capitalization, icons and separators. */
+html body :is(main,#main-content,.section) :is(h2.title,h2.section-title,h2.section-heading):not(:where(.hero *,#home-opening *, .policy-hero *, .watch-hero *, .blog-video-lead *, .related-links *, .site-footer *, form *, .quick-card *, .carousel *)),
+html body.homepage .infra-hub .hub-section > h2,
+html body.homepage.blog-directory .blog-index-grid h2 {
+  font-family:var(--tdr-content-display) !important;
+  font-size:var(--tdr-content-title) !important;
+  line-height:1.16 !important;
+  font-weight:700 !important;
+  color:var(--gold-text) !important;
+  text-wrap:balance;
+}
+html body.bio-standalone .featured-projects > h2.section-label {
+  font-family:var(--tdr-content-font);
+  font-weight:700;
+  color:var(--gold-text);
+}
+
+/* Reading subheads share one scale, distinct from the main gold section titles. */
+html body :is(article.news-main,article.libre-article,#article .article-body, .blog-copy, .south-article)
+    :is(h2,h3,h4):not(:where(.hero *, .carousel *, form *, figcaption *, .blog-video-lead *)),
+html body.project-page :is(main,.section) :is(h3.title,h4):not(:where(.hero *, .carousel *, .quick-card *, .project-card *, .form-check *, form *, .site-footer *, figcaption *)),
+html body.homepage.site-info-page :is(.about-expanded, #quang-cao, .contact-consult, .policy-card) h2,
+html body.homepage.site-info-page .contact-card h3,
+html body.homepage .infra-hub .hub-section h3 {
+  font-family:var(--tdr-content-font) !important;
+  font-size:var(--tdr-content-heading) !important;
+  line-height:1.33 !important;
+  font-weight:700 !important;
+  color:var(--gold-text) !important;
+  text-wrap:pretty;
+}
+html body :is(article.news-main,article.libre-article,#article .article-body,.blog-copy,.south-article)
+    :is(h3,h4):not(:where(.hero *, .carousel *, form *, figcaption *, .blog-video-lead *)),
+html body.homepage.site-info-page .contact-card h3 {
+  font-size:var(--tdr-content-subheading) !important;
+}
+html body.homepage.site-info-page .contact-card h3,
+html body.homepage.site-info-page .contact-consult h2 {
+  text-transform:none;
+  letter-spacing:normal;
+}
+
+/* Prose only: no card badges, image captions, payment tables, forms or dynamic controls. */
+html body :is(.news-main,.libre-article,#article .article-body,.blog-copy,.south-article)
+    :is(p,ul,ol,blockquote):not(:where(.hero *, .carousel *, .news-card *, .blog-video-lead *, .article-meta, .article-intro, .article-header *, .news-meta, .author-date, .related-links *, .blog-cta *, .project-context-box *, figure *, table *, form *)),
+html body.project-page.project-appearance main .section
+    :is(p.section-note,.section-copy > p,.content-copy > p):not(:where(.hero *, .carousel *, .quick-card *, .project-card *, form *, .blog-cta *, figure *, table *)),
+html body.homepage.site-info-page :is(.about-expanded,#quang-cao,.policy-card .policy-card-body) :is(p,ul,ol),
+html body.homepage.site-info-page .contact-intro > p,
+html body.homepage .infra-hub .hub-section > :is(p,ul,ol) {
+  font-family:var(--tdr-content-font) !important;
+  font-size:var(--tdr-content-copy) !important;
+  line-height:var(--tdr-content-leading) !important;
+  color:var(--text-secondary) !important;
+}
+html body :is(.news-main,.libre-article,#article .article-body,.blog-copy,.south-article)
+    :is(p,ul,ol):not(:last-child):not(:where(.hero *, .carousel *, .news-card *, .blog-video-lead *, .article-meta, .article-intro, .article-header *, .news-meta, .author-date, .related-links *, .blog-cta *, .project-context-box *, figure *, table *, form *)),
+html body.homepage.site-info-page .policy-card-body > :is(p,ul,ol):not(:last-child) {
+  margin-block-end:var(--tdr-paragraph-gap);
+}
+html body :is(.news-main,.libre-article,#article .article-body,.blog-copy,.south-article)
+    :is(h2,h3,h4):not(:where(.hero *, .carousel *, form *, figcaption *, .blog-video-lead *)),
+html body.homepage.site-info-page :is(.about-expanded > section,#quang-cao,.policy-card) > h2 {
+  margin-block-end:var(--tdr-heading-gap);
+}
+
+/* About and Contact have no hero; their first line is the normal page heading. */
+html body.homepage.site-info-page.about-personal #about.about-reading-start #profile-title,
+html body.homepage.site-info-page.contact-nohero .contact-intro #page-title {
+  font-family:var(--tdr-content-display) !important;
+  font-size:clamp(1.78rem,4.3vw,2.65rem) !important;
+  line-height:1.12 !important;
+  font-weight:700 !important;
+  color:var(--gold-text) !important;
+  text-wrap:balance;
+}
+html body.homepage.site-info-page.about-personal .about-expanded {
+  gap:clamp(1rem,2.4vw,1.55rem);
+}
+html body.homepage.site-info-page .about-expanded-intro > p,
+html body.homepage.site-info-page .policy-card-body {
+  max-inline-size:72ch;
+}
+html body.homepage.site-info-page .contact-card p {
+  font-size:clamp(.8rem,1.4vw,.95rem);
+  line-height:1.48;
+}
+
+/* Align the text-only introduction and disclosure with its reading column. */
+html body.homepage.site-info-page.about-personal #about.about-reading-start #profile-title {display:block;}
+html body.homepage.site-info-page.about-personal #about.about-reading-start #profile-title,
+html body.homepage.site-info-page.about-personal #about.about-reading-start #quang-cao {
+  width:min(100%,50rem) !important;
+  margin-inline:auto !important;
+}
+@media (max-width:767.98px) {
+  html body.homepage.site-info-page.about-personal #about.about-reading-start #profile-title,
+  html body.homepage.site-info-page.about-personal #about.about-reading-start #quang-cao {width:min(100%,460px) !important;}
+}
