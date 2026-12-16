@@ -590,6 +590,67 @@ body.homepage > #home-opening.hero.home-bio .service-point small {
   body.homepage > #home-opening.hero.home-bio .home-bio-kicker {margin-block: 0 4px}
 }
 </style>
+<style id="home-consistent-hero-icons">
+body.homepage > #home-opening .service-points {
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    background: transparent;
+}
+body.homepage > #home-opening .service-points::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -12px -7%;
+    background: radial-gradient(ellipse at center, rgba(11,18,30,.78) 0%, rgba(11,18,30,.56) 45%, transparent 75%);
+    pointer-events: none;
+}
+body.homepage > #home-opening .service-point {
+    display: grid;
+    grid-template-rows: 22px auto;
+    justify-items: center;
+    align-content: start;
+    gap: 4px;
+}
+body.homepage > #home-opening .service-point small {
+    color: var(--text-primary);
+    font-weight: 650;
+    line-height: 1.3;
+    text-shadow: 0 1px 3px #0b121e, 0 2px 9px #0b121e;
+}
+body.homepage > #home-opening :is(.service-point,.home-bio-links a,.quick-nav a) > .hero-feature-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 22px;
+    block-size: 22px;
+    color: var(--gold-text);
+}
+body.homepage > #home-opening .hero-feature-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+body.homepage > #home-opening :is(.home-bio-links,.quick-nav) a > .hero-quick-label {
+    color: var(--text-primary);
+    font-size: inherit;
+    font-weight: 650;
+    white-space: nowrap;
+    line-height: 1.15;
+}
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    body.homepage > #home-opening.home-bio-mobile .bio-card .service-points {border:0;background:transparent}
+    body.homepage > #home-opening.home-bio-mobile .quick-nav a {
+        grid-template-rows: 22px auto;
+        align-content: center;
+        gap: 4px;
+        font-size: clamp(.68rem,2.94vw,.79rem);
+    }
+    body.homepage > #home-opening.home-bio-mobile .quick-nav a > .hero-quick-label {
+        font-size: clamp(.68rem,2.94vw,.79rem);
+    }
+}
+</style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 <style id="home-contact-first-paint">
@@ -628,10 +689,10 @@ body.homepage > #home-opening.hero.home-bio .service-point small {
             <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro"><span data-home-only="wide">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span><span data-home-only="phone" hidden>Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span></p>
         </header>
         <section class="service-points" aria-label="Giá trị tư vấn">
-            <div class="service-point"><span data-nosnippet aria-hidden="true" data-home-only="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6"/></svg></span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>⌂</span><small>Tư vấn chọn căn<br>phù hợp</small></div>
-            <div class="service-point"><span data-nosnippet aria-hidden="true" data-home-only="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>▥</span><small>Cập nhật giá &amp;<br>chính sách mới</small></div>
-            <div class="service-point"><span data-nosnippet aria-hidden="true" data-home-only="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-3 7-10V6l-7-3-7 3v6c0 7 7 10 7 10zm-3-10 2 2 4-4"/></svg></span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>▤</span><small>Hỗ trợ pháp lý<br>minh bạch</small></div>
-            <div class="service-point"><span data-nosnippet aria-hidden="true" data-home-only="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 7.6a4.6 4.6 0 0 0-8-3L12 5.8l-.8-1.1a4.6 4.6 0 0 0-8 3c0 4.3 6 8.6 8.8 10.8 2.8-2.2 8.8-6.5 8.8-10.9z"/></svg></span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>◇</span><small>Đồng hành<br>tận tâm</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></svg></span><small>Tư vấn chọn căn<br>phù hợp</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 4h8.2l8.8 8.8-7.7 7.7L4 11.7V4zm4 4h.1"/></svg></span><small>Cập nhật giá &amp;<br>chính sách mới</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-3 7-9V6l-7-3-7 3v6c0 6 7 9 7 9zm-3-9 2 2 4-4"/></svg></span><small>Hỗ trợ pháp lý<br>minh bạch</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.7 8a4.6 4.6 0 0 0-8-3L12 6l-.7-1a4.6 4.6 0 0 0-8 3c0 4.1 5.2 8.1 8.7 11 3.5-2.9 8.7-6.9 8.7-11z"/></svg></span><small>Đồng hành<br>tận tâm</small></div>
         </section>
         <nav data-home-link-group class="home-bio-contacts" data-wide="home-bio-contacts" data-phone="links" aria-label="Liên hệ với em Đức" data-wide-aria="Liên hệ với em Đức" data-phone-aria="Kênh liên hệ">
             <a class="home-bio-pill home-bio-pill--zalo" data-wide="home-bio-pill home-bio-pill--zalo" data-phone="link link-zalo" href="https://zalo.me/0876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">Z</span> <span data-wide="" data-phone="link-label" data-wide-text="Nhắn Zalo cho em Đức" data-phone-text="Nhắn tin qua Zalo">Nhắn Zalo cho em Đức</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
@@ -641,10 +702,10 @@ body.homepage > #home-opening.hero.home-bio .service-point small {
         <nav data-home-link-group class="home-bio-quick" data-wide="home-bio-quick" data-phone="quick-nav" aria-label="Đi nhanh trong trang chủ">
             <p class="home-bio-kicker" data-home-only="wide">Khám phá trang chủ</p>
             <div class="home-bio-links" data-wide="home-bio-links" data-phone="home-quick-group">
-                <a href="/about.html"><i data-home-only="wide" class="fa-solid fa-user" aria-hidden="true"></i><span data-home-only="wide">Giới thiệu</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>◇</span><small data-home-only="phone" hidden>Giới thiệu</small></a>
-                <a href="#projects"><i data-home-only="wide" class="fa-solid fa-building" aria-hidden="true"></i><span data-home-only="wide">Dự án</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>⌂</span><small data-home-only="phone" hidden>Dự án</small></a>
-                <a href="#news"><i data-home-only="wide" class="fa-solid fa-newspaper" aria-hidden="true"></i><span data-home-only="wide">Tin tức</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>▤</span><small data-home-only="phone" hidden>Tin tức</small></a>
-                <a href="#contact"><i data-home-only="wide" class="fa-solid fa-calendar-check" aria-hidden="true"></i><span data-home-only="wide">Đăng ký</span><span data-nosnippet aria-hidden="true" data-home-only="phone" hidden>♧</span><small data-home-only="phone" hidden>Đăng ký</small></a>
+                <a href="/about.html"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4.5 21v-2a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v2"/></svg></span><span class="hero-quick-label">Giới thiệu</span></a>
+                <a href="#projects"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4h11v17m0-11h3v11M3 21h18M8 8h1m3 0h1M8 12h1m3 0h1M8 16h1m3 0h1"/></svg></span><span class="hero-quick-label">Dự án</span></a>
+                <a href="#news"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16v14H4zM8 9h3v4H8zm6 0h3m-3 4h3M8 16h9"/></svg></span><span class="hero-quick-label">Tin tức</span></a>
+                <a href="#contact"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 6h14v14H5zM8 3v5m8-5v5M5 10h14m-10 5 2 2 4-4"/></svg></span><span class="hero-quick-label">Đăng ký</span></a>
             </div>
         </nav>
     </div>
