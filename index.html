@@ -419,6 +419,13 @@ body.homepage #home-main :is(#projects,#news) .home-card-counter {
 body.homepage #home-main :is(#projects,#news) .home-card-counter[hidden] { display:none; }
 body.homepage #home-main .project-carousel .home-card-counter { margin-top:.5rem; }
 body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(--gold);font-weight:700; }
+@media (min-width: 992px) {
+  body.homepage #home-main :is(#projects,#news) .home-card-counter {
+    max-width: none;
+    max-inline-size: none;
+    margin-inline: auto;
+  }
+}
 </style>
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-mobile-project-gold">
 <style id="home-mobile-featured-full-names">
