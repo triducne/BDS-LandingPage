@@ -452,30 +452,14 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
 }
 </style>
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-arcadia-hero-sync">
-<style id="home-mobile-featured-full-names">
+<style id="home-mobile-compact-hero">
 @media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
-    body.homepage > #home-opening.home-bio-mobile .featured-projects .project :is(strong, small) {
-        overflow: visible;
-        white-space: normal;
-        text-overflow: clip;
-        overflow-wrap: anywhere;
-        text-align: center;
-        padding-inline: 4px;
+    body.homepage > #home-opening.home-bio-mobile {
+        min-height: 0;
+        padding-bottom: 18px;
     }
-    body.homepage > #home-opening.home-bio-mobile .featured-projects .project strong {
-        display: grid;
-        place-items: start center;
-        margin: 5px 0 0;
-        min-height: 2.35em;
-        font-size: clamp(.58rem, 2.4vw, .7rem);
-        line-height: 1.16;
-    }
-    body.homepage > #home-opening.home-bio-mobile .featured-projects .project small {
-        display: grid;
-        place-items: start center;
-        min-height: calc(2.4em + 5px);
-        padding-block: 2px 5px;
-        line-height: 1.2;
+    body.homepage > #home-opening.home-bio-mobile .profile {
+        min-height: 0;
     }
 }
 </style>
@@ -505,7 +489,6 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
     </picture>
     <div class="home-bio-card" data-wide="home-bio-card" data-phone="bio-card">
         <header data-wide="" data-phone="profile">
-            <p class="home-market-label" data-home-only="phone" hidden>Căn hộ Tây và Nam Sài Gòn</p>
             <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></div>
             <h1 class="home-bio-name" id="home-title">Nguyễn Trí Đức</h1>
             <p class="home-bio-role" data-wide="home-bio-role" data-phone="role"><span data-role-copy="wide">Trí Đức Realty · Tư vấn bất động sản độc lập</span><span data-role-copy="phone" hidden>Trí Đức Realty <span>·</span> Dự án &amp; hạ tầng</span></p>
@@ -522,27 +505,6 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
             <a class="home-bio-pill home-bio-pill--phone" data-wide="home-bio-pill home-bio-pill--phone" data-phone="link link-phone" href="tel:0876914621" data-wide-href="tel:0876914621" data-phone-href="tel:+84876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">☎</span><span data-wide="" data-phone="link-label" data-wide-text="Gọi 0876 914 621" data-phone-text="Gọi ngay 0876 914 621">Gọi 0876 914 621</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
             <a data-home-only="phone" hidden class="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><span data-nosnippet class="icon" aria-hidden="true">f</span><span class="link-label">Facebook Trí Đức Realty</span><span data-nosnippet class="arrow" aria-hidden="true">›</span></a>
         </nav>
-        <section data-home-only="phone" hidden class="featured-projects" aria-labelledby="home-mobile-featured-title">
-            <h2 class="section-label" id="home-mobile-featured-title"><span data-nosnippet aria-hidden="true">▣</span> Dự án nổi bật</h2>
-            <div class="projects" aria-label="Danh sách dự án">
-                <a class="project" href="/arcadia-at-lavila.html">
-                    <img src="/images/arcadia/arcadia-at-lavila.webp" alt="" width="320" height="180" loading="lazy">
-                    <strong>Arcadia At Lavila</strong><small>Kiến trúc Pháp · Lavila 60 ha</small>
-                </a>
-                <a class="project" href="/the-win-city.html">
-                    <img src="/images/thewincity/wincity.webp" alt="" width="320" height="180" loading="lazy">
-                    <strong>The Win City</strong><small>Cửa ngõ Tây Sài Gòn</small>
-                </a>
-                <a class="project" href="/tt-genesis.html">
-                    <img src="/images/tt-genesis/tt-genesis-banner.webp" alt="" width="320" height="180" loading="lazy">
-                    <strong>TT Genesis</strong><small>Nam Sài Gòn</small>
-                </a>
-                <a class="project" href="/the-peak-garden.html">
-                    <img src="/images/peakgarden/peakgarden.webp" alt="" width="320" height="180" loading="lazy">
-                    <strong>The Peak Garden</strong><small>Nam Sài Gòn</small>
-                </a>
-            </div>
-        </section>
         <nav data-home-link-group class="home-bio-quick" data-wide="home-bio-quick" data-phone="quick-nav" aria-label="Đi nhanh trong trang chủ">
             <p class="home-bio-kicker" data-home-only="wide">Khám phá trang chủ</p>
             <div class="home-bio-links" data-wide="home-bio-links" data-phone="home-quick-group">
