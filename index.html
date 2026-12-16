@@ -334,7 +334,7 @@ body.homepage #about .about-card-brief{display:none}
   color:#fff!important;font-size:.85rem
  }
  body.homepage > #home-opening.hero.home-bio .home-bio-intro{
-  display:none!important
+  max-width:48ch;color:var(--text-primary,#f8fafc);font-size:.89rem;line-height:1.55
  }
  body.homepage > #home-opening.hero.home-bio .home-bio-links{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;border:0;background:none
@@ -479,7 +479,7 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
     }
 }
 </style>
-<link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-gold-arrows">
+<link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 </head>
 
@@ -509,7 +509,7 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
             <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></div>
             <h1 class="home-bio-name" id="home-title">Nguyễn Trí Đức</h1>
             <p class="home-bio-role" data-wide="home-bio-role" data-phone="role"><span data-role-copy="wide">Trí Đức Realty · Tư vấn bất động sản độc lập</span><span data-role-copy="phone" hidden>Trí Đức Realty <span>·</span> Dự án &amp; hạ tầng</span></p>
-            <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro"><span data-home-only="wide">Khám phá các dự án nổi bật và những thay đổi về hạ tầng trước khi chọn nhà ở khu Tây và Nam Sài Gòn.</span><span data-home-only="phone" hidden>Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span></p>
+            <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro"><span data-home-only="wide">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span><span data-home-only="phone" hidden>Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span></p>
         </header>
         <section class="service-points" aria-label="Giá trị tư vấn" data-home-only="phone" hidden>
             <div class="service-point"><span data-nosnippet aria-hidden="true">⌂</span><small>Tư vấn chọn căn<br>phù hợp</small></div>
@@ -897,11 +897,11 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
     </div>
     <nav class="home-card-pager" aria-label="Chọn nhóm, Dự án nổi bật">
         <button class="carousel-nav carousel-nav-prev" aria-label="Dự án trước">
-        <i class="fa-solid fa-chevron-left"></i>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg>
     </button>
         <div class="home-card-page-choices" data-home-card-pages></div>
         <button class="carousel-nav carousel-nav-next" aria-label="Dự án sau">
-        <i class="fa-solid fa-chevron-right"></i>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 6l6 6-6 6"/></svg>
     </button>
     </nav>
     <p class="home-card-counter visually-hidden" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
@@ -1120,11 +1120,11 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
     </div>
     <nav class="home-card-pager" aria-label="Chọn nhóm, Tin tức thị trường">
         <button class="carousel-nav carousel-nav-prev" aria-label="Tin trước">
-        <i class="fa-solid fa-chevron-left"></i>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg>
     </button>
         <div class="home-card-page-choices" data-home-card-pages></div>
         <button class="carousel-nav carousel-nav-next" aria-label="Tin sau">
-        <i class="fa-solid fa-chevron-right"></i>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 6l6 6-6 6"/></svg>
     </button>
     </nav>
     <p class="home-card-counter visually-hidden" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>

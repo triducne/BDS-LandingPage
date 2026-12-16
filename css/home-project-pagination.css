@@ -7,15 +7,19 @@ body.homepage #home-main .home-card-pager {
   align-items: center;
   justify-content: center;
   gap: var(--pager-gap);
-  width: 100%;
-  margin: .65rem auto 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(.75rem, 2vw, 1.05rem) auto 0;
   color: var(--text-primary);
 }
 body.homepage #home-main .home-card-page-choices {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--pager-gap);
+  gap: 1px;
+  border: 1px solid var(--border-navy, #25334a);
+  border-radius: 999px;
+  background: var(--bg-header, #0b121e);
 }
 html body.homepage #home-main .home-card-pager :is(button,summary) {
   display: inline-grid;
@@ -25,23 +29,28 @@ html body.homepage #home-main .home-card-pager :is(button,summary) {
   min-block-size: 44px;
   margin: 0;
   padding: .35rem .3rem;
-  border: 1px solid var(--border-navy, #25344c) !important;
-  border-radius: 11px;
-  background: var(--bg-surface, #162236) !important;
-  color: var(--text-primary, #fff) !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: var(--text-secondary, #cbd5e1) !important;
   cursor: pointer;
-  font: 700 .92rem/1 "Be Vietnam Pro",system-ui,sans-serif;
+  font: 600 .88rem/1 "Be Vietnam Pro",system-ui,sans-serif;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 html body.homepage #home-main .home-card-pager :is(button,summary):is(:hover,:focus-visible) {
   color: var(--gold-text, #e5c158) !important;
-  border-color: var(--gold-text, #e5c158) !important;
+  background: var(--bg-subtle, #1e2b40) !important;
+}
+html body.homepage #home-main .home-card-pager :is(button,summary):focus-visible {
+  outline: 2px solid var(--gold-text, #e5c158);
+  outline-offset: -3px;
 }
 html body.homepage #home-main .home-card-pager button[aria-current="page"] {
   color: var(--bg-header, #0b121e) !important;
-  background: var(--gold-accent, #e5c158) !important;
-  border-color: var(--gold-accent, #e5c158) !important;
+  background: #e5c158 !important;
+  border-color: #edd17d !important;
+  font-weight: 700;
 }
 html body.homepage #home-main .home-card-pager button.carousel-nav {
   position: static !important;
@@ -54,12 +63,19 @@ html body.homepage #home-main .home-card-pager button.carousel-nav {
 }
 html body.homepage #home-main .home-card-pager button.carousel-nav:disabled {
   cursor: default;
-  opacity: .42;
+  opacity: 1;
+  background: transparent !important;
+  color: var(--text-muted, #94a3b8) !important;
+  border-color: var(--border-navy, #25334a) !important;
 }
 html body.homepage #home-main .home-card-pager summary {
   list-style: none;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1rem;
+}
+body.homepage #home-main .home-card-page-menu[open] > summary {
+  background: var(--bg-subtle, #1e2b40) !important;
+  color: var(--gold-text, #e5c158) !important;
 }
 html body.homepage #home-main .home-card-pager summary::-webkit-details-marker {
   display: none;
@@ -83,23 +99,23 @@ body.homepage #home-main .home-card-all-pages {
   box-sizing: border-box;
   padding: .65rem;
   border: 1px solid var(--border-navy, #25344c);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--bg-header, #0b121e);
   box-shadow: var(--shadow-card,0 12px 30px #0005);
 }
 @media (max-width: 767.98px) {
   body.homepage #home-main .home-card-pager {
-    --pager-width: clamp(2rem, 10.5vw, 2.75rem);
+    --pager-width: clamp(2rem, 11vw, 2.75rem);
     --pager-gap: clamp(3px, 1vw, 7px);
   }
 }
 
-html body.homepage #home-main .home-card-pager button.carousel-nav {
-  background: var(--gold-accent, #e5c158) !important;
-  color: var(--bg-header, #0b121e) !important;
-  border-color: var(--gold-accent, #e5c158) !important;
+html body.homepage #home-main .home-card-pager button.carousel-nav:not(:disabled) {
+  background: var(--bg-surface, #172132) !important;
+  color: var(--gold-text, #e5c158) !important;
+  border-color: var(--border-gold, #ddb74b47) !important;
 }
 html body.homepage #home-main .home-card-pager button.carousel-nav:not(:disabled):is(:hover,:focus-visible,:active) {
-  background: var(--gold-hover, #f0cb68) !important;
-  color: var(--bg-header, #0b121e) !important;
+  background: var(--bg-subtle, #1e2b40) !important;
+  border-color: var(--gold-text, #e5c158) !important;
 }
