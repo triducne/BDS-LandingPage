@@ -452,6 +452,7 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
 }
 </style>
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-arcadia-hero-sync">
+<link rel="preload" as="image" href="/images/home-hero-landmark81-doc.webp" type="image/webp" media="(max-width: 767.98px) and (orientation: portrait)" fetchpriority="high">
 <style id="home-mobile-full-height">
 @media (max-width: 767.98px) and (orientation: portrait) {
     body.homepage > #home-opening.home-bio-mobile {
@@ -544,6 +545,49 @@ body.homepage > #home-opening.hero.home-bio .service-point small {
     font-size: .73rem;
     line-height: 1.34;
     text-shadow: 0 1px 5px #0b121e, 0 2px 10px #0b121e;
+}
+</style>
+<style id="home-hero-landmark-composition">
+@media (max-width: 767.98px) and (orientation: portrait) {
+  body.homepage > #home-opening.home-bio-mobile {
+    background-image: linear-gradient(180deg, rgba(11,18,30,.20) 0%, rgba(11,18,30,.43) 35%, rgba(11,18,30,.65) 62%, rgba(14,22,36,.91) 100%),
+                      url("/images/home-hero-landmark81-doc.webp");
+    background-size: cover;
+    background-position: center 44%;
+    background-repeat: no-repeat;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card {
+    gap: clamp(6px, 1.05svh, 10px);
+    padding-inline: 11px;
+    border-color: transparent;
+    background: transparent !important;
+    box-shadow: none;
+    text-shadow: 0 1px 5px #0b121e, 0 2px 12px #0b121e;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card::before,
+  body.homepage > #home-opening.home-bio-mobile .bio-card::after {content: none}
+  body.homepage > #home-opening.home-bio-mobile .profile .intro {
+    color: var(--text-primary);
+    max-width: 40ch;
+    margin-inline: auto;
+    margin-bottom: 2px;
+    text-wrap: balance;
+  }
+  body.homepage > #home-opening.home-bio-mobile .service-points {
+    background: rgba(11,18,30,.5);
+    border-color: var(--border-gold);
+    padding-block: 7px;
+  }
+  body.homepage > #home-opening.home-bio-mobile .service-point small {color:var(--text-primary)}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links {margin-block:0;text-shadow:none}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {margin-top: 2px}
+}
+@media (min-width: 992px) {
+  body.homepage > #home-opening.hero.home-bio .home-bio-card {gap: 8px}
+  body.homepage > #home-opening.hero.home-bio .home-bio-avatar {margin-bottom: 6px}
+  body.homepage > #home-opening.hero.home-bio .home-bio-role {margin-block: 4px 5px}
+  body.homepage > #home-opening.hero.home-bio .service-points {padding-block: 4px}
+  body.homepage > #home-opening.hero.home-bio .home-bio-kicker {margin-block: 0 4px}
 }
 </style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
