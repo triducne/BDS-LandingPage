@@ -846,6 +846,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
         };
 
+        if (pagesHost && sectionId === 'news') {
+            window.addEventListener('pageshow', () => {
+                if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+                    requestAnimationFrame(() => requestAnimationFrame(() => scrollToPage(0, false)));
+                }
+            });
+        }
+
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(recompute, 200);

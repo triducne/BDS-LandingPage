@@ -379,11 +379,18 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
 }
 </style>
 <style id="home-card-centering">
-@media (max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
-  body.homepage :is(#projects,#news) .project-card-slide .card-body,
-  body.homepage :is(#projects,#news) .project-card-slide .card-body > :is(.home-card-heading,.project-description) {
-    text-align:center;
-  }
+html body.homepage #home-main :is(#projects,#news) .project-card-slide :is(.card-body,.news-card-body) {
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  justify-items: center;
+  row-gap: .42rem;
+  text-align: center !important;
+}
+html body.homepage #home-main :is(#projects,#news) .project-card-slide :is(.home-card-heading,.project-description) {
+  text-align: center !important;
+  text-wrap: balance;
+  margin: 0 auto !important;
 }
 </style>
 <style id="home-carousel-a11y">
@@ -440,17 +447,23 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
     }
     body.homepage > #home-opening.home-bio-mobile .featured-projects .project strong {
         display: grid;
-        place-items: center;
+        place-items: start center;
+        margin: 5px 0 0;
         min-height: 2.35em;
         font-size: clamp(.58rem, 2.4vw, .7rem);
         line-height: 1.16;
     }
     body.homepage > #home-opening.home-bio-mobile .featured-projects .project small {
+        display: grid;
+        place-items: start center;
+        min-height: calc(2.4em + 5px);
+        padding-block: 2px 5px;
         line-height: 1.2;
     }
 }
 </style>
-<link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216">
+<link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-gold-arrows">
+<link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 </head>
 
 <body class="homepage">
@@ -994,8 +1007,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
 <div class="project-card-slide">
   <a href="/ha-tang/cao-toc-ben-luc-long-thanh.html#nut-giao-rung-sac" class="text-decoration-none text-white"><div class="card project">
     <div class="project-img-container">
-      <img loading="lazy" decoding="async" src="/images/news/ben-luc-long-thanh-minh-hoa-20261216.webp" alt="" aria-hidden="true" class="project-img-blur" width="1440" height="810">
-      <img loading="lazy" decoding="async" src="/images/news/ben-luc-long-thanh-minh-hoa-20261216.webp" alt="Ảnh minh họa tuyến cao tốc nhìn từ trên cao" class="project-img-main" width="1440" height="810">
+      <img loading="lazy" decoding="async" src="/images/news/nut-giao-rung-sac-phoi-canh.webp" alt="" aria-hidden="true" class="project-img-blur" width="800" height="496">
+      <img loading="lazy" decoding="async" src="/images/news/nut-giao-rung-sac-phoi-canh.webp" alt="Phối cảnh minh họa nút giao Rừng Sác" class="project-img-main" width="800" height="496">
     </div>
     <div class="card-body"><h3 class="home-card-heading">Nút giao Rừng Sác</h3><p class="project-description">Cao tốc Bến Lức – Long Thành: hai nhánh đầu tiên dự kiến thông xe kỹ thuật ngày 30/12.</p></div>
   </div></a>
@@ -1063,8 +1076,8 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
   <a href="/ha-tang/duong-sat-ben-thanh-can-gio.html" class="text-decoration-none text-white">
     <div class="card project">
       <div class="project-img-container">
-        <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" aria-hidden="true" class="project-img-blur" width="588" height="393">
-        <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="588" height="393">
+        <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-minh-hoa-tau-20261216.webp" alt="" aria-hidden="true" class="project-img-blur" width="1536" height="1024">
+        <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-minh-hoa-tau-20261216.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="1536" height="1024">
       </div>
       <div class="card-body"><h3 class="home-card-heading">Đường sắt Bến Thành – Cần Giờ</h3><p class="project-description">Công trường tháng 12 đang làm gì?</p></div>
     </div>
@@ -1293,7 +1306,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-quick-carousel-pages" defer></script>
+<script src="/js/main.js?v=20261216-quick-carousel-reload" defer></script>
 <script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->

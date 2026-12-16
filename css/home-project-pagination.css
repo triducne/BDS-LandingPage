@@ -93,3 +93,13 @@ body.homepage #home-main .home-card-all-pages {
     --pager-gap: clamp(3px, 1vw, 7px);
   }
 }
+
+html body.homepage #home-main .home-card-pager button.carousel-nav {
+  background: var(--gold-accent, #e5c158) !important;
+  color: var(--bg-header, #0b121e) !important;
+  border-color: var(--gold-accent, #e5c158) !important;
+}
+html body.homepage #home-main .home-card-pager button.carousel-nav:not(:disabled):is(:hover,:focus-visible,:active) {
+  background: var(--gold-hover, #f0cb68) !important;
+  color: var(--bg-header, #0b121e) !important;
+}
