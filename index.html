@@ -711,13 +711,13 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:
     padding:clamp(90px,13svh,125px) 5vw clamp(28px,5.3svh,55px) !important;
   }
   body.homepage > #home-opening.hero.home-bio > picture.home-desktop-banner {
-    background:linear-gradient(90deg,rgba(7,16,32,.84) 0%,rgba(11,18,30,.62) 29%,rgba(11,18,30,.28) 62%,rgba(11,18,30,.20) 100%), url("/images/hero-banner.webp?v=2") center/cover no-repeat,var(--bg-surface) !important;
+    background:linear-gradient(270deg,rgba(7,16,32,.84) 0%,rgba(11,18,30,.62) 29%,rgba(11,18,30,.28) 62%,rgba(11,18,30,.20) 100%), url("/images/hero-banner.webp?v=2") center/cover no-repeat,var(--bg-surface) !important;
   }
   body.homepage > #home-opening.hero.home-bio .home-bio-card {
     display:grid;
     width:min(100%,1120px);
-    grid-template-columns:minmax(0,1.35fr) minmax(260px, .95fr);
-    grid-template-areas:"eyebrow portrait" "name portrait" "role portrait" "intro portrait" "contacts portrait" "quick portrait" "benefits benefits";
+    grid-template-columns:minmax(260px,.95fr) minmax(0,1.35fr);
+    grid-template-areas:"portrait eyebrow" "portrait name" "portrait role" "portrait intro" "portrait contacts" "portrait quick" "benefits benefits";
     align-items:center;
     column-gap:clamp(22px,4.7vw,74px);
     row-gap:clamp(7px,1.1svh,12px);
