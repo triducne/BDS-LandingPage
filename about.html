@@ -120,6 +120,35 @@ body.about-personal #quang-cao .disclosure-terms {
 </style>
 <link rel="stylesheet" href="/css/site-shell.css?v=20261216-deep-navy">
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-arcadia-hero-sync">
+<style id="about-expanded-shared-style">
+body.about-personal .about-hero-shared {
+  width:min(100%,49ch);margin:0 auto;text-align:center;
+}
+body.about-personal .about-hero-shared > p {margin:0 0 .45rem;color:var(--text-primary,#f8fafc)}
+body.about-personal .about-hero-shared .about-mobile-note {color:var(--text-secondary,#cbd5e1)}
+body.about-personal .about-shared-disclosure {display:inline-flex;align-items:center;min-height:32px;color:var(--gold-text,#e5c158);text-decoration:underline;text-underline-offset:.18em;font-size:.81rem}
+body.about-personal .about-expanded {
+  display:grid;gap:clamp(1rem,2.5vw,1.55rem);width:min(100%,50rem);margin:0 auto;
+  color:var(--text-secondary,#cbd5e1);text-align:left;
+}
+body.about-personal .about-expanded p {margin:0;color:inherit;font-size:clamp(.94rem,1.55vw,1.02rem);line-height:1.7;text-align:left}
+body.about-personal .about-expanded h3 {margin:0 0 .35rem;color:var(--gold-text,#e5c158);font-size:clamp(1.03rem,2.12vw,1.24rem);line-height:1.3;text-align:left;text-transform:none}
+body.about-personal .about-expanded-intro {display:grid;grid-template-columns:8.25rem minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,1.6rem)}
+body.about-personal .about-expanded-intro strong {color:var(--text-primary,#f8fafc)}
+body.about-personal .about-expanded-portrait .avatar {display:block;width:8.25rem;height:8.25rem;margin:0}
+body.about-personal .about-expanded a {color:var(--gold-text,#e5c158);text-decoration:underline;text-underline-offset:.18em}
+body.about-personal .about-expanded-projects {justify-self:start}
+@media (min-width:768px) {
+  body.about-personal .about-hero-shared .about-mobile-actions {display:flex;justify-content:center;align-items:center;gap:.8rem}
+  body.about-personal .about-hero-shared .about-mobile-more {display:inline-flex;align-items:center;min-height:44px;color:var(--gold-text,#e5c158);text-decoration:underline;text-underline-offset:.18em}
+}
+@media (max-width:767.98px) {
+  body.about-personal .about-expanded {width:min(100%,460px);padding:.5rem 0 0}
+  body.about-personal .about-expanded-intro {display:block}
+  body.about-personal .about-expanded-portrait {display:none}
+  body.about-personal .about-shared-disclosure {font-size:.71rem}
+}
+</style>
 </head>
 <body class="homepage site-info-page about-personal">
     <div data-include="/shared/privacy-navbar.html"></div>
@@ -130,44 +159,44 @@ body.about-personal #quang-cao .disclosure-terms {
                 <img class="about-mobile-only about-portrait-mini" src="/images/avatar-triduc-mobile.webp" width="80" height="80" alt="Nguyễn Trí Đức" decoding="async">
                 <h1 id="page-title">Giới thiệu Trí Đức Realty</h1>
                 <p class="hero-subtitle">Tư vấn bất động sản độc lập tại Tây và Nam Sài Gòn.</p>
-                <div class="about-mobile-only about-mobile-copy">
+                <div class="about-mobile-copy about-hero-shared">
                     <p>Đây là website cá nhân do Nguyễn Trí Đức quản lý.</p>
                     <p class="about-mobile-note">Tư vấn miễn phí. Không nhận đặt cọc, thanh toán hay ký hợp đồng trực tuyến.</p>
                     <div class="about-mobile-actions"><a class="btn btn-gold" href="/contact.html">Liên hệ em Đức</a><a class="about-mobile-more" href="#about">Xem chi tiết</a></div>
                 </div>
-                <div class="hero-actions about-desktop-actions">
-                    <a class="btn btn-gold hero-btn nav-link" href="#quang-cao">Công khai quảng cáo và tiếp thị</a>
-                </div>
+                <a class="about-shared-disclosure" href="#quang-cao">Công khai quảng cáo và tiếp thị</a>
             </div>
         </section>
 
         <section id="about" class="section" aria-labelledby="profile-title">
             <div class="container">
                 <h2 id="profile-title" class="title">Nguyễn Trí Đức</h2>
-                <div class="about-mobile-profile">
-                    <p>Em Đức tư vấn căn hộ độc lập tại Tây và Nam Sài Gòn. Dù anh/chị mua để ở hay đầu tư, em bắt đầu bằng mục tiêu, ngân sách và thời điểm muốn nhận nhà để lọc ra những phương án phù hợp.</p>
-                    <p>Với mỗi phương án, em cùng anh/chị so sánh giá, lịch thanh toán và chi phí sau khi nhận nhà. Em cũng chỉ rõ ưu, nhược điểm và giấy tờ cần kiểm tra để anh/chị có đủ thông tin trước khi quyết định.</p>
-                    <p>Nếu còn phân vân giữa hai căn, em giúp anh/chị so sánh những điều ảnh hưởng đến sinh hoạt lâu dài: thời gian đi làm, cách bố trí phòng và phí hằng tháng. Khi anh/chị đã chọn, em tiếp tục hỗ trợ theo dõi thủ tục và lịch bàn giao.</p>
-                    <a href="/#projects" class="about-mobile-projects">Xem dự án nổi bật</a>
-                </div>
-                <div class="row align-items-center gy-4 about-layout">
-                    <div class="col-md-4 text-center">
-                        <span class="avatar avatar-portrait">
-                            <img src="/images/avatar-triduc.webp" alt="Nguyễn Trí Đức" width="1752" height="2336" loading="lazy" decoding="async">
-                        </span>
-                    </div>
-                    <div class="col-md-8">
-                        <div class="site-info-panel">
-                            <div class="about-copy">
-                                <p><strong>Trí Đức Realty là website cá nhân do Nguyễn Trí Đức quản lý.</strong> Em tư vấn miễn phí. Website không nhận đặt cọc, thanh toán hay ký hợp đồng mua bán trực tuyến.</p>
-                                <p class="lead">Em Đức tập trung tư vấn căn hộ tại Nhà Bè, khu vực Quận 7 ở Nam Sài Gòn và cửa ngõ Đức Hòa ở phía Tây. Khi chọn khu vực, em cùng anh/chị cân nhắc thời gian đi làm, tiện ích cần dùng và ngân sách cho nhu cầu ở hoặc đầu tư.</p>
-                                <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                                    <a class="btn btn-gold" href="/contact.html">Liên hệ Nguyễn Trí Đức</a>
-                                    <a href="/#projects">Xem dự án nổi bật</a>
-                                </div>
-                            </div>
+                <div class="about-expanded" id="gioi-thieu-chi-tiet">
+                    <div class="about-expanded-intro">
+                        <div class="about-expanded-portrait">
+                            <span class="avatar avatar-portrait"><img src="/images/avatar-triduc.webp" alt="Nguyễn Trí Đức" width="1752" height="2336" loading="lazy" decoding="async"></span>
                         </div>
+                        <p>Chào anh chị, em là <strong>Nguyễn Trí Đức</strong>. Em lập Trí Đức Realty để chia sẻ thông tin dự án, giá tham khảo và tin hạ tầng cho anh chị đang tìm căn hộ ở Nam và Tây Sài Gòn. Em tập trung vào Nhà Bè, khu vực Quận 7 và cửa ngõ Đức Hòa. Đây là website cá nhân của em, không phải website chính thức của chủ đầu tư.</p>
                     </div>
+
+                    <section aria-labelledby="about-nhu-cau">
+                        <h3 id="about-nhu-cau">Bắt đầu từ nhu cầu của anh chị</h3>
+                        <p>Khi tư vấn, em thường hỏi trước ba điều: anh chị mua để ở hay đầu tư, ngân sách dự kiến bao nhiêu và muốn nhận nhà khi nào. Nếu mua để ở, em cùng anh chị xem đường đi làm, trường học, chỗ gửi xe và cách bố trí căn hộ. Nếu mua để đầu tư, em ưu tiên xem số tiền cần chuẩn bị theo từng đợt, chi phí giữ căn và những giả định đằng sau mức thuê kỳ vọng.</p>
+                    </section>
+                    <section aria-labelledby="about-so-sanh">
+                        <h3 id="about-so-sanh">So sánh cụ thể trước khi chọn căn</h3>
+                        <p>Khi cân nhắc hai căn, em cùng anh chị đặt lên bàn cân giá bán, diện tích sử dụng, lịch thanh toán, phí quản lý và những khoản có thể phát sinh sau khi nhận nhà. Em cũng chỉ ra điểm nào cần xem tận nơi, chẳng hạn lối vào dự án giờ cao điểm hoặc ánh sáng thực tế trong phòng. Với giá và chính sách, em ghi rõ đâu là thông tin tham khảo để anh chị đối chiếu lại trước khi quyết định.</p>
+                    </section>
+                    <section aria-labelledby="about-dong-hanh">
+                        <h3 id="about-dong-hanh">Đồng hành từ lúc đi xem đến khi nhận nhà</h3>
+                        <p>Em hỗ trợ anh chị chuẩn bị câu hỏi khi đi xem dự án, ghi lại những giấy tờ cần kiểm tra và theo dõi các mốc thanh toán, bàn giao. Với thông tin hạ tầng, em phân biệt công trình đã sử dụng được với công trình còn trong kế hoạch, để anh chị cân nhắc dựa trên điều kiện đi lại thực tế.</p>
+                    </section>
+                    <section aria-labelledby="about-minh-bach">
+                        <h3 id="about-minh-bach">Tư vấn miễn phí, thông tin minh bạch</h3>
+                        <p>Em không thu phí tư vấn. Website không nhận đặt cọc, thanh toán hay ký hợp đồng mua bán trực tuyến. Nếu bài viết là quảng cáo, được tài trợ hoặc có liên kết mang lại hoa hồng tiếp thị, em ghi rõ ngay trong bài hoặc cạnh liên kết.</p>
+                    </section>
+                    <p>Nếu anh chị đang phân vân giữa vài dự án, cứ <a href="/contact.html">liên hệ em Đức</a> và gửi khu vực, ngân sách cùng thời điểm muốn nhận nhà. Mình bắt đầu từ những tiêu chí đó để lọc ra các lựa chọn đáng đi xem.</p>
+                    <a class="about-expanded-projects" href="/#projects">Xem dự án nổi bật</a>
                 </div>
 
                 <section id="quang-cao" class="site-info-panel mt-4" aria-labelledby="quang-cao-title">
