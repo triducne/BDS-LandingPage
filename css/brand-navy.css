@@ -604,3 +604,69 @@ html body.project-page.project-appearance .hero.project-hero .hero-title {
   filter: none !important;
 }
 html body.project-page.project-appearance .hero.project-hero .hero-subtitle { color: var(--text-primary) !important; }
+
+/* Mobile project titles: readable metallic gold without dimming the image. */
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    html body.project-page.project-appearance .hero.project-hero .hero-content .hero-title {
+        color: #F6C64E !important;
+        -webkit-text-fill-color: #F6C64E !important;
+        -webkit-text-stroke: 0 !important;
+        text-shadow: 0 2px 10px rgba(11, 18, 30, .62) !important;
+    }
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+        html body.project-page.project-appearance .hero.project-hero .hero-content .hero-title {
+            background-image: linear-gradient(180deg, #FFF0A1 6%, #FFD557 38%, #EAB437 73%, #D79B27 100%) !important;
+            background-size: 100% 1lh;
+            background-repeat: repeat-y;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent !important;
+            text-shadow: none !important;
+            filter: drop-shadow(0 2px 7px rgba(11, 18, 30, .62)) !important;
+        }
+    }
+}
+
+/* Editorial titles follow the same mobile treatment, without a dark halo on the photo. */
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    html body:is(.blog-article, .news-article) .hero.project-hero :is(.hero-copy, .hero-text)::before {
+        content: none !important;
+        background: none !important;
+    }
+    html body:is(.blog-article, .news-article) .hero.project-hero :is(h1, #blog-title),
+    html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) #blog-title {
+        color: var(--editorial-title-solid, #F6C64E) !important;
+        -webkit-text-fill-color: var(--editorial-title-solid, #F6C64E) !important;
+        -webkit-text-stroke: 0 !important;
+        text-shadow: 0 2px 9px var(--editorial-title-shadow, rgba(11, 18, 30, .60)) !important;
+    }
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+        html body:is(.blog-article, .news-article) .hero.project-hero :is(h1, #blog-title),
+        html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) #blog-title {
+            background-image: var(--editorial-title-gradient, linear-gradient(180deg, #FFF0A1 6%, #FFD557 38%, #EAB437 73%, #D79B27 100%)) !important;
+            background-size: 100% 1lh;
+            background-repeat: repeat-y;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent !important;
+            text-shadow: none !important;
+            filter: drop-shadow(0 2px 7px var(--editorial-title-shadow, rgba(11, 18, 30, .60))) !important;
+        }
+    }
+}
+/* The vertical Arcadia photo has a light sky behind the title: use deeper gold ink. */
+@media (max-width: 767px) and (orientation: portrait) {
+    body.blog-article .hero.article-lead:has(> .article-hero-picture source[srcset$="/arcadia-blog-hero-dong.webp"]) {
+        --editorial-title-solid: #68450F;
+        --editorial-title-gradient: linear-gradient(180deg, #805C1A 6%, #704A0D 38%, #5D3C0C 73%, #51330A 100%);
+        --editorial-title-shadow: rgba(255, 248, 226, .42);
+    }
+}
+
+/* Match the homepage portrait name to the brand gold on phones. */
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    html body.homepage > #home-opening.home-bio-mobile #home-title {
+        color: var(--gold-text) !important;
+        -webkit-text-fill-color: var(--gold-text) !important;
+    }
+}
