@@ -670,3 +670,236 @@ html body.project-page.project-appearance .hero.project-hero .hero-subtitle { co
         -webkit-text-fill-color: var(--gold-text) !important;
     }
 }
+
+
+/* Editorial hero: Arcadia's hierarchy, with the existing photo and links. */
+html body:is(.blog-article,.news-article) .hero.project-hero {
+  --editorial-hero-size: clamp(15rem,44vw,22rem);
+  --editorial-title-ink: #ECC058;
+  --editorial-title-metal: linear-gradient(180deg,#FFF0BB 8%,#F4C65A 39%,#D89A32 74%,#EAB853 100%);
+  --editorial-title-soft-shadow: rgba(11,18,30,.68);
+}
+html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-copy,.hero-text)::before {
+  content:none !important;
+  background:none !important;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-copy,.hero-text) {
+  max-width:100%;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-title, #blog-title, .hero-text h1),
+html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) #blog-title {
+  color:var(--editorial-title-ink) !important;
+  -webkit-text-fill-color:var(--editorial-title-ink) !important;
+  -webkit-text-stroke:0 !important;
+  text-shadow:0 2px 9px var(--editorial-title-soft-shadow) !important;
+  font-size:clamp(1.42rem,5.85vw,2.5rem) !important;
+  line-height:1.12;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  margin-inline:auto;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-title, #blog-title, .hero-text h1),
+  html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) #blog-title {
+    background-image:var(--editorial-title-metal) !important;
+    background-size:100% 1lh;
+    background-repeat:repeat-y;
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent !important;
+    text-shadow:none !important;
+    filter:drop-shadow(0 2px 6px var(--editorial-title-soft-shadow)) !important;
+  }
+}
+html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-subtitle,.hero-copy > p,.hero-text > p):not(.article-kicker),
+html body:is(.blog-article,.news-article) .hero.project-hero figcaption {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-align:center !important;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-subtitle,.hero-copy > p,.hero-text > p):not(.article-kicker) {
+  -webkit-text-stroke:.45px rgba(11,18,30,.78);
+  paint-order:stroke fill;
+  text-shadow:0 1px 5px rgba(11,18,30,.65);
+}
+html body:is(.blog-article,.news-article) .hero.project-hero .hero-actions:not(:empty) {
+  justify-content:center;
+  margin-block-start:clamp(.45rem,1.55vw,.9rem);
+}
+html body:is(.blog-article,.news-article) .hero.project-hero .hero-actions :is(.hero-btn,.btn) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100%;
+  min-height:44px;
+  height:auto !important;
+  padding: .6rem 1.2rem !important;
+  font-size:clamp(.76rem,1.15vw,.9rem) !important;
+  line-height:1.25;
+  letter-spacing:.04em;
+  white-space:normal;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero:is(.south-photo-hero,.news-cover-hero) {
+  background-color:var(--bg-header) !important;
+}
+/* The banner photographs run edge-to-edge like a project hero. Diagrams remain uncropped. */
+html body:is(.blog-article,.news-article) main > .hero.project-hero[data-editorial-cover="photo"],
+html body:is(.blog-article,.news-article) .hero.project-hero[data-editorial-cover="photo"] {
+  padding-inline:0 !important;
+  padding-bottom:0 !important;
+  row-gap:0;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero[data-editorial-cover="photo"] > :is(.south-photo-frame,.news-cover-frame) {
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero[data-editorial-cover="photo"] > :is(.south-photo-frame,.news-cover-frame) img {
+  display:block;
+  width:100%;
+  max-width:none;
+  height:var(--editorial-hero-size) !important;
+  max-height:none !important;
+  object-fit:cover !important;
+  object-position:center 52%;
+  border-radius:0;
+  filter:none !important;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero[data-editorial-cover="photo"] > :is(.south-photo-frame,.news-cover-frame) figcaption {
+  box-sizing:border-box;
+  width:100%;
+  padding:.45rem .85rem;
+  margin:0;
+  background:var(--bg-header);
+}
+html body:is(.blog-article,.news-article) .hero.project-hero:is(.south-photo-hero,.news-cover-hero) > :is(.hero-content,.hero-text) {
+  max-width:min(92%,60rem);
+  min-width:0;
+  padding-inline:.2rem;
+}
+@media (min-width:768px) {
+  html body:is(.blog-article,.news-article) .hero.project-hero {
+    --editorial-hero-size:clamp(24rem,57vh,38rem);
+  }
+  html body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-title,#blog-title,.hero-text h1),
+  html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) #blog-title {
+    font-size:clamp(2rem,4vw,3.7rem) !important;
+  }
+}
+@media (max-width:767px) and (orientation:portrait) {
+  /* The existing vertical Lavila photo is especially light at the text position. */
+  html body.blog-article .hero.article-lead:has(> .article-hero-picture source[srcset$="/arcadia-blog-hero-dong.webp"]) {
+    --editorial-title-ink:#68450F;
+    --editorial-title-metal:linear-gradient(180deg,#805C1A 6%,#704A0D 38%,#5D3C0C 73%,#51330A 100%);
+    --editorial-title-soft-shadow:rgba(255,248,226,.42);
+  }
+}
+html body:is(.blog-article,.news-article) .hero.project-hero .editorial-hero-note {
+  max-width:min(100%,55ch);
+  margin:.35rem auto 0;
+  padding-inline:.25rem;
+  font-size:clamp(.79rem,2.8vw,1.04rem);
+  line-height:1.32;
+  text-wrap:pretty;
+}
+
+/* Project hero hierarchy: price buttons stay compact, photo and title finish stay untouched. */
+html body.project-page.project-appearance:not(.blog-article,.news-article) .hero.project-hero .hero-content h1.hero-title {
+    font-size:clamp(3.6rem,5.25vw,4.75rem) !important;
+    max-width:min(100%, 940px);
+    line-height:1.04;
+    white-space:normal !important;
+    overflow-wrap:normal;
+    word-break:normal;
+    text-wrap:balance;
+}
+
+html body.project-page.project-appearance:not(.blog-article,.news-article) .hero.project-hero .hero-actions > a.btn-primary.hero-btn:is([href="#form"],[href="#bang-gia"]) {
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    flex:0 1 auto;
+    width:fit-content !important;
+    min-inline-size:0 !important;
+    min-width:0 !important;
+    max-inline-size:100% !important;
+    max-width:100% !important;
+    min-height:44px !important;
+    min-block-size:44px !important;
+    padding:.59rem 1.15rem !important;
+    font-size:.86rem !important;
+    line-height:1.25 !important;
+    text-align:center;
+    white-space:normal;
+    border-radius:12px !important;
+    box-shadow:0 6px 20px rgba(5,10,18,.26) !important;
+}
+
+@media (max-width: 991.98px) {
+    html body.project-page.project-appearance:not(.blog-article,.news-article) .hero.project-hero .hero-content h1.hero-title {
+        font-size:clamp(2.65rem,10.8vw,3.7rem) !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    html body.project-page.project-appearance:not(.blog-article,.news-article) .hero.project-hero .hero-actions > a.btn-primary.hero-btn:is([href="#form"],[href="#bang-gia"]) {
+        padding:.55rem .92rem !important;
+        font-size:.79rem !important;
+    }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    html body.project-page.project-appearance:not(.blog-article,.news-article) .hero.project-hero .hero-content h1.hero-title {
+        font-size:clamp(2.35rem,6.75vw,3.5rem) !important;
+    }
+}
+
+/* These legacy templates put the photo in the flex row of a nested main hero.
+   On phone widths use the same image/overlay structure Arcadia already uses. */
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    html body.project-page.project-appearance:not(.blog-article,.news-article):is(.khai-hoan-prime,.peakgarden,.thewincity,.tt-genesis,.vlasta)
+        main > .hero.project-hero > .hero-lcp {
+        position:absolute !important;
+        inset:0;
+        width:100% !important;
+        height:100% !important;
+        max-width:none !important;
+        max-height:none !important;
+        object-fit:cover;
+        z-index:0;
+        pointer-events:none;
+    }
+
+    html body.project-page.project-appearance:not(.blog-article,.news-article):is(.khai-hoan-prime,.peakgarden,.thewincity,.tt-genesis,.vlasta)
+        main > .hero.project-hero > .hero-content {
+        position:relative;
+        z-index:2;
+    }
+}
+
+/* Screen blends only the wordmark image against the navbar's navy backdrop:
+   black is neutral rather than a rectangular fill. Keep the logo asset intact. */
+html body :is(nav.navbar, .watch-site-header) {
+    isolation: isolate;
+}
+html body :is(nav.navbar .navbar-brand > img.navbar-logo, .watch-site-header .watch-brand > img[src^="/images/logo.svg"]) {
+    background: transparent !important;
+    /* The source has near-black pixels too; clip them before screen blending. */
+    filter: contrast(1.10) !important;
+    mix-blend-mode: screen;
+}
+
+
+/* Line the desktop search field up with the visible edges of the quick cards. */
+@media (min-width:992px) {
+  body.project-page.project-appearance .project-search {
+    width:var(--project-search-card-width,min(calc(100% - 24px),600px));
+    max-width:100%;
+    position:relative;
+    left:var(--project-search-card-shift,0px);
+  }
+}

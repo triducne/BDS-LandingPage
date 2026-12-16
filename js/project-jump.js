@@ -35,6 +35,32 @@
     }).filter(Boolean);
     if (!entries.length) return;
     root.hidden = false;
+    // Keep the desktop form aligned to the rendered cards, even when a template uses different gutters.
+    const quickCards = [...document.querySelectorAll('.hero-highlights .hero-quick .quick-card')];
+    if (quickCards.length) {
+        const desktop = matchMedia('(min-width:992px)');
+        const alignSearch = () => {
+            const bounds = quickCards.map(card => card.getBoundingClientRect()).filter(rect => rect.width > 0);
+            if (!bounds.length) return;
+            const left = Math.min(...bounds.map(rect => rect.left));
+            const right = Math.max(...bounds.map(rect => rect.right));
+            root.style.setProperty('--project-search-card-width', (right - left) + 'px');
+            if (desktop.matches) {
+                const box = root.getBoundingClientRect();
+                const shift = parseFloat(root.style.getPropertyValue('--project-search-card-shift')) || 0;
+                root.style.setProperty('--project-search-card-shift', ((left + right - box.left - box.right) / 2 + shift) + 'px');
+            }
+        };
+        alignSearch();
+        desktop.addEventListener('change', alignSearch);
+        if (typeof ResizeObserver === 'function') {
+            const observer = new ResizeObserver(alignSearch);
+            quickCards.forEach(card => observer.observe(card));
+        } else {
+            window.addEventListener('resize', alignSearch, {passive:true});
+        }
+    }
+
 
     const close = () => {
         results.hidden = true;
