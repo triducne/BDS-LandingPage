@@ -903,3 +903,89 @@ html body :is(nav.navbar .navbar-brand > img.navbar-logo, .watch-site-header .wa
     left:var(--project-search-card-shift,0px);
   }
 }
+
+/* Full first-screen photo, following Arcadia. Keep captions and diagrams separate. */
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero {
+  --first-hero-screen: 100vh;
+  --hero-nav-space: 77px;
+  --hero-photo-shade: .73;
+}
+@supports (height: 100svh) {
+  html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero {
+    --first-hero-screen: 100svh;
+  }
+}
+@media (max-width: 991.98px) {
+  html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero {
+    --hero-nav-space: max(63px, calc(63px + env(safe-area-inset-top, 0px)));
+  }
+}
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero h1 {
+  text-transform: uppercase !important;
+}
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero
+  :is(.hero-subtitle,.hero-copy > p,.hero-text > p):not(.article-kicker) {
+  text-shadow: 0 1px 3px rgba(11,18,30,.95), 0 2px 8px rgba(11,18,30,.80) !important;
+}
+
+/* The photo sits behind the copy, not in its row, even on legacy templates. */
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero:has(> .hero-lcp):not(.ql50-hero) {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: var(--first-hero-screen) !important;
+  height: auto !important;
+  max-height: none !important;
+  padding-block: var(--hero-nav-space) max(1rem,env(safe-area-inset-bottom,0px)) !important;
+  margin-top: 0 !important;
+}
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero > .hero-lcp {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  filter: brightness(var(--hero-photo-shade)) !important;
+  z-index: 0;
+  pointer-events: none;
+}
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero
+  > :is(.hero-content,.hero-text) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Full screen below the fixed navbar. A linked photo still opens its original. */
+html body:is(.blog-article,.news-article) main > .hero.project-hero[data-editorial-cover="photo"] {
+  --editorial-hero-size: calc(var(--first-hero-screen) - var(--hero-nav-space));
+  padding-top: var(--hero-nav-space) !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+}
+html body:is(.blog-article,.news-article) .hero.project-hero[data-editorial-cover="photo"]
+  > :is(.south-photo-frame,.news-cover-frame) img {
+  filter: brightness(var(--hero-photo-shade)) !important;
+}
+
+/* Preserve the supplied portrait crop on phones and keep the original art sharp. */
+html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) {
+  --editorial-title-ink:#ecc058;
+  --editorial-title-metal:linear-gradient(180deg,#fff0bb 8%,#f4c65a 39%,#d89a32 74%,#eab853 100%);
+  --editorial-title-soft-shadow:rgba(11,18,30,.88);
+  min-height: var(--first-hero-screen) !important;
+  box-sizing: border-box;
+}
+html body.project-page.blog-article main > .hero.article-lead > .article-hero-picture > .hero-lcp {
+  filter: brightness(var(--hero-photo-shade)) !important;
+}
+
+/* Match the homepage navy without removing the project's jump or menu controls. */
+html body:is(.project-page,.blog-article,.news-article) nav.navbar.navbar-expand-lg.fixed-top {
+  background: var(--bg-header) !important;
+  border-bottom: 1px solid var(--border-navy) !important;
+}
+html body.project-page.project-appearance .hero.project-hero > img.hero-lcp {
+  filter: brightness(var(--hero-photo-shade)) !important;
+}
