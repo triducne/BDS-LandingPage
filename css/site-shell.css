@@ -26,6 +26,7 @@ body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header
   }
   body nav.navbar.navbar-expand-lg .navbar-toggler-icon,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon{
     display:block;position:relative;width:26px!important;height:26px!important;
+    color:var(--gold-text,var(--site-menu-gold))!important;filter:none!important;
     background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat!important
   }
   body nav.navbar.navbar-expand-lg .navbar-toggler-icon::before,body nav.navbar.navbar-expand-lg .navbar-toggler-icon::after,
