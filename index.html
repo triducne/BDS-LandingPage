@@ -657,11 +657,36 @@ body.homepage > #home-opening.home-bio-mobile .profile #home-title {
     line-height: 1.08 !important;
     margin-block-end: .22em;
 }
-body.homepage > #home-opening.hero.home-bio .service-points::before {content:none}
-body.homepage > #home-opening.hero.home-bio .service-point > span {filter:none}
-body.homepage > #home-opening.hero.home-bio .service-point small {
+body.homepage > #home-opening.home-bio-mobile .profile .home-brand-kicker {
+    color: var(--gold-text);
+    font-size: .75rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: .025em;
+    margin: 0 auto .33rem;
+}
+body.homepage > #home-opening.home-bio-mobile .profile .intro {
+    max-width: 100%;
+    font-size: clamp(.76rem,3.35vw,.86rem);
+    line-height: 1.48;
+    text-wrap: balance;
+    margin-inline: auto;
+}
+body.homepage > #home-opening:is(.hero.home-bio,.home-bio-mobile) .service-points::before {content:none}
+body.homepage > #home-opening:is(.hero.home-bio,.home-bio-mobile) .service-point {grid-template-rows:20px auto;gap:1px}
+body.homepage > #home-opening:is(.hero.home-bio,.home-bio-mobile) .service-point > .hero-feature-icon {filter:none;block-size:20px}
+body.homepage > #home-opening:is(.hero.home-bio,.home-bio-mobile) .service-point small {
     text-shadow:none;
     -webkit-text-stroke:0;
+}
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {
+    background: color-mix(in srgb,var(--bg-header) 65%,transparent);
+    border-color: var(--border-gold);
+    border-radius: 10px;
+}
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:focus-visible,:active) {
+    background: var(--bg-subtle);
+    border-color: var(--gold-text);
 }
 </style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
@@ -699,6 +724,7 @@ body.homepage > #home-opening.hero.home-bio .service-point small {
             <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></div>
             <h1 class="home-bio-name" id="home-title" data-wide-text="Nguyễn Trí Đức" data-phone-text="Trí Đức Realty">Nguyễn Trí Đức</h1>
             <p class="home-bio-role" data-home-only="wide"><span data-role-copy="wide">Trí Đức Realty · Tư vấn bất động sản độc lập</span></p>
+            <p class="home-brand-kicker" data-home-only="phone" hidden>Dự án &amp; hạ tầng</p>
             <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro"><span data-home-only="wide">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span><span data-home-only="phone" hidden>Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span></p>
         </header>
         <section class="service-points" aria-label="Giá trị tư vấn">
