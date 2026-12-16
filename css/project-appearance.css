@@ -453,10 +453,10 @@ body.project-page.project-appearance .hero.project-hero .hero-subtitle {
 }
 
 /* Metallic lettering sampled from the actual navbar wordmark:
-   pale upper highlight, warm gold middle, bronze at the lower edge. */
+   rich amber highlight, warm gold middle, bronze at the lower edge. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   body.project-page.project-appearance .hero.project-hero .hero-title {
-    background-image: linear-gradient(180deg, #f8d783 8%, #ffe5a0 25%, #e3b35b 43%, #be7a27 83%, #d99842 100%);
+    background-image: linear-gradient(180deg, #e8bb63 8%, #f5ce75 24%, #eeac3d 46%, #c88a36 85%, #dda850 100%);
     background-size: 100% 1lh;
     -webkit-background-clip: text;
     background-clip: text;
