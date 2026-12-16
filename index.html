@@ -867,7 +867,7 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
   body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {margin-top:0}
 }
 </style>
-<style id="home-hero-mobile-editorial">
+<style id="home-hero-desktop-clean-frame">
 @media (min-width: 992px) {
   body.homepage > #home-opening.hero.home-bio .hero-home-eyebrow {
     background:none;
@@ -890,130 +890,6 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
   body.homepage > #home-opening.hero.home-bio .service-point small {
     text-shadow:0 1px 5px #0b121e;
   }
-}
-@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
-  body.homepage > #home-opening.home-bio-mobile .bio-card {
-    width:min(100%,460px);
-    gap:clamp(9px,1.68svh,16px);
-    padding-inline:clamp(8px,2.2vw,13px);
-    border:0;
-    background:transparent !important;
-    box-shadow:none;
-    text-shadow:none;
-  }
-  body.homepage > #home-opening.home-bio-mobile .profile .avatar-wrap {
-    width:clamp(117px,37vw,153px);
-    height:auto;
-    aspect-ratio:1;
-    margin:0 auto 12px;
-    padding:4px;
-    border:1px solid var(--gold-accent);
-    box-shadow:0 8px 24px rgba(5,10,18,.34);
-  }
-  body.homepage > #home-opening.home-bio-mobile .profile #home-title {
-    font-size:clamp(1.73rem,8.25vw,2.42rem) !important;
-    margin:0 0 4px;
-    line-height:1.09 !important;
-    color:var(--gold-text) !important;
-    text-shadow:0 2px 10px rgba(11,18,30,.55);
-    text-wrap:balance;
-  }
-  body.homepage > #home-opening.home-bio-mobile .profile .role {
-    margin:0 auto 8px;
-    font-size:clamp(1.04rem,4.6vw,1.3rem);
-    color:#f3d791;
-  }
-  body.homepage > #home-opening.home-bio-mobile .profile .intro {
-    max-width:36ch;
-    margin:0 auto;
-    font-size:clamp(1rem,4.35vw,1.18rem);
-    line-height:1.32;
-    color:var(--text-primary);
-    text-shadow:0 1px 5px rgba(11,18,30,.85);
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .service-points {
-    gap:0;
-    padding:9px 0;
-    margin:0;
-    border-block:1px solid var(--border-gold);
-    border-radius:0;
-    background:rgba(11,18,30,.30);
-  }
-  body.homepage > #home-opening.home-bio-mobile .service-point {
-    gap:3px;
-    padding-inline:2px;
-  }
-  body.homepage > #home-opening.home-bio-mobile .service-point:not(:last-child) {
-    border-inline-end:1px solid var(--border-gold);
-  }
-  body.homepage > #home-opening.home-bio-mobile .service-point small {
-    font-size:clamp(.60rem,2.55vw,.73rem);
-    color:var(--text-secondary);
-    line-height:1.25;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:7px;
-    margin:0;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link {
-    min-height:44px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:7px;
-    padding:5px 7px;
-    border-radius:8px;
-    font-size:clamp(.8rem,3.5vw,.93rem);
-    font-weight:650;
-    text-shadow:none;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-zalo {
-    grid-column:1/-1;
-    background:var(--gold-accent) !important;
-    border-color:var(--gold-accent) !important;
-    color:var(--text-on-gold,#0e1624) !important;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links :is(.link-phone,.link-facebook) {
-    background:rgba(11,18,30,.84) !important;
-    border:1px solid var(--border-gold) !important;
-    color:var(--text-primary) !important;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link .icon {
-    width:22px;height:22px;margin:0;
-    flex:none;
-    background:none;
-    color:var(--gold-text);
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-zalo .icon {color:inherit}
-  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link .arrow {display:none}
-  body.homepage > #home-opening.home-bio-mobile .bio-card :is(.links,.quick-nav) a:focus-visible {
-    outline:2px solid var(--gold-text);outline-offset:2px;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {
-    margin:0;
-    gap:5px;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {
-    min-height:51px;
-    border-radius:7px;
-    background:rgba(11,18,30,.52);
-    gap:2px;
-    text-shadow:none;
-  }
-  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-quick-label {
-    font-size:clamp(.59rem,2.64vw,.74rem);
-  }
-}
-@media (max-width:767.98px) and (orientation:portrait) {
-  body.homepage > #home-opening.home-bio-mobile {
-    background-image:linear-gradient(180deg,rgba(11,18,30,.09),rgba(11,18,30,.31) 29%,rgba(11,18,30,.72) 54%,#0e1624 100%),url("/images/home-hero-landmark81-doc.webp");
-  }
-}
-@media (max-width:767.98px) and (max-height:675px) {
-  body.homepage > #home-opening.home-bio-mobile .bio-card {gap:9px}
-  body.homepage > #home-opening.home-bio-mobile .profile .avatar-wrap {width:108px;margin-bottom:8px}
 }
 </style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
@@ -1062,8 +938,8 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
         </section>
         <nav data-home-link-group class="home-bio-contacts" data-wide="home-bio-contacts" data-phone="links" aria-label="Liên hệ với em Đức" data-wide-aria="Liên hệ với em Đức" data-phone-aria="Kênh liên hệ">
             <a class="home-bio-pill home-bio-pill--zalo" data-wide="home-bio-pill home-bio-pill--zalo" data-phone="link link-zalo" href="https://zalo.me/0876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">Z</span> <span data-wide="" data-phone="link-label" data-wide-text="Nhắn Zalo" data-phone-text="Nhắn tin qua Zalo">Nhắn Zalo</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
-            <a class="home-bio-pill home-bio-pill--phone" data-wide="home-bio-pill home-bio-pill--phone" data-phone="link link-phone" href="tel:0876914621" data-wide-href="tel:0876914621" data-phone-href="tel:+84876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 5-2 1.5a14 14 0 0 0 5.5 5.5l1.5-2L21 15v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2.5-2z"/></svg></span><span data-wide="" data-phone="link-label" data-wide-text="Gọi 0876 914 621" data-phone-text="Gọi ngay">Gọi 0876 914 621</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
-            <a class="home-bio-pill home-bio-pill--facebook" data-wide="home-bio-pill home-bio-pill--facebook" data-phone="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer" aria-label="Facebook Trí Đức Realty"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">f</span><span class="link-label" data-wide="" data-phone="link-label" data-wide-text="Facebook" data-phone-text="Facebook">Facebook</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
+            <a class="home-bio-pill home-bio-pill--phone" data-wide="home-bio-pill home-bio-pill--phone" data-phone="link link-phone" href="tel:0876914621" data-wide-href="tel:0876914621" data-phone-href="tel:+84876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 5-2 1.5a14 14 0 0 0 5.5 5.5l1.5-2L21 15v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2.5-2z"/></svg></span><span data-wide="" data-phone="link-label" data-wide-text="Gọi 0876 914 621" data-phone-text="Gọi ngay 0876 914 621">Gọi 0876 914 621</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
+            <a class="home-bio-pill home-bio-pill--facebook" data-wide="home-bio-pill home-bio-pill--facebook" data-phone="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer" aria-label="Facebook Trí Đức Realty"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">f</span><span class="link-label" data-wide="" data-phone="link-label" data-wide-text="Facebook" data-phone-text="Facebook Trí Đức Realty">Facebook</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
         </nav>
         <nav data-home-link-group class="home-bio-quick" data-wide="home-bio-quick" data-phone="quick-nav" aria-label="Đi nhanh trong trang chủ">
             <p class="home-bio-kicker" data-home-only="wide">Khám phá trang chủ</p>
