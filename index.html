@@ -665,11 +665,19 @@ body.homepage > #home-opening.home-bio-mobile .profile #home-title {
     text-transform: uppercase !important;
     margin-block-end: .22em;
 }
+@font-face {
+    font-family: "TDR Upright";
+    src: url("/fonts/tdr-upright-vietnamese.woff") format("woff");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
 body.homepage > #home-opening.home-bio-mobile .profile .role {
     color: var(--gold-text);
-    font-family: "TDR Handwriting", "Segoe Script", cursive;
-    font-size: clamp(1.15rem,5.15vw,1.35rem);
-    font-weight: 600;
+    font-family: "TDR Upright", cursive;
+    font-style: normal;
+    font-size: clamp(1.13rem,4.9vw,1.31rem);
+    font-weight: 400;
     line-height: 1.22;
     letter-spacing: normal;
     text-wrap: balance;
@@ -704,7 +712,7 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {
     border-radius: 9px;
 }
 body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {min-height:52px}
-body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-quick-label {color:var(--text-primary)}
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-quick-label {color:var(--text-primary);text-transform:uppercase;letter-spacing:.015em}
 body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-feature-icon {color:var(--gold-text)}
 body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:focus-visible,:active) {
     background: var(--bg-subtle);
