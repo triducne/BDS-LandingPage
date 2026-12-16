@@ -208,6 +208,48 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
 <script defer src="/js/project-jump.js?v=20261215-search-toggle"></script>
 <link rel="stylesheet" href="/css/carousel-position.css?v=20261216-deep-navy">
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-deep-navy">
+<style id="arcadia-mobile-hero-contact">
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    html body.arcadia.project-page.project-appearance .hero.project-hero {
+        isolation: isolate;
+    }
+    html body.arcadia.project-page.project-appearance .hero.project-hero > .hero-lcp {
+        z-index: 0;
+    }
+    html body.arcadia.project-page.project-appearance .hero.project-hero::before {
+        content: "" !important;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(180deg, rgba(11, 18, 30, 0.55) 0%, rgba(14, 22, 36, 0.72) 100%) !important;
+        pointer-events: none;
+    }
+    html body.arcadia.project-page.project-appearance .hero.project-hero > .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    html body.arcadia.project-page.project-appearance .hero.project-hero .hero-title {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        -webkit-text-stroke: 0 !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65) !important;
+    }
+    html body.arcadia .floating {
+        gap: 8px;
+        right: calc(12px + env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    html body.arcadia .floating .floating-btn {
+        font-size: 13px;
+        padding: 8px 14px;
+        min-height: 44px;
+    }
+    html body.arcadia .floating.is-over-arcadia-facts {
+        visibility: hidden;
+        pointer-events: none !important;
+    }
+}
+</style>
 </head>
 
 <body class="project-page project-appearance arcadia">
@@ -1007,6 +1049,39 @@ PHÁP LÝ DỰ ÁN ARCADIA AT LAVILA
 if('requestIdleCallback' in window){requestIdleCallback(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/vlasta-premier.html';document.head.appendChild(link);});}else{setTimeout(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/vlasta-premier.html';document.head.appendChild(link);},2000);}
 </script>
 
+<script id="arcadia-mobile-contact-clearance">
+(() => {
+    const mobile = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
+    const include = document.querySelector('[data-include="/shared/floating.html"]');
+    const cards = Array.from(document.querySelectorAll('.hero-highlights .quick-card'));
+    if (!include || !cards.length) return;
+    let frame = 0;
+    const update = () => {
+        frame = 0;
+        const group = include.querySelector('.floating');
+        if (!group) return;
+        const buttons = group.getBoundingClientRect();
+        const overlap = mobile.matches && !group.contains(document.activeElement) && cards.some(card => {
+            const fact = card.getBoundingClientRect();
+            const withinViewport = fact.bottom > 0 && fact.top < innerHeight;
+            return withinViewport && fact.width > 0 && fact.height > 0 &&
+                fact.right > buttons.left && fact.left < buttons.right &&
+                fact.bottom + 8 > buttons.top && fact.top - 8 < buttons.bottom;
+        });
+        group.classList.toggle('is-over-arcadia-facts', overlap);
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    new MutationObserver(queue).observe(include, { childList: true, subtree: true });
+    ['scroll', 'scrollend', 'resize', 'focusin', 'focusout'].forEach(event =>
+        window.addEventListener(event, queue, { passive: true })
+    );
+    if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(queue);
+        cards.forEach(card => observer.observe(card));
+    }
+    queue();
+})();
+</script>
 </body>
 </html>
 

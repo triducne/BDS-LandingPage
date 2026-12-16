@@ -421,6 +421,28 @@ body.homepage #home-main .project-carousel .home-card-counter { margin-top:.5rem
 body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(--gold);font-weight:700; }
 </style>
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-deep-navy">
+<style id="home-mobile-featured-full-names">
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    body.homepage > #home-opening.home-bio-mobile .featured-projects .project :is(strong, small) {
+        overflow: visible;
+        white-space: normal;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        text-align: center;
+        padding-inline: 4px;
+    }
+    body.homepage > #home-opening.home-bio-mobile .featured-projects .project strong {
+        display: grid;
+        place-items: center;
+        min-height: 2.35em;
+        font-size: clamp(.58rem, 2.4vw, .7rem);
+        line-height: 1.16;
+    }
+    body.homepage > #home-opening.home-bio-mobile .featured-projects .project small {
+        line-height: 1.2;
+    }
+}
+</style>
 </head>
 
 <body class="homepage">
