@@ -92,3 +92,53 @@ body a:is(:any-link,[x-apple-data-detectors]):is(:hover,:active,:focus-visible):
   .bio-card .brand,.bio-card .link,.bio-card .project,.bio-card .quick-nav a
 )) {color:var(--site-link-gold)!important}
 body.site-redirect {background:#0c0b0a;color:var(--site-link-paper);font:1rem/1.6 system-ui,sans-serif;padding:1rem}
+
+/* Alignment system: reading flows start, compact landmarks center, numbers end.
+   Scope to content components so navigation, motion and page layout keep their own rules. */
+body.homepage :is(.project-card-slide .card-body, .news-card-body),
+body.homepage :is(.project-card-slide .card-body h5, .project-card-slide .project-description),
+:is(.bio-card,.home-bio-mobile) .featured-projects .project > :is(strong,small),
+body.blog-directory :is(.blog-lead,.blog-filters,.blog-list),
+body.infra-page :is(.hub-hero,.hub-card,.hub-note,.hub-table-scroll th,.hub-table-scroll td),
+body.blog-article :is(.news-main,.article-body,.blog-copy),
+body.blog-article :is(.news-main,.article-body,.blog-copy) :is(h2,h3,h4,p,li):not(.text-center),
+body.project-appearance :is(main,#main-content) :is(.info-box,.overview-panel,.faq-item,.featured-projects-item),
+body.project-appearance :is(main,#main-content) :is(.info-box,.overview-panel,.faq-item) :is(p,li,summary):not(.text-center,.section-note,.project-price-note),
+body.project-appearance :is(main,#main-content) #amenities .amenity-card :is(p,li):not(.text-center),
+:is(.policy-card,.about-copy,.contact-consult) :is(h2,h3,p,li):not(.text-center,.section-note),
+.watch-hero .description,
+.watch-hero ~ .note,
+body #form .contact-copy .section-note:not(.text-center),
+form :is(.form-label,.form-control,.form-select),
+:is(input[type="search"],input[role="combobox"]) {
+    text-align: start;
+}
+
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-panel .amenity-card :is(h3,h4),
+body.project-appearance .hero-highlights .quick-card > div,
+:is(main,#main-content) figcaption {
+    text-align: center;
+}
+
+/* The numeric cells are explicitly tagged in the price data, not inferred from position. */
+body.project-page .project-data-table :is(th,td) {
+    text-align: start;
+}
+body.project-page .project-data-table :is(th,td).text-end {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 992px) {
+    body.blog-article :is(.blog-copy,.news-main) > :is(p,ul,ol):not(.text-center,.section-note),
+    body.project-appearance :is(.overview-panel,.info-box) > p:not(.text-center,.section-note),
+    :is(.policy-card,.about-copy) > p:not(.text-center,.section-note) {
+        max-inline-size: 72ch;
+    }
+}
+
+/* Align card headings and descriptions to the same inset without moving the cards. */
+body.homepage .project-card-slide .card-body > :is(h5,.project-description) {
+    align-self: stretch;
+    margin-inline: 0;
+}
