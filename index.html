@@ -466,8 +466,8 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
         min-height: calc(100svh - 72px - env(safe-area-inset-top, 0px) - max(14px, env(safe-area-inset-bottom, 0px)));
     }
     body.homepage > #home-opening.home-bio-mobile .avatar-wrap {
-        width: clamp(116px, 32vw, 136px);
-        height: clamp(116px, 32vw, 136px);
+        width: clamp(122px, 34vw, 144px);
+        height: clamp(122px, 34vw, 144px);
     }
     body.homepage > #home-opening.home-bio-mobile .profile #home-title {
         font-size: clamp(1.8rem, 7.7vw, 2.23rem) !important;
@@ -655,6 +655,7 @@ body.homepage > #home-opening :is(.home-bio-links,.quick-nav) a > .hero-quick-la
 body.homepage > #home-opening.home-bio-mobile .profile #home-title {
     font-size: clamp(2.02rem, 9vw, 2.67rem) !important;
     line-height: 1.08 !important;
+    text-transform: uppercase !important;
     margin-block-end: .22em;
 }
 body.homepage > #home-opening.home-bio-mobile .profile .role {
@@ -683,8 +684,11 @@ body.homepage > #home-opening:is(.hero.home-bio,.home-bio-mobile) .service-point
 body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {
     background: color-mix(in srgb,var(--bg-header) 65%,transparent);
     border-color: var(--border-gold);
-    border-radius: 10px;
+    border-radius: 9px;
 }
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {min-height:52px}
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-quick-label {color:var(--text-primary)}
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-feature-icon {color:var(--gold-text)}
 body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:focus-visible,:active) {
     background: var(--bg-subtle);
     border-color: var(--gold-text);
