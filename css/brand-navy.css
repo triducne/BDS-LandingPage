@@ -929,7 +929,7 @@ html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero
 }
 
 /* The photo sits behind the copy, not in its row, even on legacy templates. */
-html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero:has(> .hero-lcp):not(.ql50-hero) {
+html body:is(.project-appearance,.blog-article,.news-article) .hero.project-hero:has(> .hero-lcp) {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -988,4 +988,16 @@ html body:is(.project-page,.blog-article,.news-article) nav.navbar.navbar-expand
 }
 html body.project-page.project-appearance .hero.project-hero > img.hero-lcp {
   filter: brightness(var(--hero-photo-shade)) !important;
+}
+
+/* Larger mobile article hooks without changing captions, CTA or desktop type. */
+@media (max-width: 767.98px) {
+  html body:is(.blog-article,.news-article) .hero.project-hero:is(.hero) :is(h1.hero-title,#blog-title,.hero-text h1),
+  html body.project-page.blog-article main > .hero.article-lead:has(> .article-hero-picture) #blog-title {
+    font-size: clamp(1.57rem, 7.6vw, 2.25rem) !important;
+    line-height: 1.1;
+    max-width: min(100%, 24ch);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
 }
