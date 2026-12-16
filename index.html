@@ -333,8 +333,14 @@ body.homepage #about .about-card-brief{display:none}
  body.homepage > #home-opening.hero.home-bio p.home-bio-role{
   color:#fff!important;font-size:.85rem
  }
- body.homepage > #home-opening.hero.home-bio p.home-bio-intro{
-  color:#fff;font-size:.9rem;max-width:47ch
+ body.homepage > #home-opening.hero.home-bio :is(.home-bio-intro,.home-bio-links a[data-wide-href="#about"]){
+  display:none!important
+ }
+ body.homepage > #home-opening.hero.home-bio .home-bio-links{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;border:0;background:none
+ }
+ body.homepage > #home-opening.hero.home-bio .home-bio-links a[href]{
+  min-height:52px;border:1px solid var(--border-gold);background:color-mix(in srgb,var(--bg-header) 65%,transparent)
  }
  body.homepage > #home-opening.hero.home-bio .home-bio-avatar{width:116px;height:116px}
  body.homepage > .hero.home-bio .home-bio-card .home-bio-pill{text-shadow:none}
