@@ -719,6 +719,154 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:
     border-color: var(--gold-text);
 }
 </style>
+<style id="home-hero-reference-layout">
+@media(min-width:992px) {
+  body.homepage > #home-opening.hero.home-bio {
+    padding:clamp(90px,13svh,125px) 5vw clamp(28px,5.3svh,55px) !important;
+  }
+  body.homepage > #home-opening.hero.home-bio > picture.home-desktop-banner {
+    background:linear-gradient(90deg,rgba(7,16,32,.84) 0%,rgba(11,18,30,.62) 29%,rgba(11,18,30,.20) 62%,rgba(11,18,30,.10) 100%), url("/images/hero-banner.webp?v=2") center/cover no-repeat,var(--bg-surface) !important;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-card {
+    display:grid;
+    width:min(100%,1120px);
+    grid-template-columns:minmax(0,1.35fr) minmax(260px, .95fr);
+    grid-template-areas:"eyebrow portrait" "name portrait" "role portrait" "intro portrait" "contacts portrait" "quick portrait" "benefits benefits";
+    align-items:center;
+    column-gap:clamp(22px,4.7vw,74px);
+    row-gap:clamp(7px,1.1svh,12px);
+    text-align:left;
+    padding:0;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-card > header {display:contents}
+  body.homepage > #home-opening.hero.home-bio .hero-home-eyebrow {
+    grid-area:eyebrow;
+    justify-self:start;
+    border:1px solid var(--border-gold);
+    border-radius:999px;
+    background:rgba(11,18,30,.46);
+    color:var(--gold-text);
+    padding:4px 11px;
+    margin:0;
+    text-transform:uppercase;
+    font-size:.72rem;
+    font-weight:650;
+    letter-spacing:.08em;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-avatar {
+    grid-area:portrait;
+    width:clamp(230px,min(27vw,44svh),362px);
+    height:auto;
+    aspect-ratio:1;
+    margin:0 auto;
+    padding:clamp(4px,.65vw,8px);
+    border:2px solid var(--gold-accent);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--gold-accent) 23%,transparent),0 16px 45px rgba(6,11,20,.45);
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-avatar img {top:-40%}
+  body.homepage > #home-opening.hero.home-bio #home-title {
+    grid-area:name;
+    font-size:clamp(2.28rem,4.25vw,4.35rem) !important;
+    line-height:1.02 !important;
+    text-transform:uppercase;
+    text-align:left;
+    color:var(--gold-text) !important;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-role {
+    grid-area:role;
+    margin:0;
+    color:var(--gold-text) !important;
+    font-size:clamp(.76rem,1.08vw,.94rem);
+    font-weight:750;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-intro {
+    grid-area:intro;
+    margin:0;
+    max-width:52ch;
+    color:var(--text-primary);
+    font-size:clamp(.84rem,1.1vw,1rem);
+    text-wrap:pretty;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-contacts {
+    grid-area:contacts;
+    display:grid;
+    grid-template-columns: .88fr 1.16fr .92fr;
+    gap:7px;
+    margin-top:5px;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-pill--facebook {
+    --pill-fill:linear-gradient(100deg,#1e5b9f,#174879);
+    --pill-border:#345d8c;
+    --pill-text:#fff;
+  }
+  body.homepage > #home-opening.hero.home-bio a.home-bio-pill[href] {
+    min-height:43px;
+    padding:5px 7px;
+    gap:4px;
+    font-size:clamp(.68rem,.95vw,.8rem);
+    border-radius:9px;
+    line-height:1.2;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-pill-icon {
+    width:21px;height:21px;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-quick {
+    grid-area:quick;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-quick .home-bio-kicker {display:none}
+  body.homepage > #home-opening.hero.home-bio .home-bio-quick .home-bio-links a {
+    min-height:42px;
+    padding:3px 2px;
+    gap:1px;
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-quick .hero-feature-icon svg {width:16px;height:16px}
+  body.homepage > #home-opening.hero.home-bio .service-points {
+    grid-area:benefits;
+    margin-top:clamp(11px,4.2svh,34px);
+    gap:0;
+    padding:12px 3px;
+    background:rgba(14,22,36,.78);
+    border:1px solid var(--border-gold);
+    border-radius:12px;
+  }
+  body.homepage > #home-opening.hero.home-bio .service-point {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    padding-inline:6px;
+  }
+  body.homepage > #home-opening.hero.home-bio .service-point:not(:last-child) {border-inline-end:1px solid var(--border-gold)}
+  body.homepage > #home-opening.hero.home-bio .service-point small {
+    color:var(--text-primary);
+    font-size:clamp(.63rem,.91vw,.8rem);
+    text-align:center;
+  }
+  body.homepage > #home-opening.hero.home-bio .service-point small br {display:none}
+  body.homepage > #home-opening.hero.home-bio .service-point small br::after {content:" "}
+}
+@media(min-width:768px) and (max-width:991.98px) {
+  body.homepage > #home-opening.hero.home-bio .hero-home-eyebrow {display:none}
+  body.homepage > #home-opening.hero.home-bio .home-bio-pill--facebook {grid-column:1/-1;--pill-fill:#1e5b9f;--pill-border:#345d8c;--pill-text:#fff}
+}
+body.homepage > #home-opening.home-bio-mobile .bio-card .links .link {
+   border-radius:9px;
+   min-height:44px;
+}
+body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-phone {
+   background:linear-gradient(100deg,#21813e,#196b33) !important;
+}
+body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-facebook {
+   background:linear-gradient(100deg,#216bbe,#18559e) !important;
+}
+body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-color:var(--border-gold)}
+@media (max-width:767.98px) and (max-height:700px) {
+  body.homepage > #home-opening.home-bio-mobile .bio-card {padding-block:3px;row-gap:0}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links {gap:4px}
+  body.homepage > #home-opening.home-bio-mobile .service-points {padding-block:4px}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {margin-top:0}
+}
+</style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 <style id="home-contact-first-paint">
@@ -751,21 +899,22 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:
     </picture>
     <div class="home-bio-card" data-wide="home-bio-card" data-phone="bio-card">
         <header data-wide="" data-phone="profile">
-            <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></div>
+            <p class="hero-home-eyebrow" data-home-only="wide">An cư &amp; đầu tư vững tương lai</p>
+            <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="(min-width: 992px) 680px, 215px" width="1752" height="2336" alt="" decoding="async"></span></div>
             <h1 class="home-bio-name" id="home-title">Nguyễn Trí Đức</h1>
             <p class="home-bio-role" data-wide="home-bio-role" data-phone="role">Trí Đức Realty · Tư vấn bất động sản độc lập</p>
             <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</p>
         </header>
         <section class="service-points" aria-label="Giá trị tư vấn">
-            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></svg></span><small>Tư vấn chọn căn<br>phù hợp</small></div>
-            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 4h8.2l8.8 8.8-7.7 7.7L4 11.7V4zm4 4h.1"/></svg></span><small>Cập nhật giá &amp;<br>chính sách mới</small></div>
-            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-3 7-9V6l-7-3-7 3v6c0 6 7 9 7 9zm-3-9 2 2 4-4"/></svg></span><small>Hỗ trợ pháp lý<br>minh bạch</small></div>
-            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.7 8a4.6 4.6 0 0 0-8-3L12 6l-.7-1a4.6 4.6 0 0 0-8 3c0 4.1 5.2 8.1 8.7 11 3.5-2.9 8.7-6.9 8.7-11z"/></svg></span><small>Đồng hành<br>tận tâm</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></svg></span><small>Tư vấn chọn căn<br> phù hợp</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 4h8.2l8.8 8.8-7.7 7.7L4 11.7V4zm4 4h.1"/></svg></span><small>Cập nhật giá &amp;<br> chính sách mới</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-3 7-9V6l-7-3-7 3v6c0 6 7 9 7 9zm-3-9 2 2 4-4"/></svg></span><small>Hỗ trợ pháp lý<br> minh bạch</small></div>
+            <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.7 8a4.6 4.6 0 0 0-8-3L12 6l-.7-1a4.6 4.6 0 0 0-8 3c0 4.1 5.2 8.1 8.7 11 3.5-2.9 8.7-6.9 8.7-11z"/></svg></span><small>Đồng hành<br> tận tâm</small></div>
         </section>
         <nav data-home-link-group class="home-bio-contacts" data-wide="home-bio-contacts" data-phone="links" aria-label="Liên hệ với em Đức" data-wide-aria="Liên hệ với em Đức" data-phone-aria="Kênh liên hệ">
-            <a class="home-bio-pill home-bio-pill--zalo" data-wide="home-bio-pill home-bio-pill--zalo" data-phone="link link-zalo" href="https://zalo.me/0876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">Z</span> <span data-wide="" data-phone="link-label" data-wide-text="Nhắn Zalo cho em Đức" data-phone-text="Nhắn tin qua Zalo">Nhắn Zalo cho em Đức</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
-            <a class="home-bio-pill home-bio-pill--phone" data-wide="home-bio-pill home-bio-pill--phone" data-phone="link link-phone" href="tel:0876914621" data-wide-href="tel:0876914621" data-phone-href="tel:+84876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">☎</span><span data-wide="" data-phone="link-label" data-wide-text="Gọi 0876 914 621" data-phone-text="Gọi ngay 0876 914 621">Gọi 0876 914 621</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
-            <a data-home-only="phone" hidden class="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><span data-nosnippet class="icon" aria-hidden="true">f</span><span class="link-label">Facebook Trí Đức Realty</span><span data-nosnippet class="arrow" aria-hidden="true">›</span></a>
+            <a class="home-bio-pill home-bio-pill--zalo" data-wide="home-bio-pill home-bio-pill--zalo" data-phone="link link-zalo" href="https://zalo.me/0876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">Z</span> <span data-wide="" data-phone="link-label" data-wide-text="Nhắn Zalo" data-phone-text="Nhắn tin qua Zalo">Nhắn Zalo</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
+            <a class="home-bio-pill home-bio-pill--phone" data-wide="home-bio-pill home-bio-pill--phone" data-phone="link link-phone" href="tel:0876914621" data-wide-href="tel:0876914621" data-phone-href="tel:+84876914621"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 5-2 1.5a14 14 0 0 0 5.5 5.5l1.5-2L21 15v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2.5-2z"/></svg></span><span data-wide="" data-phone="link-label" data-wide-text="Gọi 0876 914 621" data-phone-text="Gọi ngay 0876 914 621">Gọi 0876 914 621</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
+            <a class="home-bio-pill home-bio-pill--facebook" data-wide="home-bio-pill home-bio-pill--facebook" data-phone="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer" aria-label="Facebook Trí Đức Realty"><span data-nosnippet class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">f</span><span class="link-label" data-wide="" data-phone="link-label" data-wide-text="Facebook" data-phone-text="Facebook Trí Đức Realty">Facebook</span><span data-nosnippet class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
         </nav>
         <nav data-home-link-group class="home-bio-quick" data-wide="home-bio-quick" data-phone="quick-nav" aria-label="Đi nhanh trong trang chủ">
             <p class="home-bio-kicker" data-home-only="wide">Khám phá trang chủ</p>
