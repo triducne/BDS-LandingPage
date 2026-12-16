@@ -874,12 +874,18 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
     border:0;
     border-radius:0;
     padding:0;
-    letter-spacing:.12em;
+    letter-spacing:.10em;
+    font-size:clamp(.82rem,1.03vw,.95rem);
+    line-height:1.35;
   }
   body.homepage > #home-opening.hero.home-bio .home-bio-avatar {
     padding:0;
     border:4px solid var(--gold-accent);
     box-shadow:0 12px 32px rgba(6,11,20,.23);
+  }
+  body.homepage > #home-opening.hero.home-bio .home-bio-role {
+    font-size:clamp(.94rem,1.26vw,1.15rem);
+    line-height:1.4;
   }
   body.homepage > #home-opening.hero.home-bio .service-points {
     background:transparent;
@@ -889,6 +895,8 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
   }
   body.homepage > #home-opening.hero.home-bio .service-point small {
     text-shadow:0 1px 5px #0b121e;
+    font-size:clamp(.80rem,1.07vw,.98rem);
+    line-height:1.32;
   }
 }
 </style>
