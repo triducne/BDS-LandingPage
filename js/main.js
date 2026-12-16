@@ -88,6 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const smallScreen = matchMedia('(max-width: 991.98px)');
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const footer = document.querySelector('.site-footer');
+        const homeHero = document.getElementById('home-opening');
         const homeContact = document.querySelector('#home-opening [data-wide="home-bio-contacts"], .hero.home-bio .home-bio-contacts');
         const homeContactLinks = [...(homeContact?.querySelectorAll('a[href^="tel:"], a[href^="https://zalo.me/"]') || [])];
         const fastContactPhone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
@@ -134,8 +135,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             const mobileBlocked = phoneHome
                 ? scrolling || !hasPassedHomeContacts() || overlapsAction()
                 : smallScreen.matches && (scrolling || overlapsAction() || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)));
+            const desktopHeroBlocked = !smallScreen.matches && homeHero && homeHero.getBoundingClientRect().bottom > (visual?.offsetTop || 0);
             const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
-                || searchPanels.some(isOnScreen) || isOnScreen(document.querySelector('.lead-project-picker[open] .lead-project-panel')) || mobileBlocked);
+                || searchPanels.some(isOnScreen) || isOnScreen(document.querySelector('.lead-project-picker[open] .lead-project-panel')) || mobileBlocked || desktopHeroBlocked);
             if (lastHidden === hidden) return;
             lastHidden = hidden;
             floatingActions.classList.toggle('is-hidden', hidden);
