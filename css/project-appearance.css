@@ -443,7 +443,7 @@ body.project-page.project-appearance .hero.project-hero :is(.hero-title,.hero-su
   text-shadow: 0 1px 2px rgba(0,0,0,.98), 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.78);
 }
 body.project-page.project-appearance .hero.project-hero .hero-title {
-  color: #e3b35b !important;
+  color: #cd8e1e !important;
   -webkit-text-stroke-color: #fff;
   -webkit-text-stroke-width: 1.25px;
 }
@@ -456,7 +456,7 @@ body.project-page.project-appearance .hero.project-hero .hero-subtitle {
    rich amber highlight, warm gold middle, bronze at the lower edge. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   body.project-page.project-appearance .hero.project-hero .hero-title {
-    background-image: linear-gradient(180deg, #e8bb63 8%, #f5ce75 24%, #eeac3d 46%, #c88a36 85%, #dda850 100%);
+    background-image: linear-gradient(180deg, #dda42f 8%, #efb344 24%, #dc9617 46%, #ad6a1b 85%, #cb8426 100%);
     background-size: 100% 1lh;
     -webkit-background-clip: text;
     background-clip: text;
