@@ -902,6 +902,100 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
   }
 }
 </style>
+<style id="home-mobile-lower-actions">
+@media (max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
+  body.homepage > #home-opening.home-bio-mobile .bio-card .service-points {
+    column-gap:0;
+    margin:0 0 4px;
+    padding:8px 0;
+    border-block:1px solid var(--border-gold);
+    border-radius:0;
+    background:rgba(11,18,30,.55);
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .service-point {
+    gap:3px;
+    padding-inline:1px;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .service-point:not(:last-child) {
+    border-inline-end:1px solid var(--border-gold);
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .service-point small {
+    font-size:clamp(.57rem,2.48vw,.71rem);
+    line-height:1.23;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links {
+    gap:6px;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link {
+    display:grid;
+    grid-template-columns:26px minmax(0,1fr) 14px;
+    align-items:center;
+    gap:9px;
+    padding:5px 12px;
+    text-align:left;
+    min-height:44px;
+    border-radius:8px;
+    border-width:1px;
+    font-size:clamp(.83rem,3.55vw,.94rem);
+    font-weight:650;
+    line-height:1.2;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-zalo {
+    background:var(--gold-accent) !important;
+    border-color:var(--gold-accent);
+    color:var(--text-on-gold,#0e1624);
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-phone {
+    background:linear-gradient(100deg,#17523a,#244e3d) !important;
+    border-color:#397456;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link-facebook {
+    background:linear-gradient(100deg,#1c4774,#234364) !important;
+    border-color:#3e6289;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link .icon {
+    width:26px;height:26px;
+    margin:0;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links .link .arrow {
+    position:static;
+    justify-self:end;
+    margin:0;
+    opacity:.86;
+    font-size:1.2rem;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {
+    margin-top:6px;
+    gap:0;
+    border:1px solid var(--border-gold);
+    border-radius:9px;
+    background:rgba(11,18,30,.88);
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {
+    border:0;
+    border-radius:0;
+    background:transparent;
+    min-height:48px;
+    gap:2px;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:first-of-type {border-radius:8px 0 0 8px}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:last-of-type {border-radius:0 8px 8px 0}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:not(:last-child) {border-inline-end:1px solid var(--border-gold)}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a > .hero-quick-label {
+    font-size:clamp(.62rem,2.79vw,.76rem);
+    letter-spacing:.01em;
+  }
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:focus-visible,:active) {background:var(--bg-subtle)}
+  body.homepage > #home-opening.home-bio-mobile .bio-card :is(.links,.quick-nav) a:focus-visible {
+    outline:2px solid var(--gold-text);outline-offset:-3px;
+  }
+}
+@media (max-width:767.98px) and (max-height:700px) {
+  body.homepage > #home-opening.home-bio-mobile .bio-card .service-points {padding-block:5px;margin-bottom:2px}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .links {gap:4px}
+  body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {margin-top:4px}
+}
+</style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 <style id="home-contact-first-paint">
