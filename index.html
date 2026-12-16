@@ -323,7 +323,7 @@ body.homepage #about .about-card-brief{display:none}
  body.homepage > .hero.home-bio::before{content:none!important}
  body.homepage > .hero.home-bio > picture.home-desktop-banner img.hero-lcp{visibility:hidden!important}
  body.homepage > .hero.home-bio .home-bio-card{
-  background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+  width:min(100%,600px);background:transparent!important;border-color:transparent!important;box-shadow:none!important;
   text-shadow:0 2px 12px color-mix(in srgb, var(--bg-header) 80%, transparent)
  }
  body.homepage > #home-opening.hero.home-bio h1.home-bio-name{
@@ -334,8 +334,9 @@ body.homepage #about .about-card-brief{display:none}
   color:#fff!important;font-size:.85rem
  }
  body.homepage > #home-opening.hero.home-bio p.home-bio-intro{
-  color:#fff;font-size:.9rem;max-width:41ch
+  color:#fff;font-size:.9rem;max-width:47ch
  }
+ body.homepage > #home-opening.hero.home-bio .home-bio-avatar{width:116px;height:116px}
  body.homepage > .hero.home-bio .home-bio-card .home-bio-pill{text-shadow:none}
  body.homepage > .hero.home-bio .home-bio-links{border-color:transparent;background:color-mix(in srgb, var(--bg-page) 20%, transparent)}
 }

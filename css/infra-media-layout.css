@@ -6,7 +6,12 @@ html body[data-infra-article] {
 }
 html body[data-infra-article] .infra-article-intro {
   width: var(--infra-content-width);
-  padding-inline: var(--infra-content-inset);
+  padding-inline: 0;
+  text-align: left;
+}
+html body[data-infra-article] .infra-article-intro h1 {
+  max-width: none;
+  text-align: left;
 }
 html body[data-infra-article] main > #article {
   box-sizing: border-box;
