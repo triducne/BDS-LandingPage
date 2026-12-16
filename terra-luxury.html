@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=20261216-deep-navy">
-<link rel="stylesheet" href="/css/project.css?v=20261216-mobile-check-labels">
+<link rel="stylesheet" href="/css/project.css?v=20261216-project-form">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/responsive.css?v=20261216-lead-search">
 <style>
@@ -50,7 +50,7 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 <link rel="stylesheet" href="/css/project-mobile-hero.css?v=20261216-portrait">
 </head>
 <body class="project-page project-appearance terra-luxury">
-<div data-include="/shared/site-navbar.html?v=20261215-logo-clear"></div>
+<div data-include="/shared/site-navbar.html?v=20261216-contact-link"></div>
 
 <main id="main-content">
 <section class="hero project-hero" aria-labelledby="terra-title">
@@ -379,18 +379,27 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 
 <section class="section contact"><div class="container"><div class="row gy-4 mt-5 justify-content-center" id="form">
     <div class="col-12 col-xl-8"><div class="contact-copy"><h2 class="title" id="lien-he">Nhận bảng giá Terra Luxury</h2><p class="section-note">Em Đức hỗ trợ đối chiếu mã căn, dòng tiền và lịch tham quan. Không thu phí tư vấn, không nhận đặt cọc qua website.</p></div></div>
-    <div class="col-12 col-xl-8"><div class="contact-card">
-      <form id="leadForm" class="contact-form">
-        <p class="form-text small business-form-disclosure mb-3">Nguyễn Trí Đức sẽ liên hệ theo thông tin anh/chị gửi.</p>
-        <div class="row g-3">
-          <div class="col-md-6"><label class="visually-hidden" for="name">Họ và tên</label><input type="text" id="name" name="name" class="form-control" placeholder="Họ và tên" autocomplete="name" required></div>
-          <div class="col-md-6"><label class="visually-hidden" for="phone">Số điện thoại</label><input type="tel" id="phone" name="phone" class="form-control" placeholder="Số điện thoại" autocomplete="tel" required></div>
-          <div class="col-12"><div class="form-check custom-check"><input class="form-check-input" type="checkbox" id="contactByZalo" name="contactByZalo"><label class="form-check-label" for="contactByZalo">Nhận bảng giá và chính sách qua Zalo</label></div></div>
-          <div class="col-12"><div class="form-check custom-check"><input class="form-check-input" type="checkbox" id="financeAdvice" name="financeAdvice"><label class="form-check-label" for="financeAdvice">Tìm hiểu dòng tiền và phương án thanh toán</label></div></div>
-          <div class="col-12"><input type="hidden" id="project" name="project" value="Terra Luxury"><button type="submit" class="btn btn-gold btn-lg w-100">NHẬN BẢNG GIÁ NGAY</button></div>
-        </div>
-        <p class="form-text small text-center mt-2 mb-0 business-privacy-link"><a href="/privacy-policy.html">Chính sách bảo mật</a></p>
-      </form>
+    <div class="col-12 col-xl-8"><div class="contact-card project-lead-card">
+      <form id="leadForm" class="contact-form project-lead" aria-label="Biểu mẫu đăng ký tư vấn">
+                <input type="hidden" id="project" name="project" value="Terra Luxury">
+                <div class="project-lead-fields">
+                    <div>
+                        <label for="name">Họ và tên</label>
+                        <input type="text" id="name" name="name" class="form-control" autocomplete="name" required>
+                    </div>
+                    <div>
+                        <label for="phone">Số điện thoại</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" inputmode="tel" autocomplete="tel" required>
+                    </div>
+                </div>
+                <fieldset class="project-lead-options">
+                    <legend>Nhu cầu tư vấn <span>(không bắt buộc)</span></legend>
+                    <label for="contactByZalo"><input type="checkbox" id="contactByZalo" name="contactByZalo"><span>Nhận bảng giá và chính sách qua Zalo</span></label>
+                    <label for="financeAdvice"><input type="checkbox" id="financeAdvice" name="financeAdvice"><span>Tìm hiểu dòng tiền và phương án thanh toán</span></label>
+                </fieldset>
+                <button type="submit" class="btn btn-gold w-100">NHẬN BẢNG GIÁ NGAY</button>
+                <p class="project-lead-note">Nguyễn Trí Đức sẽ liên hệ theo thông tin anh/chị gửi. <a href="/privacy-policy.html">Chính sách bảo mật</a></p>
+            </form>
       <div id="message" role="status" aria-live="polite" class="form-text mt-3"></div>
     </div></div>
   </div>
