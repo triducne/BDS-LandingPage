@@ -1828,6 +1828,51 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
   if ('ResizeObserver' in window) new ResizeObserver(syncFrame).observe(nav);
 })();
 </script>
+<script id="home-navbar-project-jump">
+(() => {
+    const target = document.getElementById('projects');
+    if (!target) return;
+    const homePaths = new Set(['/', '/index.html']);
+    document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        const link = event.target.closest?.('.site-info-navbar a.nav-link');
+        if (!link) return;
+        const url = new URL(link.href);
+        if (url.origin !== location.origin || !homePaths.has(url.pathname) || url.hash !== '#projects') return;
+
+        // Move directly, without the generic hash handler resetting the scroll to the top.
+        event.preventDefault();
+        const nav = link.closest('nav');
+        const menu = link.closest('.navbar-collapse');
+        const mobileMenu = menu?.classList.contains('show') &&
+            getComputedStyle(nav.querySelector('.navbar-toggler')).display !== 'none';
+        let moved = false;
+        const move = () => {
+            if (moved) return;
+            moved = true;
+            const heading = target.querySelector('h2');
+            if (heading) {
+                heading.setAttribute('tabindex', '-1');
+                heading.focus({preventScroll: true});
+            }
+            const offset = Math.max(0, nav.getBoundingClientRect().bottom) + 12;
+            const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+            window.scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        };
+        if (mobileMenu && window.bootstrap?.Collapse) {
+            menu.addEventListener('hidden.bs.collapse', move, {once: true});
+            window.bootstrap.Collapse.getOrCreateInstance(menu, {toggle: false}).hide();
+            window.setTimeout(move, 500);
+        } else {
+            if (mobileMenu) {
+                menu.classList.remove('show');
+                nav.querySelector('.navbar-toggler')?.setAttribute('aria-expanded', 'false');
+            }
+            move();
+        }
+    });
+})();
+</script>
 <script id="home-nav-search-script">
 (() => {
     const form = document.getElementById('home-project-search');
