@@ -1,6 +1,7 @@
 /* Editorial articles only; project pages and editorial directories keep their own design. */
 body:is(.blog-article, .news-article) {
-    --editorial-panel: #424242;
+    --editorial-panel: #000;
+    background: var(--editorial-panel) !important;
     --editorial-copy: #fff6e7;
     --editorial-gold: #f4d06f;
 }
@@ -29,6 +30,11 @@ body:is(.blog-article, .news-article) :is(.news-main, .libre-article, .article-b
 body:is(.blog-article, .news-article) :is(.news-main, .libre-article, .article-body, .blog-copy)
     a:not(.btn, .carousel-control-prev, .carousel-control-next, .featured-projects-item) {
     color: #ffe0a1;
+}
+
+/* Keep the editorial canvas black without replacing the hero photograph. */
+body:is(.blog-article, .news-article) :is(main, .site-footer, .hero.project-hero) {
+    background-color: var(--editorial-panel) !important;
 }
 
 /* No full-frame tint: only reinforce contrast immediately behind text and buttons. */
@@ -65,12 +71,13 @@ body:is(.blog-article, .news-article) .hero.project-hero :is(.hero-copy, .hero-t
 body:is(.blog-article, .news-article) .hero.project-hero :is(h1, #blog-title) {
     color: var(--editorial-gold) !important;
     text-align: center;
-    text-shadow: 0 1px 2px #120e08, 0 2px 8px #000, 0 3px 16px #000c !important;
-    -webkit-text-stroke: 0.3px #342410;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
 }
 body:is(.blog-article, .news-article) .hero.project-hero :is(.hero-subtitle, .hero-copy > p):not(.article-kicker) {
     color: var(--editorial-copy) !important;
-    text-shadow: 0 1px 3px #000, 0 2px 9px #000;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
 }
 body:is(.blog-article, .news-article) .hero.project-hero .hero-actions {
     justify-content: center;
