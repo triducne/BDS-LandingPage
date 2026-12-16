@@ -42,6 +42,17 @@
 <link rel="stylesheet" href="/css/news-link-states.css?v=20261216">
 <link rel="stylesheet" href="/css/infra-compact-intro.css?v=20261216">
 <link rel="stylesheet" href="/css/infra-media-layout.css?v=20261216">
+<script id="rung-sac-open-article">
+(() => {
+    if (location.hash !== '#nut-giao-rung-sac') return;
+    // Old card links should open the start of the article, not jump past its introduction.
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch { return; }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('pageshow', () => {
+        requestAnimationFrame(() => window.scrollTo(0, 0));
+    }, {once:true});
+})();
+</script>
 </head>
 <body class="project-page blog-article" data-infra-article>
 <div data-include="/shared/site-navbar.html?v=20261215-logo-clear"></div>
