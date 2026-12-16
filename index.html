@@ -273,6 +273,15 @@ body.homepage #about .about-card-brief{display:none}
     body.homepage :is(a,button,input,select,textarea,.project-carousel-track,.news-carousel-track) {
         touch-action: manipulation;
     }
+    /* Keep the rails horizontally scrollable and prevent vertical anchoring within them. */
+    body.homepage :is(#projects,#news) .project-carousel-track {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        overflow-anchor: none;
+    }
+    body.homepage :is(#projects,#news) .project-carousel-track > .project-card-slide {
+        scroll-snap-align: none start;
+    }
     /* iOS Safari may enlarge the page when focusing a field with tiny text. */
     body.homepage :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="button"],[type="submit"],[type="reset"]),select,textarea) {
         font-size: 16px !important;
@@ -1164,7 +1173,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-home-news-horizontal" defer></script>
+<script src="/js/main.js?v=20261216-home-rail-lock-y" defer></script>
 <script src="/js/section-search.js?v=separate-project-search" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->

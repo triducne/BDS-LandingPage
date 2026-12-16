@@ -547,6 +547,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!track || !prev || !next || cards.length === 0) return;
 
+        const homeRail = (sectionId === 'projects' || sectionId === 'news') && document.body.classList.contains('homepage');
+        if (homeRail) {
+            const phone = matchMedia('(max-width: 991.98px), (pointer: coarse)');
+            const lockVerticalOffset = () => {
+                if (phone.matches && track.scrollTop !== 0) track.scrollTop = 0;
+            };
+            track.addEventListener('scroll', lockVerticalOffset, {passive:true});
+            lockVerticalOffset();
+        }
+
         let groupSize = window.innerWidth < 768 ? 1 : 2;
         let pages = Math.max(1, Math.ceil(cards.length / groupSize));
         let activePage = 0;
@@ -614,12 +624,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             const card = cards[Math.min(index, cards.length - 1)];
             if (card) {
                 const behavior = (smooth && !isMobile) ? 'smooth' : 'auto';
-                if ((sectionId === 'projects' || sectionId === 'news') && document.body.classList.contains('homepage')) {
+                if (homeRail) {
                     // Scroll only the card rail; scrollIntoView can also scroll the page vertically.
                     const padding = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
                     const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
                     const left = track.scrollLeft + offset - track.clientLeft - padding;
-                    track.scrollTo({left: Math.max(0, left), behavior});
+                    track.scrollTo({left: Math.max(0, left), top: 0, behavior});
                 } else {
                     card.scrollIntoView({behavior, inline: 'start', block: 'nearest'});
                 }
