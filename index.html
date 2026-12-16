@@ -248,7 +248,7 @@ body.homepage > .hero.home-bio .home-bio-links a[href="#contact"]{color:var(--bi
 @media(min-width:768px) {body.homepage #about .about-site-note {justify-items:center;text-align:center}}
 body.homepage #about .about-card-brief{display:none}
 @media(max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
-  body.homepage > #about.section {display:none!important}
+  body.homepage #home-main > #about.section {display:none!important}
 }
 </style>
 
@@ -279,8 +279,9 @@ body.homepage #about .about-card-brief{display:none}
     @supports (overflow: clip) {
         html:has(> body.homepage),
         body.homepage,
-        body.homepage > :is(.hero,.home-bio-mobile,.section,footer),
-        body.homepage > .section > .container,
+        body.homepage > :is(.hero,.home-bio-mobile,footer),
+        body.homepage #home-main > .section,
+        body.homepage #home-main > .section > .container,
         body.homepage :is(#projects,#news) .project-carousel {
             overflow-x: clip !important;
             overflow-y: visible !important;
@@ -380,9 +381,61 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
 <style id="home-card-centering">
 @media (max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
   body.homepage :is(#projects,#news) .project-card-slide .card-body,
-  body.homepage :is(#projects,#news) .project-card-slide .card-body > :is(h5,.project-description) {
+  body.homepage :is(#projects,#news) .project-card-slide .card-body > :is(.home-card-heading,.project-description) {
     text-align:center;
   }
+}
+</style>
+<style id="home-carousel-a11y">
+/* Preserve the existing card typography after using actual level-3 headings. */
+body.homepage #home-main :is(#projects,#news) .project-card-slide .home-card-heading {
+  color:var(--gold) !important;
+  font-size:1.25rem;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:.4px;
+  margin-bottom:.5rem;
+}
+@media (min-width:992px) {
+  body.homepage #home-main :is(#projects,#news) .project-card-slide .home-card-heading {
+    font-weight:900;
+    -webkit-text-stroke:.35px currentColor;
+  }
+}
+/* Keep the dot small, but give every button a 24 × 24 px target. */
+body.homepage #home-main :is(#projects,#news) .carousel-dots {
+  flex-wrap:wrap;
+  gap:0;
+  padding-top:.25rem;
+}
+body.homepage #home-main :is(#projects,#news) .carousel-dots > button {
+  position:relative;
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  padding:0;
+  background:transparent;
+  transform:none;
+}
+body.homepage #home-main :is(#projects,#news) .carousel-dots > button::before {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+  transition:background .25s ease, transform .25s ease;
+  pointer-events:none;
+}
+body.homepage #home-main :is(#projects,#news) .carousel-dots > button.active::before {
+  background:var(--gold);
+  transform:scale(1.2);
+}
+body.homepage #home-main :is(#projects,#news) .carousel-dots > button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:-2px;
+}
+@media (prefers-reduced-motion:reduce) {
+  body.homepage #home-main :is(#projects,#news) .carousel-dots > button::before { transition:none; }
 }
 </style>
 </head>
@@ -536,6 +589,7 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
 })();
 </script>
 
+<main id="home-main">
 <!-- GIỚI THIỆU -->
 
 <section id="about" class="section">
@@ -651,7 +705,7 @@ GIỚI THIỆU
 
 <div class="card-body">
 
-<h5>Arcadia At Lavila</h5>
+<h3 class="home-card-heading">Arcadia At Lavila</h3>
 <p class="project-description">
 Căn hộ kiến trúc Pháp trong khu đô thị Lavila 60 ha, với 8 ha công viên và 4,6 ha mặt hồ.
 </p>
@@ -674,7 +728,7 @@ Căn hộ kiến trúc Pháp trong khu đô thị Lavila 60 ha, với 8 ha công
 
 <div class="card-body">
 
-<h5>The Win City</h5>
+<h3 class="home-card-heading">The Win City</h3>
 <p class="project-description">
 Đại đô thị hiện đại cửa ngõ phía Tây TP.HCM, mặt tiền Tỉnh Lộ 10 nối dài Trần Văn Giàu.
 </p>
@@ -700,7 +754,7 @@ Căn hộ kiến trúc Pháp trong khu đô thị Lavila 60 ha, với 8 ha công
 
 <div class="card-body">
 
-<h5>TT Genesis</h5>
+<h3 class="home-card-heading">TT Genesis</h3>
 <p class="project-description">
 Căn hộ tri thức Nhật Bản tại khu Nam Sài Gòn với hai tòa tháp The Lucis và The Maris.
 </p>
@@ -726,7 +780,7 @@ Căn hộ tri thức Nhật Bản tại khu Nam Sài Gòn với hai tòa tháp T
 
 <div class="card-body">
 
-<h5>Khải Hoàn Prime</h5>
+<h3 class="home-card-heading">Khải Hoàn Prime</h3>
 <p class="project-description">
 Căn hộ ven sông Nam Sài Gòn với ba tòa tháp Vinci, Mika và Gali.
 </p>
@@ -747,7 +801,7 @@ Căn hộ ven sông Nam Sài Gòn với ba tòa tháp Vinci, Mika và Gali.
                 <img loading="lazy" decoding="async" src="/images/terra-luxury/exterior.webp" alt="Phối cảnh Terra Luxury" class="project-img-main" width="1400" height="790">
             </div>
             <div class="card-body">
-                <h5>Terra Luxury</h5>
+                <h3 class="home-card-heading">Terra Luxury</h3>
                 <p class="project-description">Căn hộ Khang Nam tại Khu dân cư 13E, xã Bình Hưng, gần Nguyễn Văn Linh.</p>
             </div>
         </div>
@@ -768,7 +822,7 @@ class="text-decoration-none text-white">
 
 <div class="card-body">
 
-<h5>Vlasta Premier</h5>
+<h3 class="home-card-heading">Vlasta Premier</h3>
 <p class="project-description">
 Biểu tượng sống thượng lưu bên dòng sông Sài Gòn với tầm nhìn Panorama, thiết kế Green – Smart Living và hệ tiện ích Wellness chuẩn quốc tế.
 </p>
@@ -796,7 +850,7 @@ class="text-decoration-none text-white">
 
 <div class="card-body">
 
-<h5>The Peak Garden</h5>
+<h3 class="home-card-heading">The Peak Garden</h3>
 <p class="project-description">
 Biểu tượng sống Wellness giữa lòng Nam Sài Gòn với hồ Thiên Đường 3.000m², công viên Luna Park 6.000m² và hệ tiện ích nghỉ dưỡng chuẩn quốc tế.
 </p>
@@ -816,7 +870,7 @@ Biểu tượng sống Wellness giữa lòng Nam Sài Gòn với hồ Thiên Đ�
         <img loading="lazy" decoding="async" src="/images/sunshine-sky-city/sunshine-hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="2000" height="1133">
         <img loading="lazy" decoding="async" src="/images/sunshine-sky-city/sunshine-hero.webp" alt="Phối cảnh Sunshine Sky City" class="project-img-main" width="2000" height="1133">
       </div>
-      <div class="card-body"><h5>Sunshine Sky City</h5><p class="project-description">Căn hộ trên trục Phú Thuận, khu Nam TP.HCM, với tiện ích tại khối đế và trên cao.</p></div>
+      <div class="card-body"><h3 class="home-card-heading">Sunshine Sky City</h3><p class="project-description">Căn hộ trên trục Phú Thuận, khu Nam TP.HCM, với tiện ích tại khối đế và trên cao.</p></div>
     </div>
   </a>
 </div>
@@ -828,7 +882,7 @@ Biểu tượng sống Wellness giữa lòng Nam Sài Gòn với hồ Thiên Đ�
         <img loading="lazy" decoding="async" src="/images/noble-crystal-riverside/hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="1800" height="1013">
         <img loading="lazy" decoding="async" src="/images/noble-crystal-riverside/hero.webp" alt="Phối cảnh Noble Crystal Riverside" class="project-img-main" width="1800" height="1013">
       </div>
-      <div class="card-body"><h5>Noble Crystal Riverside</h5><p class="project-description">Căn hộ ven sông Sài Gòn trên đường Đào Trí, phường Phú Thuận, với cảnh quan nghỉ dưỡng giữa các tòa.</p></div>
+      <div class="card-body"><h3 class="home-card-heading">Noble Crystal Riverside</h3><p class="project-description">Căn hộ ven sông Sài Gòn trên đường Đào Trí, phường Phú Thuận, với cảnh quan nghỉ dưỡng giữa các tòa.</p></div>
     </div>
   </a>
 </div>
@@ -847,7 +901,7 @@ class="text-decoration-none text-white">
 
 <div class="card-body">
 
-<h5>Destino Centro</h5>
+<h3 class="home-card-heading">Destino Centro</h3>
 <p class="project-description">
 Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ phía Tây TP.HCM.
 </p>
@@ -862,7 +916,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
 
 </div>
     </div>
-    <div class="carousel-dots" aria-label="Project carousel navigation"></div>
+    <div class="carousel-dots" role="group" aria-label="Chuyển thẻ dự án nổi bật"></div>
 </div>
 
 </section>
@@ -911,7 +965,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
       <img loading="lazy" decoding="async" src="/images/news/ngan-trieu-khu-nam-ngang.webp" alt="" aria-hidden="true" class="project-img-blur" width="1280" height="720">
       <img loading="lazy" decoding="async" src="/images/news/ngan-trieu-khu-nam-ngang.webp" alt="" class="project-img-main" width="1280" height="720">
     </div>
-    <div class="card-body"><h5>Ngăn triều khu Nam</h5><p class="project-description">Dự kiến khánh thành ngày 26/12. Người mua nhà vẫn cần lưu ý điều gì?</p></div>
+    <div class="card-body"><h3 class="home-card-heading">Ngăn triều khu Nam</h3><p class="project-description">Dự kiến khánh thành ngày 26/12. Người mua nhà vẫn cần lưu ý điều gì?</p></div>
   </div></a>
 </div>
 
@@ -922,7 +976,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
         <img loading="lazy" decoding="async" src="/images/news/nguyen-huu-tho-mat-cat.webp" alt="" aria-hidden="true" class="project-img-blur" width="1325" height="744">
         <img loading="lazy" decoding="async" src="/images/news/nguyen-huu-tho-mat-cat.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="1325" height="744">
       </div>
-      <div class="card-body"><h5>Nguyễn Hữu Thọ mở rộng</h5><p class="project-description">Đoạn nào dự kiến khởi công ngày 31/12?</p></div>
+      <div class="card-body"><h3 class="home-card-heading">Nguyễn Hữu Thọ mở rộng</h3><p class="project-description">Đoạn nào dự kiến khởi công ngày 31/12?</p></div>
     </div>
   </a>
 </div>
@@ -933,7 +987,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
       <img loading="lazy" decoding="async" src="/images/news/ben-luc-long-thanh-minh-hoa-20261216.webp" alt="" aria-hidden="true" class="project-img-blur" width="1440" height="810">
       <img loading="lazy" decoding="async" src="/images/news/ben-luc-long-thanh-minh-hoa-20261216.webp" alt="Ảnh minh họa tuyến cao tốc nhìn từ trên cao" class="project-img-main" width="1440" height="810">
     </div>
-    <div class="card-body"><h5>Nút giao Rừng Sác</h5><p class="project-description">Cao tốc Bến Lức – Long Thành: hai nhánh đầu tiên dự kiến thông xe kỹ thuật ngày 30/12.</p></div>
+    <div class="card-body"><h3 class="home-card-heading">Nút giao Rừng Sác</h3><p class="project-description">Cao tốc Bến Lức – Long Thành: hai nhánh đầu tiên dự kiến thông xe kỹ thuật ngày 30/12.</p></div>
   </div></a>
 </div>
 
@@ -943,7 +997,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
       <img loading="lazy" decoding="async" src="/images/news/y-duoc-nha-be-ban-giao.webp" alt="" aria-hidden="true" class="project-img-blur" width="1280" height="751">
       <img loading="lazy" decoding="async" src="/images/news/y-duoc-nha-be-ban-giao.webp" alt="Lễ bàn giao cơ sở nhà, đất tại 306/4 Nguyễn Bình cho Đại học Y Dược TP.HCM" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="1280" height="751">
     </div>
-    <div class="card-body"><h5>Đại học Y Dược tại Nhà Bè</h5><span class="small text-secondary">Ảnh lễ bàn giao</span><p class="project-description">Đã bàn giao cơ sở gần 10.000 m² trên đường Nguyễn Bình. Khi nào có thể đến khám?</p></div>
+    <div class="card-body"><h3 class="home-card-heading">Đại học Y Dược tại Nhà Bè</h3><span class="small text-secondary">Ảnh lễ bàn giao</span><p class="project-description">Đã bàn giao cơ sở gần 10.000 m² trên đường Nguyễn Bình. Khi nào có thể đến khám?</p></div>
   </div></a>
 </div>
 
@@ -953,7 +1007,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
       <img loading="lazy" decoding="async" src="/images/news/dai-hoc-sai-gon-co-so-hien-huu.webp" alt="" aria-hidden="true" class="project-img-blur" width="1080" height="608">
       <img loading="lazy" decoding="async" src="/images/news/dai-hoc-sai-gon-co-so-hien-huu.webp" alt="Cơ sở hiện hữu của Trường Đại học Sài Gòn, không phải cơ sở Nhà Bè" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="1080" height="608">
     </div>
-    <div class="card-body"><h5>Đại học Sài Gòn tại Nhà Bè</h5><span class="small text-secondary">Cơ sở hiện hữu · không phải Nhà Bè</span><p class="project-description">TP.HCM điều chuyển cơ sở hơn 4,6 ha. Sinh viên đã có lịch học tại Nhà Bè chưa?</p></div>
+    <div class="card-body"><h3 class="home-card-heading">Đại học Sài Gòn tại Nhà Bè</h3><span class="small text-secondary">Cơ sở hiện hữu · không phải Nhà Bè</span><p class="project-description">TP.HCM điều chuyển cơ sở hơn 4,6 ha. Sinh viên đã có lịch học tại Nhà Bè chưa?</p></div>
   </div></a>
 </div>
 
@@ -965,7 +1019,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
                         <img loading="lazy" decoding="async" src="/images/news/quoc-lo-50-card-aerial.webp" alt="Ảnh minh họa nút giao Nguyễn Văn Linh với đường song hành Quốc lộ 50" class="project-img-main" style="object-fit:contain!important;background:#eef2f5" width="1080" height="720">
                     </div>
                     <div class="card-body">
-                        <h5>Quốc lộ 50</h5>
+                        <h3 class="home-card-heading">Quốc lộ 50</h3>
                         <span class="small text-secondary">Ảnh minh họa</span>
                         <p class="project-description">Tiến độ mở rộng đoạn qua Bình Chánh cũ và mốc dự kiến cuối tháng 12/2026.</p>
                     </div>
@@ -979,7 +1033,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
       <img loading="lazy" decoding="async" src="/images/news/nha-be-do-thi-loai-iii-hero.webp" alt="" aria-hidden="true" class="project-img-blur" width="1290" height="860">
       <img loading="lazy" decoding="async" src="/images/news/nha-be-do-thi-loai-iii-hero.webp" alt="" class="project-img-main" width="1290" height="860">
     </div>
-    <div class="card-body"><h5>Nhà Bè đạt đô thị loại III</h5><p class="project-description">Nhà Bè, Hiệp Phước, Bình Hưng có tên. Người mua nhà nên hiểu thế nào?</p></div>
+    <div class="card-body"><h3 class="home-card-heading">Nhà Bè đạt đô thị loại III</h3><p class="project-description">Nhà Bè, Hiệp Phước, Bình Hưng có tên. Người mua nhà nên hiểu thế nào?</p></div>
   </div></a>
 </div>
 
@@ -990,7 +1044,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
         <img loading="lazy" decoding="async" src="/images/news/south-infrastructure-aerial.webp" alt="" aria-hidden="true" class="project-img-blur" width="1000" height="563">
         <img loading="lazy" decoding="async" src="/images/news/south-infrastructure-aerial.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:#15211e" width="1000" height="563">
       </div>
-      <div class="card-body"><h5>Hạ tầng và thị trường khu Nam</h5><p class="project-description">Công trình nào dùng được ngay, công trình nào còn phải chờ?</p></div>
+      <div class="card-body"><h3 class="home-card-heading">Hạ tầng và thị trường khu Nam</h3><p class="project-description">Công trình nào dùng được ngay, công trình nào còn phải chờ?</p></div>
     </div>
   </a>
 </div>
@@ -1002,7 +1056,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
         <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" aria-hidden="true" class="project-img-blur" width="588" height="393">
         <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="588" height="393">
       </div>
-      <div class="card-body"><h5>Đường sắt Bến Thành – Cần Giờ</h5><p class="project-description">Công trường tháng 12 đang làm gì?</p></div>
+      <div class="card-body"><h3 class="home-card-heading">Đường sắt Bến Thành – Cần Giờ</h3><p class="project-description">Công trường tháng 12 đang làm gì?</p></div>
     </div>
   </a>
 </div>
@@ -1014,7 +1068,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
                         <img loading="lazy" src="/images/news/vanh-dai-3.webp" alt="Vành Đai 3" class="project-img-main" width="730" height="526">
                     </div>
                     <div class="card-body">
-                        <h5>Vành Đai 3</h5>
+                        <h3 class="home-card-heading">Vành Đai 3</h3>
                         <p class="project-description">Đoạn 17 km trên cao cơ bản hoàn thành, chờ nghiệm thu.</p>
                     </div>
                 </div>
@@ -1029,7 +1083,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
                         <img loading="lazy" src="/images/news/vanh-dai-4.webp" alt="Vành Đai 4" class="project-img-main" width="1500" height="985">
                     </div>
                     <div class="card-body">
-                        <h5>Vành Đai 4</h5>
+                        <h3 class="home-card-heading">Vành Đai 4</h3>
                         <p class="project-description">Bổ sung gói thầu đường gom đoạn Tóc Tiên – Châu Pha đến cầu Châu Đức.</p>
                     </div>
                 </div>
@@ -1044,7 +1098,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
                         <img loading="lazy" src="/images/news/metro-so-4.webp" alt="Metro số 4" class="project-img-main" width="850" height="534">
                     </div>
                     <div class="card-body">
-                        <h5>Metro số 4</h5>
+                        <h3 class="home-card-heading">Metro số 4</h3>
                         <p class="project-description">Sovico đề xuất làm sớm tuyến Đông Thạnh – Hiệp Phước: khoảng 45 km, 31 ga.</p>
                     </div>
                 </div>
@@ -1059,7 +1113,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
                         <img loading="lazy" src="/images/news/vo-van-kiet-noi-dai.webp" alt="Võ Văn Kiệt nối dài" class="project-img-main" width="1020" height="680">
                     </div>
                     <div class="card-body">
-                        <h5>Võ Văn Kiệt nối dài</h5>
+                        <h3 class="home-card-heading">Võ Văn Kiệt nối dài</h3>
                         <p class="project-description">Đã chọn tư vấn chuẩn bị hồ sơ bồi thường và tái định cư.</p>
                     </div>
                 </div>
@@ -1074,7 +1128,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
                         <img loading="lazy" src="/images/news/cau-phuoc-khanh.webp" alt="Cầu Phước Khánh" class="project-img-main" width="1918" height="1079">
                     </div>
                     <div class="card-body">
-                        <h5>Cầu Phước Khánh</h5>
+                        <h3 class="home-card-heading">Cầu Phước Khánh</h3>
                         <p class="project-description">Đã khai thác cùng cao tốc Bến Lức – Long Thành từ 1/10/2026.</p>
                     </div>
                 </div>
@@ -1082,7 +1136,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
         </div>
 
     </div>
-    <div class="carousel-dots"></div>
+    <div class="carousel-dots" role="group" aria-label="Chuyển thẻ tin tức thị trường"></div>
 </div>
 
 
@@ -1165,6 +1219,8 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 </section>
 
+</main>
+
 <!-- FLOATING -->
 
 <div class="floating">
@@ -1218,8 +1274,8 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-home-single-opening" defer></script>
-<script src="/js/section-search.js?v=separate-project-search" defer></script>
+<script src="/js/main.js?v=20261216-home-accessible-rails" defer></script>
+<script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
 <script>
@@ -1375,7 +1431,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
         const section = document.querySelector(selector);
         for (const slide of section?.querySelectorAll('.project-card-slide') || []) {
             const link = slide.querySelector('a[href]');
-            add(read(slide,'h5'),read(slide,'.project-description'),link?.getAttribute('href'),category);
+            add(read(slide,'.home-card-heading'),read(slide,'.project-description'),link?.getAttribute('href'),category);
         }
     }
     const hero = document.getElementById('home-opening');

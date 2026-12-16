@@ -18,7 +18,7 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
 
     section.querySelectorAll('.project-card-slide').forEach((card) => {
         const href = card.querySelector('a[href]').href;
-        const title = card.querySelector('h5').textContent.trim();
+        const title = card.querySelector('.home-card-heading, h5').textContent.trim();
         const description = card.querySelector('.project-description')?.textContent.trim() || '';
         entries.set(href, { title, description });
     });

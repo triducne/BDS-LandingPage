@@ -579,7 +579,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             for (let page = 0; page < pages; page++) {
                 const dot = document.createElement('button');
                 dot.type = 'button';
-                dot.className = page === 0 ? 'active' : '';
+                dot.className = page === activePage ? 'active' : '';
+                if (homeRail) {
+                    const label = sectionId === 'projects' ? 'Dự án nổi bật' : 'Tin tức thị trường';
+                    dot.setAttribute('aria-label', `${label}: nhóm ${page + 1} trên ${pages}`);
+                    if (page === activePage) dot.setAttribute('aria-current', 'true');
+                }
                 dot.addEventListener('click', () => {
                     scrollToPage(page);
                 });
@@ -590,7 +595,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         const updateDots = () => {
             if (!dotsContainer) return;
             Array.from(dotsContainer.children).forEach((dot, index) => {
-                dot.classList.toggle('active', index === activePage);
+                const isCurrent = index === activePage;
+                dot.classList.toggle('active', isCurrent);
+                if (homeRail) {
+                    if (isCurrent) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                }
             });
         };
 
