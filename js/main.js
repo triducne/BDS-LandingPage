@@ -613,11 +613,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             const index = activePage * groupSize;
             const card = cards[Math.min(index, cards.length - 1)];
             if (card) {
-                card.scrollIntoView({
-                    behavior: (smooth && !isMobile) ? 'smooth' : 'auto',
-                    inline: 'start',
-                    block: 'nearest'
-                });
+                const behavior = (smooth && !isMobile) ? 'smooth' : 'auto';
+                if (sectionId === 'projects' && document.body.classList.contains('homepage')) {
+                    // Scroll only the card rail; scrollIntoView can also scroll the page vertically.
+                    const padding = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+                    const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+                    const left = track.scrollLeft + offset - track.clientLeft - padding;
+                    track.scrollTo({left: Math.max(0, left), behavior});
+                } else {
+                    card.scrollIntoView({behavior, inline: 'start', block: 'nearest'});
+                }
             }
             updateButtons();
             updateDots();
