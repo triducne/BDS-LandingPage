@@ -1842,6 +1842,8 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
 
         // Move directly, without the generic hash handler resetting the scroll to the top.
         event.preventDefault();
+        const keyboard = event.detail === 0 && !event.pointerType;
+        if (!keyboard) link.blur();
         const nav = link.closest('nav');
         const menu = link.closest('.navbar-collapse');
         const mobileMenu = menu?.classList.contains('show') &&
@@ -1851,7 +1853,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
             if (moved) return;
             moved = true;
             const heading = target.querySelector('h2');
-            if (heading) {
+            if (heading && keyboard) {
                 heading.setAttribute('tabindex', '-1');
                 heading.focus({preventScroll: true});
             }
