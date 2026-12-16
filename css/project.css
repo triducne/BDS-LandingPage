@@ -4428,3 +4428,10 @@ body.project-page .hero .hero-title {
 /* FAQ progress bar */
 .faq-progress{height:6px;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;margin-bottom:10px}
 .faq-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-dark));transition:width .12s linear}
+
+/* Keep the two lead-form choices compact on phones without shrinking the controls. */
+@media (max-width: 767px) {
+    .contact-form label.form-check-label:is([for="contactByZalo"], [for="financeAdvice"]) {
+        font-size: 0.875rem !important;
+    }
+}
