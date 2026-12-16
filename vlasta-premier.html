@@ -65,7 +65,7 @@ content="Trí Đức Realty">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <!-- LCP Image Preload -->
-<link rel="preload" as="image" href="/images/vlasta/hero-banner.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/images/vlasta/hero-banner.webp" fetchpriority="high" media="(min-width: 768px), (orientation: landscape)">
 
 <!-- Performance: Project CSS -->
 <link rel="preload" as="style" href="/css/style.css?v=20261216-deep-navy">
@@ -85,6 +85,7 @@ content="Trí Đức Realty">
 <script defer src="/js/project-jump.js?v=20261216-quick-card-width"></script>
 <link rel="stylesheet" href="/css/carousel-position.css?v=20261216-manual-gallery">
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-fullscreen-hero">
+<link rel="stylesheet" href="/css/project-mobile-hero.css?v=20261216-portrait">
 </head>
 
 <body class="project-page project-appearance vlasta">
@@ -95,7 +96,8 @@ content="Trí Đức Realty">
 
 <main id="main-content">
 <section class="hero project-hero">
-    <img class="hero-lcp" src="/images/vlasta/hero-banner.webp" alt="Vlasta Premier" aria-hidden="true" width="1600" height="900" loading="eager" fetchpriority="high">
+    <picture class="project-hero-picture"><source media="(max-width: 767.98px) and (orientation: portrait)" srcset="/images/projects/mobile/vlasta-premier-mobile-ai.webp" type="image/webp" width="900" height="1600"><img class="hero-lcp" src="/images/vlasta/hero-banner.webp" alt="Vlasta Premier" aria-hidden="true" width="1600" height="900" loading="eager" fetchpriority="high"></picture>
+<small class="project-hero-generated-note">Ảnh minh họa AI</small>
 
 	<div class="hero-content">
 
