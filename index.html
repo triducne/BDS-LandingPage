@@ -652,6 +652,13 @@ body.homepage > #home-opening :is(.home-bio-links,.quick-nav) a > .hero-quick-la
 }
 </style>
 <style id="home-brand-emphasis">
+@font-face {
+    font-family: "TDR Handwriting";
+    src: url("/fonts/dancing-script-vietnamese-600.woff") format("woff");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
 body.homepage > #home-opening.home-bio-mobile .profile #home-title {
     font-size: clamp(2.02rem, 9vw, 2.67rem) !important;
     line-height: 1.08 !important;
@@ -669,8 +676,10 @@ body.homepage > #home-opening.home-bio-mobile .profile .role {
 }
 body.homepage > #home-opening.home-bio-mobile .profile .intro {
     max-width: 100%;
-    font-size: clamp(.76rem,3.35vw,.86rem);
-    line-height: 1.48;
+    font-family: "TDR Handwriting", "Segoe Script", cursive;
+    font-weight: 600;
+    font-size: clamp(1rem,4.35vw,1.16rem);
+    line-height: 1.28;
     text-wrap: balance;
     margin-inline: auto;
 }
