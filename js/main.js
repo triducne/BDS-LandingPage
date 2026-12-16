@@ -117,14 +117,26 @@ document.addEventListener("DOMContentLoaded", async () => {
             floatingActions.style.pointerEvents = hidden ? 'none' : '';
         };
         const queue = () => { if (!frame) frame = requestAnimationFrame(render); };
+        const fastContactPhone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
+        const isFastContactPage = document.body.matches('.homepage, .project-page.project-appearance');
+        const endContactScroll = () => {
+            clearTimeout(idleTimer);
+            scrolling = false;
+            queue();
+        };
         const onScroll = () => {
             if (smallScreen.matches) {
                 scrolling = true;
                 clearTimeout(idleTimer);
-                idleTimer = setTimeout(() => { scrolling = false; queue(); }, matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)').matches && document.body.matches('.homepage, .project-page.project-appearance') ? 240 : 720);
+                idleTimer = setTimeout(endContactScroll, fastContactPhone.matches && isFastContactPage ? 240 : 720);
             }
             queue();
         };
+        if (isFastContactPage) {
+            document.addEventListener('scrollend', (event) => {
+                if (event.target === document && fastContactPhone.matches && scrolling) endContactScroll();
+            }, {passive:true});
+        }
         const syncMotion = () => { floatingActions.style.transition = reducedMotion.matches ? 'none' : ''; };
         syncMotion();
         reducedMotion.addEventListener?.('change', syncMotion);
