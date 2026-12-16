@@ -267,6 +267,30 @@ body.homepage #about .about-card-brief{display:none}
 </style>
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <style id="home-touch-scroll">
+/* A single vertical page scroll on phones. Keep the card rails horizontal. */
+@media (max-width: 991.98px), (pointer: coarse) {
+    body.homepage .section-search-panel,
+    body.homepage .section-search-results,
+    body.homepage #home-project-picker .project-picker-results {
+        max-height: none;
+        overflow: visible;
+        overscroll-behavior: auto;
+    }
+    @supports (overflow: clip) {
+        html:has(> body.homepage),
+        body.homepage,
+        body.homepage > :is(.hero,.home-bio-mobile,.section,footer),
+        body.homepage > .section > .container,
+        body.homepage :is(#projects,#news) .project-carousel {
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+        }
+        body.homepage :is(#projects,#news) :is(.project-card-slide,.card.project) {
+            overflow: clip !important;
+        }
+    }
+}
+
 /* Native scrolling and pinch zoom stay enabled; ignore double-tap zoom. */
 @media (max-width: 991.98px), (pointer: coarse) {
     body.homepage,
