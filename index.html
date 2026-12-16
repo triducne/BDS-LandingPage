@@ -452,19 +452,42 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
 }
 </style>
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-arcadia-hero-sync">
-<style id="home-mobile-compact-hero">
-@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+<style id="home-mobile-full-height">
+@media (max-width: 767.98px) and (orientation: portrait) {
     body.homepage > #home-opening.home-bio-mobile {
-        min-height: 0;
-        padding-bottom: 18px;
+        min-height: 100svh;
+        padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
     }
-    body.homepage > #home-opening.home-bio-mobile .profile {
-        min-height: 0;
+    body.homepage > #home-opening.home-bio-mobile .bio-card {
+        display: grid;
+        align-content: center;
+        gap: clamp(3px, calc((100svh - 625px) / 20), 11px);
+        min-height: calc(100svh - 72px - env(safe-area-inset-top, 0px) - max(14px, env(safe-area-inset-bottom, 0px)));
     }
+    body.homepage > #home-opening.home-bio-mobile .avatar-wrap {
+        width: clamp(116px, 32vw, 136px);
+        height: clamp(116px, 32vw, 136px);
+    }
+    body.homepage > #home-opening.home-bio-mobile .profile #home-title {
+        font-size: clamp(1.8rem, 7.7vw, 2.23rem) !important;
+    }
+    body.homepage > #home-opening.home-bio-mobile .profile :is(.role,.intro) {
+        font-size: .84rem;
+        line-height: 1.44;
+    }
+}
+@media (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    body.homepage > #home-opening.home-bio-mobile { min-height: 0; padding-bottom: 18px; }
 }
 </style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
+<style id="home-contact-first-paint">
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    body.homepage > .floating:not([data-contact-ready]) {visibility:hidden}
+    body.homepage > .floating[data-contact-ready]:not(.is-hidden) {visibility:visible;pointer-events:auto}
+}
+</style>
 </head>
 
 <body class="homepage">
@@ -1227,7 +1250,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-quick-carousel-reload" defer></script>
+<script src="/js/main.js?v=20261216-home-contact-pause" defer></script>
 <script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->

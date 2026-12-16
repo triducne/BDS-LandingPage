@@ -89,6 +89,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const footer = document.querySelector('.site-footer');
         const homeContact = document.querySelector('#home-opening [data-wide="home-bio-contacts"], .hero.home-bio .home-bio-contacts');
+        const homeContactLinks = [...(homeContact?.querySelectorAll('a[href^="tel:"], a[href^="https://zalo.me/"]') || [])];
+        const fastContactPhone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
+        const homePage = document.body.classList.contains('homepage');
+        const isFastContactPage = homePage || document.body.matches('.project-page.project-appearance');
         const searchPanels = Array.from(document.querySelectorAll('.project-search-results, .section-search-panel'));
         const protectedActions = Array.from(document.querySelectorAll('.section-search-toggle, .home-project-search, #form button[type="submit"]'));
         const overlapsAction = () => {
@@ -111,13 +115,27 @@ document.addEventListener("DOMContentLoaded", async () => {
             const top = visual?.offsetTop || 0;
             return rect.height > 0 && rect.bottom > top && rect.top < top + (visual?.height || innerHeight) - 10;
         };
+        const hasPassedHomeContacts = () => {
+            const top = visual?.offsetTop || 0;
+            const nav = document.querySelector('.site-info-navbar');
+            const navBottom = nav && getComputedStyle(nav).visibility === 'visible' ? nav.getBoundingClientRect().bottom : top;
+            const visibleTop = Math.max(top, navBottom);
+            return homeContactLinks.length > 0 && homeContactLinks.every((link) => {
+                const rect = link.getBoundingClientRect();
+                return rect.height > 0 && rect.bottom <= visibleTop;
+            });
+        };
         const render = () => {
             frame = 0;
             const focused = document.activeElement;
             const editing = focused?.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
             // A keyboard user already on a contact link can finish using it.
+            const phoneHome = homePage && fastContactPhone.matches && homeContactLinks.length > 0;
+            const mobileBlocked = phoneHome
+                ? scrolling || !hasPassedHomeContacts() || overlapsAction()
+                : smallScreen.matches && (scrolling || overlapsAction() || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)));
             const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
-                || searchPanels.some(isOnScreen) || (smallScreen.matches && (scrolling || overlapsAction() || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)))));
+                || searchPanels.some(isOnScreen) || mobileBlocked);
             if (lastHidden === hidden) return;
             lastHidden = hidden;
             floatingActions.classList.toggle('is-hidden', hidden);
@@ -125,10 +143,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             floatingActions.style.opacity = hidden ? '0' : '';
             floatingActions.style.transform = hidden ? 'translateY(8px)' : '';
             floatingActions.style.pointerEvents = hidden ? 'none' : '';
+            floatingActions.setAttribute('data-contact-ready', '');
         };
         const queue = () => { if (!frame) frame = requestAnimationFrame(render); };
-        const fastContactPhone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
-        const isFastContactPage = document.body.matches('.homepage, .project-page.project-appearance');
         const endContactScroll = () => {
             clearTimeout(idleTimer);
             scrolling = false;
@@ -138,7 +155,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (smallScreen.matches) {
                 scrolling = true;
                 clearTimeout(idleTimer);
-                idleTimer = setTimeout(endContactScroll, fastContactPhone.matches && isFastContactPage ? 240 : 720);
+                const delay = fastContactPhone.matches && isFastContactPage ? (homePage ? 160 : 240) : 720;
+                idleTimer = setTimeout(endContactScroll, delay);
             }
             queue();
         };
