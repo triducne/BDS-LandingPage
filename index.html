@@ -657,12 +657,13 @@ body.homepage > #home-opening.home-bio-mobile .profile #home-title {
     line-height: 1.08 !important;
     margin-block-end: .22em;
 }
-body.homepage > #home-opening.home-bio-mobile .profile .home-brand-kicker {
+body.homepage > #home-opening.home-bio-mobile .profile .role {
     color: var(--gold-text);
     font-size: .75rem;
     font-weight: 650;
     line-height: 1.35;
-    letter-spacing: .025em;
+    letter-spacing: .01em;
+    text-wrap: balance;
     margin: 0 auto .33rem;
 }
 body.homepage > #home-opening.home-bio-mobile .profile .intro {
@@ -722,10 +723,9 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a:is(:hover,:
     <div class="home-bio-card" data-wide="home-bio-card" data-phone="bio-card">
         <header data-wide="" data-phone="profile">
             <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></div>
-            <h1 class="home-bio-name" id="home-title" data-wide-text="Nguyễn Trí Đức" data-phone-text="Trí Đức Realty">Nguyễn Trí Đức</h1>
-            <p class="home-bio-role" data-home-only="wide"><span data-role-copy="wide">Trí Đức Realty · Tư vấn bất động sản độc lập</span></p>
-            <p class="home-brand-kicker" data-home-only="phone" hidden>Dự án &amp; hạ tầng</p>
-            <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro"><span data-home-only="wide">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span><span data-home-only="phone" hidden>Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span></p>
+            <h1 class="home-bio-name" id="home-title">Nguyễn Trí Đức</h1>
+            <p class="home-bio-role" data-wide="home-bio-role" data-phone="role">Trí Đức Realty · Tư vấn bất động sản độc lập</p>
+            <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</p>
         </header>
         <section class="service-points" aria-label="Giá trị tư vấn">
             <div class="service-point"><span class="hero-feature-icon" data-nosnippet aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></svg></span><small>Tư vấn chọn căn<br>phù hợp</small></div>
@@ -1623,7 +1623,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     const hero = document.getElementById('home-opening');
     const contact = document.querySelector('#contact');
     const footer = document.querySelector('#footer');
-    add(hero?.querySelector('h1')?.dataset.wideText || read(hero,'h1'),read(hero,'[data-home-only="wide"]:is(.home-bio-intro > span,.intro > span)'),'#home-title','Giới thiệu',read(hero,'[data-role-copy="wide"]'));
+    add(read(hero,'h1'),read(hero,'[data-wide="home-bio-intro"]'),'#home-title','Giới thiệu',read(hero,'[data-wide="home-bio-role"]'));
     add('Giới thiệu Trí Đức Realty','Nguyễn Trí Đức, tư vấn bất động sản độc lập.','/about.html','Giới thiệu','công khai quảng cáo tiếp thị tài trợ pháp lý dòng tiền');
     add('Dự án nổi bật','Danh sách dự án căn hộ trên trang chủ.','#projects','Trang chủ');
     add('Tin tức thị trường','Tin bất động sản, hạ tầng và quy hoạch.','#tin-tuc-thi-truong','Trang chủ');
