@@ -88,6 +88,36 @@ html body[data-infra-article] #article .news-sidebar {
   width: 100%;
   min-width: 0;
 }
+/* News reading rhythm: headings share the start edge; prose starts one step in. */
+html body[data-infra-article] {
+  --infra-prose-indent: clamp(.65rem, 1.5vw, 1rem);
+}
+html body[data-infra-article] .infra-article-intro > :is(.infra-article-byline,.infra-article-deck) {
+  max-width: none;
+  padding-inline: var(--infra-prose-indent);
+}
+html body[data-infra-article] #article article.news-main :is(.article-header,.article-body,.blog-copy) {
+  padding-inline: 0 !important;
+}
+html body[data-infra-article] #article article.news-main :is(h2,h3,h4,h5,h6) {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  text-align: left !important;
+}
+html body[data-infra-article] #article :is(article.news-main,.article-body,.blog-copy,.article-header,article.news-main aside,article.news-main section)
+  > :is(p,blockquote,.news-meta):not(.text-center) {
+  margin-inline: 0 !important;
+  max-inline-size: none !important;
+  padding-inline: var(--infra-prose-indent) !important;
+  text-align: left !important;
+}
+html body[data-infra-article] #article :is(article.news-main,.article-body,.blog-copy,article.news-main aside,article.news-main section)
+  > :is(ul,ol) {
+  margin-inline: 0 !important;
+  max-inline-size: none !important;
+  padding-inline: calc(var(--infra-prose-indent) + .85em) var(--infra-prose-indent) !important;
+}
+
 /* Archive rail: one framed article per swipe, independent of the regional filters. */
 .infra-hub .hub-cover-frame {
   display: grid;
