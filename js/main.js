@@ -614,7 +614,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const card = cards[Math.min(index, cards.length - 1)];
             if (card) {
                 const behavior = (smooth && !isMobile) ? 'smooth' : 'auto';
-                if (sectionId === 'projects' && document.body.classList.contains('homepage')) {
+                if ((sectionId === 'projects' || sectionId === 'news') && document.body.classList.contains('homepage')) {
                     // Scroll only the card rail; scrollIntoView can also scroll the page vertically.
                     const padding = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
                     const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
