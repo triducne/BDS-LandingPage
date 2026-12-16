@@ -1001,3 +1001,9 @@ html body.project-page.project-appearance .hero.project-hero > img.hero-lcp {
     overflow-wrap: anywhere;
   }
 }
+
+/* Gold byline only; image credits and unrelated progress tags keep their colors. */
+html body[data-infra-article] article.news-main :is(.article-meta, .news-meta > span):has(> time),
+html body[data-infra-article] article.news-main :is(.article-meta, .news-meta > span) > time {
+  color: var(--gold-text) !important;
+}
