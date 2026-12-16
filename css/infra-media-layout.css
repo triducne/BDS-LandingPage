@@ -210,3 +210,21 @@ html body[data-infra-article] #article :is(article.news-main,.article-body,.blog
 html body[data-infra-article] #nut-giao-rung-sac {
   scroll-margin-top: 95px;
 }
+
+/* In-article photos fill the reading card without cropping; diagrams keep their own sizing. */
+html body[data-infra-article] #article article.news-main figure.south-inline-photo:not([data-preserve-art]):not(:has(img[src*="so-do"], img[src$=".svg"])) {
+  width: auto;
+  max-width: none;
+  margin-inline: calc(-1 * var(--infra-content-inset));
+}
+html body[data-infra-article] #article article.news-main figure.south-inline-photo:not([data-preserve-art]):not(:has(img[src*="so-do"], img[src$=".svg"])) img {
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+}
+html body[data-infra-article] #article article.news-main figure.south-inline-photo figcaption {
+  padding-inline: var(--infra-content-inset);
+}
