@@ -234,7 +234,7 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
     body.homepage .hero.home-bio .home-bio-links a[href],body.homepage .hero.home-bio a.home-bio-pill[href]{min-height:44px}
 }
 </style>
-<link rel="stylesheet" href="/bio/home-mobile.css?v=20261216-home-copy-r1" media="(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)">
+<link rel="stylesheet" href="/bio/home-mobile.css?v=20261216-one-opening" media="(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)">
 <style>
 @media(min-width:992px){
 body.homepage > .navbar #menu .nav-link,
@@ -387,58 +387,38 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
 
 <!-- HERO -->
 
-<section class="hero home-bio" aria-labelledby="home-title">
-    <picture class="home-desktop-banner" aria-hidden="true">
+<style id="home-opening-first-paint">
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    html[data-home-opening-boot] #home-opening {visibility:hidden;animation:home-opening-fail-open 0s 600ms forwards}
+}
+@keyframes home-opening-fail-open {to {visibility:visible}}
+</style>
+<script>document.documentElement.setAttribute('data-home-opening-boot','');</script>
+<section id="home-opening" data-home-opening class="hero home-bio" data-wide="hero home-bio" data-phone="home-bio-mobile" aria-labelledby="home-title">
+    <picture class="home-desktop-banner" aria-hidden="true" data-home-only="wide">
         <source media="(max-width:991.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         <img class="hero-lcp" src="/images/hero-banner.webp?v=2" alt="" aria-hidden="true" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
     </picture>
-    <div class="home-bio-card">
-        <header>
-            <span class="home-bio-avatar"><span class="home-bio-avatar-clip"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></span>
+    <div class="home-bio-card" data-wide="home-bio-card" data-phone="bio-card">
+        <header data-wide="" data-phone="profile">
+            <p class="home-market-label" data-home-only="phone" hidden>Căn hộ Tây và Nam Sài Gòn</p>
+            <div class="home-bio-avatar" data-wide="home-bio-avatar" data-phone="avatar-wrap"><span class="home-bio-avatar-clip" data-wide="home-bio-avatar-clip" data-phone="avatar"><img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" width="1752" height="2336" alt="" decoding="async"></span></div>
             <h1 class="home-bio-name" id="home-title">Nguyễn Trí Đức</h1>
-            <p class="home-bio-role">Trí Đức Realty · Tư vấn bất động sản độc lập</p>
-            <p class="home-bio-intro">Khám phá các dự án nổi bật và những thay đổi về hạ tầng trước khi chọn nhà ở khu Tây và Nam Sài Gòn.</p>
+            <p class="home-bio-role" data-wide="home-bio-role" data-phone="role"><span data-role-copy="wide">Trí Đức Realty · Tư vấn bất động sản độc lập</span><span data-role-copy="phone" hidden>Trí Đức Realty <span>·</span> Dự án &amp; hạ tầng</span></p>
+            <p class="home-bio-intro" data-wide="home-bio-intro" data-phone="intro"><span data-home-only="wide">Khám phá các dự án nổi bật và những thay đổi về hạ tầng trước khi chọn nhà ở khu Tây và Nam Sài Gòn.</span><span data-home-only="phone" hidden>Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</span></p>
         </header>
-        <nav class="home-bio-contacts" aria-label="Liên hệ với em Đức">
-            <a class="home-bio-pill home-bio-pill--zalo" href="https://zalo.me/0876914621"><span class="home-bio-pill-icon" aria-hidden="true">Z</span><span>Nhắn Zalo cho em Đức</span><span class="home-bio-arrow" aria-hidden="true">›</span></a>
-            <a class="home-bio-pill home-bio-pill--phone" href="tel:0876914621"><span class="home-bio-pill-icon" aria-hidden="true">☎</span><span>Gọi 0876 914 621</span><span class="home-bio-arrow" aria-hidden="true">›</span></a>
-        </nav>
-        <nav class="home-bio-quick" aria-label="Đi nhanh trong trang chủ">
-            <p class="home-bio-kicker">Khám phá trang chủ</p>
-            <div class="home-bio-links">
-                <a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Giới thiệu</span></a>
-                <a href="#projects"><i class="fa-solid fa-building" aria-hidden="true"></i><span>Dự án</span></a>
-                <a href="#news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>Tin tức</span></a>
-                <a href="#contact"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Đăng ký</span></a>
-            </div>
-        </nav>
-    </div>
-</section>
-<section class="home-bio-mobile" aria-labelledby="home-mobile-title" hidden>
-    <div class="bio-card">
-        <header class="profile">
-            <p class="home-market-label">Căn hộ Tây và Nam Sài Gòn</p>
-            <div class="avatar-wrap">
-                <span class="avatar">
-                    <img src="/images/avatar-triduc.webp" srcset="/images/avatar-triduc-mobile.webp 720w, /images/avatar-triduc.webp 1752w" sizes="215px" alt="Nguyễn Trí Đức – Trí Đức Realty" width="1752" height="2336" decoding="async">
-                </span>
-            </div>
-            <h1 id="home-mobile-title">Nguyễn Trí Đức</h1>
-            <p class="role">Trí Đức Realty <span>·</span> Dự án &amp; hạ tầng</p>
-            <p class="intro">Xem dự án nổi bật, giá tham khảo và tin hạ tầng khu Nam, Tây Sài Gòn trước khi chọn căn hộ.</p>
-        </header>
-        <section class="service-points" aria-label="Giá trị tư vấn">
+        <section class="service-points" aria-label="Giá trị tư vấn" data-home-only="phone" hidden>
             <div class="service-point"><span aria-hidden="true">⌂</span><small>Tư vấn chọn căn<br>phù hợp</small></div>
             <div class="service-point"><span aria-hidden="true">▥</span><small>Cập nhật giá &amp;<br>chính sách mới</small></div>
             <div class="service-point"><span aria-hidden="true">▤</span><small>Hỗ trợ pháp lý<br>minh bạch</small></div>
             <div class="service-point"><span aria-hidden="true">◇</span><small>Đồng hành<br>tận tâm</small></div>
         </section>
-        <nav class="links" aria-label="Kênh liên hệ">
-            <a class="link link-zalo" href="https://zalo.me/0876914621"><span class="icon" aria-hidden="true">Z</span><span class="link-label">Nhắn tin qua Zalo</span><span class="arrow" aria-hidden="true">›</span></a>
-            <a class="link link-phone" href="tel:+84876914621"><span class="icon" aria-hidden="true">☎</span><span class="link-label">Gọi ngay 0876 914 621</span><span class="arrow" aria-hidden="true">›</span></a>
-            <a class="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">f</span><span class="link-label">Facebook Trí Đức Realty</span><span class="arrow" aria-hidden="true">›</span></a>
+        <nav data-home-link-group class="home-bio-contacts" data-wide="home-bio-contacts" data-phone="links" aria-label="Liên hệ với em Đức" data-wide-aria="Liên hệ với em Đức" data-phone-aria="Kênh liên hệ">
+            <a class="home-bio-pill home-bio-pill--zalo" data-wide="home-bio-pill home-bio-pill--zalo" data-phone="link link-zalo" href="https://zalo.me/0876914621"><span class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">Z</span><span data-wide="" data-phone="link-label" data-wide-text="Nhắn Zalo cho em Đức" data-phone-text="Nhắn tin qua Zalo">Nhắn Zalo cho em Đức</span><span class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
+            <a class="home-bio-pill home-bio-pill--phone" data-wide="home-bio-pill home-bio-pill--phone" data-phone="link link-phone" href="tel:0876914621" data-wide-href="tel:0876914621" data-phone-href="tel:+84876914621"><span class="home-bio-pill-icon" data-wide="home-bio-pill-icon" data-phone="icon" aria-hidden="true">☎</span><span data-wide="" data-phone="link-label" data-wide-text="Gọi 0876 914 621" data-phone-text="Gọi ngay 0876 914 621">Gọi 0876 914 621</span><span class="home-bio-arrow" data-wide="home-bio-arrow" data-phone="arrow" aria-hidden="true">›</span></a>
+            <a data-home-only="phone" hidden class="link link-facebook" href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">f</span><span class="link-label">Facebook Trí Đức Realty</span><span class="arrow" aria-hidden="true">›</span></a>
         </nav>
-        <section class="featured-projects" aria-labelledby="home-mobile-featured-title">
+        <section data-home-only="phone" hidden class="featured-projects" aria-labelledby="home-mobile-featured-title">
             <h2 class="section-label" id="home-mobile-featured-title"><span>▣</span> Dự án nổi bật</h2>
             <div class="projects" aria-label="Danh sách dự án">
                 <a class="project" href="/arcadia-at-lavila.html">
@@ -459,18 +439,51 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
                 </a>
             </div>
         </section>
-        <nav class="quick-nav" aria-label="Đi nhanh trong trang chủ">
-            <a href="/about.html"><span aria-hidden="true">◇</span><small>Giới thiệu</small></a>
-            <a href="#projects"><span aria-hidden="true">⌂</span><small>Dự án</small></a>
-            <a href="#news"><span aria-hidden="true">▤</span><small>Tin tức</small></a>
-            <a href="#contact"><span aria-hidden="true">♧</span><small>Đăng ký</small></a>
+        <nav data-home-link-group class="home-bio-quick" data-wide="home-bio-quick" data-phone="quick-nav" aria-label="Đi nhanh trong trang chủ">
+            <p class="home-bio-kicker" data-home-only="wide">Khám phá trang chủ</p>
+            <div class="home-bio-links" data-wide="home-bio-links" data-phone="home-quick-group">
+                <a href="#about" data-wide-href="#about" data-phone-href="/about.html"><i data-home-only="wide" class="fa-solid fa-user" aria-hidden="true"></i><span data-home-only="wide">Giới thiệu</span><span aria-hidden="true" data-home-only="phone" hidden>◇</span><small data-home-only="phone" hidden>Giới thiệu</small></a>
+                <a href="#projects"><i data-home-only="wide" class="fa-solid fa-building" aria-hidden="true"></i><span data-home-only="wide">Dự án</span><span aria-hidden="true" data-home-only="phone" hidden>⌂</span><small data-home-only="phone" hidden>Dự án</small></a>
+                <a href="#news"><i data-home-only="wide" class="fa-solid fa-newspaper" aria-hidden="true"></i><span data-home-only="wide">Tin tức</span><span aria-hidden="true" data-home-only="phone" hidden>▤</span><small data-home-only="phone" hidden>Tin tức</small></a>
+                <a href="#contact"><i data-home-only="wide" class="fa-solid fa-calendar-check" aria-hidden="true"></i><span data-home-only="wide">Đăng ký</span><span aria-hidden="true" data-home-only="phone" hidden>♧</span><small data-home-only="phone" hidden>Đăng ký</small></a>
+            </div>
         </nav>
     </div>
 </section>
+<style id="home-opening-variants">
+#home-opening [data-home-only][hidden],#home-opening [data-role-copy][hidden]{display:none!important}
+#home-opening [data-role-copy]{display:contents}
+#home-opening .role > [data-role-copy]{padding:0;color:inherit}
+#home-opening.home-bio-mobile .home-quick-group{display:contents}
+</style>
+<script id="home-opening-layout">
+(() => {
+    const root = document.getElementById('home-opening');
+    const phone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
+    const responsive = [root, ...root.querySelectorAll('[data-wide]')];
+    const variants = root.querySelectorAll('[data-home-only],[data-role-copy]');
+    const labels = root.querySelectorAll('[data-wide-text]');
+    const links = root.querySelectorAll('[data-wide-href]');
+    const aria = root.querySelectorAll('[data-wide-aria]');
+    const sync = () => {
+        const mode = phone.matches ? 'phone' : 'wide';
+        for (const node of responsive) {
+            const value = node.dataset[mode];
+            if (node.className !== value) node.className = value;
+        }
+        for (const node of variants) node.hidden = (node.dataset.homeOnly || node.dataset.roleCopy) !== mode;
+        for (const node of labels) node.textContent = node.dataset[mode + 'Text'];
+        for (const node of links) node.setAttribute('href', node.dataset[mode + 'Href']);
+        for (const node of aria) node.setAttribute('aria-label', node.dataset[mode + 'Aria']);
+    };
+    try { sync(); } finally { document.documentElement.removeAttribute('data-home-opening-boot'); }
+    phone.addEventListener?.('change', sync);
+})();
+</script>
 
 <script>
 (() => {
-    const links = document.querySelectorAll('.home-bio-links, .home-bio-mobile .quick-nav, .home-bio-mobile .links');
+    const links = document.querySelectorAll('#home-opening [data-home-link-group]');
     if (!links.length) return;
     links.forEach(group => group.addEventListener('click', event => {
         const link = event.target.closest('a[href^="#"]');
@@ -489,7 +502,7 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
         }
         window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }));
-    const opening = document.querySelector('.home-bio-mobile');
+    const opening = document.getElementById('home-opening');
     const phone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
     const setMenuVisible = bottom => {
         document.body.classList.toggle('home-mobile-nav-visible', phone.matches && bottom <= 72);
@@ -1197,7 +1210,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-home-rail-lock-y" defer></script>
+<script src="/js/main.js?v=20261216-home-single-opening" defer></script>
 <script src="/js/section-search.js?v=separate-project-search" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
@@ -1281,7 +1294,7 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
 <script>
 (() => {
   const nav = document.querySelector('body.homepage > nav.navbar');
-  const hero = document.querySelector('body.homepage > .hero.home-bio');
+  const hero = document.getElementById('home-opening');
   if (!nav || !hero) return;
   const desktop = matchMedia('(min-width: 992px)');
   const syncFrame = () => {
@@ -1357,11 +1370,11 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
             add(read(slide,'h5'),read(slide,'.project-description'),link?.getAttribute('href'),category);
         }
     }
-    const hero = document.querySelector('.hero.home-bio');
+    const hero = document.getElementById('home-opening');
     const about = document.querySelector('#about');
     const contact = document.querySelector('#contact');
     const footer = document.querySelector('#footer');
-    add(read(hero,'h1'),read(hero,'.home-bio-intro'),'#home-title','Giới thiệu',read(hero,'.home-bio-role'));
+    add(read(hero,'h1'),read(hero,'[data-home-only="wide"]:is(.home-bio-intro > span,.intro > span)'),'#home-title','Giới thiệu',read(hero,'[data-role-copy="wide"]'));
     add(read(about,'h2'),read(about,'p'),'#about','Trang chủ');
     for (const term of about?.querySelectorAll('dt') || []) {
         add(term.textContent,term.nextElementSibling?.textContent,'#about','Giới thiệu');
@@ -1370,10 +1383,12 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
     add('Tin tức thị trường','Tin bất động sản, hạ tầng và quy hoạch.','#tin-tuc-thi-truong','Trang chủ');
     add(read(contact,'h2'),read(contact,'.business-form-disclosure'),'#contact','Liên hệ','số điện thoại đăng ký tư vấn miễn phí');
     add('Thông tin tư vấn và lưu ý',read(footer,'.foot-disclosure'),'#footer','Chân trang');
-    for (const link of document.querySelectorAll('.home-bio-contacts a[href], #about a[href], nav.site-info-navbar .nav-link[href], #footer a[href]')) {
-        const href = link.getAttribute('href');
+    for (const link of document.querySelectorAll('[data-wide="home-bio-contacts"] a[href]:not([data-home-only]), #about a[href], nav.site-info-navbar .nav-link[href], #footer a[href]')) {
+        const href = link.dataset.wideHref || link.getAttribute('href');
         if (!href || href === '/' || href === '/#projects' || href === '/#tin-tuc-thi-truong' || href === '/#contact') continue;
-        add(link.getAttribute('aria-label') || link.textContent,'',href,'Liên kết',link.textContent);
+        const openingLabel = link.querySelector('[data-wide-text]');
+        const label = openingLabel ? link.textContent.replace(openingLabel.textContent, openingLabel.dataset.wideText) : link.textContent;
+        add(link.getAttribute('aria-label') || label,'',href,'Liên kết',label);
     }
     // The shared navigation can load after the first paint; include its stable destinations.
     add('Hạ tầng','Tin hạ tầng và quy hoạch.','/ha-tang/','Liên kết');

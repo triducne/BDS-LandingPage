@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const smallScreen = matchMedia('(max-width: 991.98px)');
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const footer = document.querySelector('.site-footer');
-        const homeContact = document.querySelector('.hero.home-bio .home-bio-contacts');
+        const homeContact = document.querySelector('#home-opening [data-wide="home-bio-contacts"], .hero.home-bio .home-bio-contacts');
         const searchPanels = Array.from(document.querySelectorAll('.project-search-results, .section-search-panel'));
         const visual = window.visualViewport;
         let scrolling = false;
@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const editing = focused?.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
             // A keyboard user already on a contact link can finish using it.
             const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
-                || searchPanels.some(isOnScreen) || (smallScreen.matches && (scrolling || isOnScreen(homeContact))));
+                || searchPanels.some(isOnScreen) || (smallScreen.matches && (scrolling || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)))));
             if (lastHidden === hidden) return;
             lastHidden = hidden;
             floatingActions.classList.toggle('is-hidden', hidden);

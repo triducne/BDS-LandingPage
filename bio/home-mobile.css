@@ -398,14 +398,14 @@ body.homepage > .home-bio-mobile *::after {
         transition-duration: .01ms !important;
     }
 }
-body.homepage > .home-bio-mobile[hidden] {
+body.homepage > .home-bio-mobile[data-home-opening] {
     display: grid !important;
     min-height:100vh;
     min-height:100svh;
     box-sizing:border-box;
     width:100%;
 }
-body.homepage > .hero.home-bio {display:none !important;}
+
 body.homepage:not(.home-mobile-nav-visible) .floating {
     visibility:hidden;
     pointer-events:none;
@@ -422,7 +422,7 @@ body.homepage > .home-bio-mobile a:focus-visible {outline:2px solid var(--bio-go
 body.homepage > .home-bio-mobile .quick-nav a {min-width:0; min-height:44px;align-content:center;}
 /* Pin the grid track to the actual viewport; min-content must not widen the mobile card. */
 body.homepage > .home-bio-mobile,
-body.homepage > .home-bio-mobile[hidden] {
+body.homepage > .home-bio-mobile[data-home-opening] {
     inline-size:100%;
     max-inline-size:100%;
     min-inline-size:0;
