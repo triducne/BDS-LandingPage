@@ -480,6 +480,43 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
     body.homepage > #home-opening.home-bio-mobile { min-height: 0; padding-bottom: 18px; }
 }
 </style>
+<style id="home-mobile-shortcut-tiles">
+@media (max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse) {
+    body.homepage > #home-opening.home-bio-mobile .profile :is(.role,.intro) {
+        font-size: .76rem;
+        line-height: 1.42;
+    }
+    body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: clamp(4px, 1.45vw, 7px);
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+    body.homepage > #home-opening.home-bio-mobile .quick-nav a {
+        min-height: 53px;
+        padding: 5px 1px;
+        border: 1px solid var(--border-gold);
+        border-radius: 10px;
+        background: var(--bg-surface);
+        line-height: 1.15;
+    }
+    body.homepage > #home-opening.home-bio-mobile .quick-nav a > span {
+        font-size: 1.12rem;
+        line-height: 1.05;
+    }
+    body.homepage > #home-opening.home-bio-mobile .quick-nav a small {
+        color: var(--text-primary);
+        font-size: clamp(.68rem, 2.94vw, .79rem);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    body.homepage > #home-opening.home-bio-mobile .quick-nav a:is(:active,:focus-visible) {
+        border-color: var(--gold-text);
+        background: var(--bg-subtle);
+    }
+}
+</style>
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261216-navy-capsule">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 <style id="home-contact-first-paint">
