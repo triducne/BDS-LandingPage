@@ -1,0 +1,74 @@
+/* Project art is decorative; article headings and links keep their usual order. */
+html body.project-page.blog-article main > .hero.project-hero.blog-project-photo {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 0 !important;
+  padding-block: var(--hero-nav-space, 77px) 1rem !important;
+  min-height: var(--first-hero-screen, 100vh) !important;
+  height: auto !important;
+  max-height: none !important;
+  background-image: none !important;
+}
+html body.project-page.blog-article main > .hero.project-hero.blog-project-photo > .blog-project-cover {
+  display: contents;
+}
+html body.project-page.blog-article main > .hero.project-hero.blog-project-photo > .blog-project-cover img {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center;
+  filter: brightness(.73) !important;
+  animation: none !important;
+  z-index: 0;
+  pointer-events: none;
+}
+html body.project-page.blog-article main > .hero.project-hero.blog-project-photo > :is(.hero-content,.hero-text) {
+  position: relative;
+  z-index: 2;
+  max-width: min(94%, 960px);
+  margin-inline: auto;
+}
+html body.blog-directory .blog-lead.blog-project-lead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(16rem, 36vw, 28rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background: var(--bg-header) !important;
+}
+html body.blog-directory .blog-project-lead > .blog-project-cover {
+  display: contents;
+}
+html body.blog-directory .blog-project-lead > .blog-project-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+  filter: brightness(.43);
+  z-index: -1;
+  pointer-events: none;
+}
+html body.blog-directory .blog-project-lead h1 { color: var(--gold-text) !important; text-wrap: balance; }
+html body.blog-directory .blog-project-lead h1 + p { color: #fff !important; text-wrap: balance; }
+@media (max-width: 767.98px) {
+  html body.blog-directory .blog-lead.blog-project-lead {
+    min-height: clamp(18rem, 58svh, 28rem);
+  }
+  html body.blog-directory .blog-project-lead > .blog-project-cover img {
+    object-position: center 61%;
+  }
+}
