@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (smallScreen.matches) {
                 scrolling = true;
                 clearTimeout(idleTimer);
-                idleTimer = setTimeout(() => { scrolling = false; queue(); }, 720);
+                idleTimer = setTimeout(() => { scrolling = false; queue(); }, matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)').matches && document.body.matches('.homepage, .project-page.project-appearance') ? 240 : 720);
             }
             queue();
         };
