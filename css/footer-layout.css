@@ -104,3 +104,17 @@ body #footer.site-footer-v2 a:is(:hover,:focus-visible,:active) {
 body.project-appearance .site-footer.site-footer-v2 {
     background:var(--bg-page);
 }
+
+/* Mobile footer: tighter, matching row rhythm in both columns. */
+@media (max-width:767.98px) {
+  body .site-footer.site-footer-v2 {padding-block:16px max(12px,env(safe-area-inset-bottom,0px))}
+  .site-footer-v2 .foot-group {padding-block:2px 0}
+  .site-footer-v2 .foot-group h2 {margin-block-end:4px;line-height:1.24}
+  .site-footer-v2 .foot-links {gap:1px}
+  body .site-footer.site-footer-v2 a.foot-link {min-height:30px;line-height:1.24}
+  .site-footer-v2 .foot-pages {margin-block-start:5px}
+  .site-footer-v2 .foot-disclosure {margin-block-start:5px}
+  .site-footer-v2 .foot-disclosure p {line-height:1.3}
+  .site-footer-v2 .foot-disclosure .foot-pledges {margin-block-end:3px}
+  .site-footer-v2 .foot-copyright {margin-block-start:5px;line-height:1.3}
+}
