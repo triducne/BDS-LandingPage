@@ -267,10 +267,15 @@ body.homepage #about .about-card-brief{display:none}
 </style>
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
 <style id="home-touch-scroll">
-/* Keep horizontal snapping, but don't swallow a vertical gesture starting on a card. */
+/* Native scrolling and pinch zoom stay enabled; ignore double-tap zoom. */
 @media (max-width: 991.98px), (pointer: coarse) {
-    body.homepage :is(#projects,#news) :is(.project-carousel-track,.news-carousel-track) {
-        touch-action: auto;
+    body.homepage,
+    body.homepage :is(a,button,input,select,textarea,.project-carousel-track,.news-carousel-track) {
+        touch-action: manipulation;
+    }
+    /* iOS Safari may enlarge the page when focusing a field with tiny text. */
+    body.homepage :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="button"],[type="submit"],[type="reset"]),select,textarea) {
+        font-size: 16px !important;
     }
 }
 </style>
