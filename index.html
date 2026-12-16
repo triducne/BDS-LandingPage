@@ -377,6 +377,14 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
     body.homepage nav.site-info-navbar .home-nav-search {order:3}
 }
 </style>
+<style id="home-card-centering">
+@media (max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
+  body.homepage :is(#projects,#news) .project-card-slide .card-body,
+  body.homepage :is(#projects,#news) .project-card-slide .card-body > :is(h5,.project-description) {
+    text-align:center;
+  }
+}
+</style>
 </head>
 
 <body class="homepage">
