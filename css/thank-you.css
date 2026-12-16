@@ -1,5 +1,5 @@
 .thank-you-page {
-  --thanks-canvas: #0c0b0a;
+  --thanks-canvas: var(--bg-page);
   --thanks-ink: #f7f2e9;
   --thanks-muted: #cec4b4;
   --thanks-gold: #f4d287;
@@ -15,8 +15,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  border-bottom: 1px solid #302719;
-  background: #0a0908;
+  border-bottom: 1px solid var(--border-navy);
+  background: var(--bg-page);
   padding: max(.65rem, env(safe-area-inset-top)) 1rem .65rem;
 }
 .thank-you-page .thanks-brand { display: inline-flex; align-items: center; min-height: 48px; }
@@ -26,7 +26,7 @@
   display: grid;
   align-items: center;
   padding: clamp(1.3rem, 4vw, 3.75rem) max(1rem, env(safe-area-inset-right)) clamp(1.8rem, 5vw, 4.75rem) max(1rem, env(safe-area-inset-left));
-  background: radial-gradient(ellipse at 50% 0%, #342613 0%, #18130d 38%, var(--thanks-canvas) 74%);
+  background: radial-gradient(ellipse at 50% 0%, var(--bg-subtle) 0%, var(--bg-surface) 38%, var(--thanks-canvas) 74%);
 }
 .thank-you-page .thanks-card {
   width: min(100%, 630px);
@@ -36,8 +36,8 @@
   text-align: center;
   border: 1px solid var(--thanks-line);
   border-radius: clamp(1.25rem, 4vw, 2rem);
-  background: radial-gradient(ellipse at 50% -5%, #49311b 0%, #281d12 26%, #161310 58%, #100e0c 100%);
-  box-shadow: 0 28px 72px #0008, inset 0 1px 0 #ffda8822;
+  background: radial-gradient(ellipse at 50% -5%, #49311b 0%, var(--bg-surface) 26%, var(--bg-page) 58%, var(--bg-page) 100%);
+  box-shadow: 0 28px 72px color-mix(in srgb, var(--bg-header) 53.3%, transparent), inset 0 1px 0 #ffda8822;
   overflow-wrap: anywhere;
 }
 .thank-you-page .thanks-check {
@@ -48,9 +48,9 @@
   margin: 0 auto .85rem;
   border-radius: 50%;
   border: 1px solid #a2783c;
-  background: linear-gradient(155deg, #6a4a23, #312213 68%);
+  background: linear-gradient(155deg, #6a4a23, var(--bg-subtle) 68%);
   color: #ffe4a5;
-  box-shadow: 0 0 0 .4rem #e1a94912, 0 10px 32px #10090066;
+  box-shadow: 0 0 0 .4rem #e1a94912, 0 10px 32px color-mix(in srgb, var(--bg-header) 40%, transparent);
 }
 .thank-you-page .thanks-status {
   display: inline-flex;
@@ -118,14 +118,14 @@
 .thank-you-page .thanks-button svg { flex: none; }
 .thank-you-page .thanks-button-primary,
 .thank-you-page .thanks-button-primary:hover {
-  color: #221507;
+  color: var(--text-on-gold);
   background: linear-gradient(125deg, #f7d891, #d6a94f);
   border-color: #f0ca79;
 }
 .thank-you-page .thanks-button-primary:hover { background: #fadf9d; }
 .thank-you-page .thanks-button-secondary,
-.thank-you-page .thanks-button-secondary:hover { color: #f2d79a; border-color: #6b512e; background: #0e0c0a70; }
-.thank-you-page .thanks-button-secondary:hover { background: #302215; }
+.thank-you-page .thanks-button-secondary:hover { color: #f2d79a; border-color: #6b512e; background: color-mix(in srgb, var(--bg-page) 43.9%, transparent); }
+.thank-you-page .thanks-button-secondary:hover { background: var(--bg-subtle); }
 .thank-you-page .thanks-contact { color: var(--thanks-muted); font-size: .82rem; line-height: 1.55; margin: 1.25rem 0 0; }
 .thank-you-page .thanks-contact a { color: #f4d287; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
 .thank-you-page .thanks-brand:focus-visible,

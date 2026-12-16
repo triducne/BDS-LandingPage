@@ -1,5 +1,5 @@
 /* Shared evidence panels, plus spacing for the shared header on Bio. */
-.project-context-box{max-width:min(960px,calc(100% - 28px));margin:14px auto;padding:clamp(13px,3vw,22px);border:1px solid #58452c;border-radius:14px;background:#16130f;color:#f5f0e7;line-height:1.6}
+.project-context-box{max-width:min(960px,calc(100% - 28px));margin:14px auto;padding:clamp(13px,3vw,22px);border:1px solid #58452c;border-radius:14px;background:var(--bg-page);color:#f5f0e7;line-height:1.6}
 .project-context-box h2,.project-context-box h3{font-size:clamp(1.05rem,2.5vw,1.38rem);text-transform:none;color:#f5d68e;margin:0 0 .45rem}
 .project-context-box p,.project-context-box ul{margin:.35rem 0}.project-context-box ul{padding-inline-start:1.3rem}.project-context-box a{overflow-wrap:anywhere;text-underline-offset:3px}
 body.bio-unified{padding-top:84px;grid-template-columns:minmax(0,1fr)}

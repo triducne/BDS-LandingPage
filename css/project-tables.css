@@ -1,10 +1,10 @@
 /* Shared table colors for the project detail templates. No layout changes to accordions or tabs. */
 body.project-page {
-    --project-table-surface:#101010;
-    --project-table-row:#141414;
-    --project-table-heading:#1c1914;
+    --project-table-surface:var(--bg-surface);
+    --project-table-row:var(--bg-surface);
+    --project-table-heading:var(--bg-surface);
     --project-table-border:#655436;
-    --project-table-rule:#3b3225;
+    --project-table-rule:var(--border-navy);
     --project-table-paper:#f5f0e7;
     --project-table-muted:#d8cebd;
     --project-table-gold:#f5d68e;
@@ -13,7 +13,7 @@ body.project-page .project-data-card {
     background:var(--project-table-surface)!important;
     border:1px solid var(--project-table-border)!important;
     color:var(--project-table-paper)!important;
-    box-shadow:0 12px 30px #0005!important;
+    box-shadow:0 12px 30px color-mix(in srgb, var(--bg-header) 33.3%, transparent)!important;
 }
 body.project-page .project-data-card .project-data-table {
     --bs-table-bg:var(--project-table-row);
@@ -45,7 +45,7 @@ body.project-page .project-data-card .project-data-table tbody tr:last-child > *
 body.project-page .project-data-card > p {color:var(--project-table-muted)}
 /* One continuous surface for related-content accordions, including project links. */
 body:is(.project-page,.news-article) .featured-projects-card {
-    background:linear-gradient(180deg,#211c11,#171614);
+    background:linear-gradient(180deg,var(--bg-surface),var(--bg-surface));
     border-color:#534629;
 }
 body:is(.project-page,.news-article) .featured-projects-card > .featured-projects-summary {
@@ -59,7 +59,7 @@ body:is(.project-page,.news-article) .featured-projects-card > .featured-project
 body:is(.project-page,.news-article) .featured-projects-card .featured-projects-item,
 body:is(.project-page,.news-article) .featured-projects-card .featured-projects-item:is(:hover,:focus-visible,:active) {
     background:none;
-    border-color:#3b3225;
+    border-color:var(--border-navy);
     transform:none;
     box-shadow:none;
 }
@@ -73,7 +73,7 @@ body.project-page :is(#price .info-box, #payment .info-box#price, #payment .paym
     background:var(--project-table-surface)!important;
     border-color:var(--project-table-border)!important;
     color:var(--project-table-paper)!important;
-    box-shadow:0 12px 30px #0005!important;
+    box-shadow:0 12px 30px color-mix(in srgb, var(--bg-header) 33.3%, transparent)!important;
 }
 body.project-page #payment :is(.payment-tabs, .pay-panel ul li) {
     background:var(--project-table-row)!important;

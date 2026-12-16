@@ -90,6 +90,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         const footer = document.querySelector('.site-footer');
         const homeContact = document.querySelector('#home-opening [data-wide="home-bio-contacts"], .hero.home-bio .home-bio-contacts');
         const searchPanels = Array.from(document.querySelectorAll('.project-search-results, .section-search-panel'));
+        const protectedActions = Array.from(document.querySelectorAll('.section-search-toggle, .home-project-search, #form button[type="submit"]'));
+        const overlapsAction = () => {
+            const fixed = floatingActions.getBoundingClientRect();
+            return protectedActions.some((action) => {
+                if (!isOnScreen(action)) return false;
+                const target = action.getBoundingClientRect();
+                return target.right + 8 > fixed.left && target.left - 8 < fixed.right
+                    && target.bottom + 10 > fixed.top && target.top - 10 < fixed.bottom;
+            });
+        };
         const visual = window.visualViewport;
         let scrolling = false;
         let idleTimer = 0;
@@ -107,7 +117,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const editing = focused?.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]');
             // A keyboard user already on a contact link can finish using it.
             const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
-                || searchPanels.some(isOnScreen) || (smallScreen.matches && (scrolling || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)))));
+                || searchPanels.some(isOnScreen) || (smallScreen.matches && (scrolling || overlapsAction() || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)))));
             if (lastHidden === hidden) return;
             lastHidden = hidden;
             floatingActions.classList.toggle('is-hidden', hidden);

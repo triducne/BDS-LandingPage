@@ -1,7 +1,7 @@
 /* Trí Đức Realty: shared opening header and mobile navigation. */
 :where(nav.navbar.navbar-expand-lg,.watch-site-header){--site-menu-gold:#f3d38a;--site-menu-text:#f4efe3}
 body nav.navbar.navbar-expand-lg.fixed-top,body .watch-site-header{
-  background:#080808!important;border-bottom:1px solid rgba(242,207,139,.17);
+  background:var(--bg-page)!important;border-bottom:1px solid rgba(242,207,139,.17);
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important
 }
 body nav.navbar.navbar-expand-lg .navbar-brand,body .watch-site-header .watch-brand{
@@ -19,10 +19,10 @@ body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header
     display:grid;place-items:center;flex:0 0 46px;width:46px!important;height:46px!important;
     min-width:46px!important;min-height:46px!important;padding:0!important;
     color:var(--site-menu-gold);border:1px solid #b996526b!important;border-radius:12px;
-    background:linear-gradient(155deg,#262016,#12100e)!important;box-shadow:inset 0 1px 0 #f7dfaa15
+    background:linear-gradient(155deg,var(--bg-surface),var(--bg-page))!important;box-shadow:inset 0 1px 0 #f7dfaa15
   }
   body nav.navbar.navbar-expand-lg button.navbar-toggler[aria-expanded="true"],body .watch-site-header button.watch-menu-toggle[aria-expanded="true"]{
-    border-color:#e0bb6c!important;background:linear-gradient(155deg,#362b19,#19140e)!important
+    border-color:#e0bb6c!important;background:linear-gradient(155deg,var(--bg-subtle),var(--bg-surface))!important
   }
   body nav.navbar.navbar-expand-lg .navbar-toggler-icon,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon{
     display:block;position:relative;width:26px!important;height:26px!important;
@@ -44,7 +44,7 @@ body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header
   body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav,body .watch-site-header .watch-primary-nav{
     display:grid;width:100%;max-height:72vh;max-height:72svh;overflow:auto;overscroll-behavior:contain;
     grid-template-columns:minmax(0,1fr);gap:1px;padding:6px;margin:6px 0 4px!important;
-    border:1px solid #58452c;border-radius:15px;background:linear-gradient(160deg,#1c1812 0%,#100e0c 65%);box-shadow:0 15px 30px #000a
+    border:1px solid #58452c;border-radius:15px;background:linear-gradient(160deg,var(--bg-surface) 0%,var(--bg-page) 65%);box-shadow:0 15px 30px color-mix(in srgb, var(--bg-header) 66.7%, transparent)
   }
   body .watch-site-header .watch-primary-nav{display:none;position:absolute;z-index:6;inset:100% 10px auto;width:auto;text-align:left}
   body .watch-site-header .watch-primary-nav[data-open]{display:grid}
@@ -58,7 +58,7 @@ body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header
   body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link strong{font-weight:inherit!important}
   body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link:hover,body .watch-site-header .watch-primary-nav > a:hover{background:#f2cf8b17!important}
   body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link:is([href$="#form"],[href$="#contact"],[href$="#lien-he"]),body .watch-site-header .watch-primary-nav > a.watch-register{
-    justify-content:center;margin-block:4px 2px!important;border:1px solid #f2d995;background:#eacc82!important;color:#201809!important
+    justify-content:center;margin-block:4px 2px!important;border:1px solid #f2d995;background:#eacc82!important;color:var(--text-on-gold)!important
   }
   body .watch-site-header .watch-header-row{min-height:62px;padding:8px 14px}
 }
@@ -91,7 +91,7 @@ body a:is(:any-link,[x-apple-data-detectors]):is(:hover,:active,:focus-visible):
   .watch-brand,.watch-register,.policy-jump,.policy-toc a,.site-footer-v2 a,
   .bio-card .brand,.bio-card .link,.bio-card .project,.bio-card .quick-nav a
 )) {color:var(--site-link-gold)!important}
-body.site-redirect {background:#0c0b0a;color:var(--site-link-paper);font:1rem/1.6 system-ui,sans-serif;padding:1rem}
+body.site-redirect {background:var(--bg-page);color:var(--site-link-paper);font:1rem/1.6 system-ui,sans-serif;padding:1rem}
 
 /* Alignment system: reading flows start, compact landmarks center, numbers end.
    Scope to content components so navigation, motion and page layout keep their own rules. */

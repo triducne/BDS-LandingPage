@@ -21,7 +21,7 @@
     padding: clamp(1.1rem, 3vw, 2rem);
     border: 1px solid rgba(212, 175, 55, .2);
     border-radius: 18px;
-    background: #0b0b0b;
+    background: var(--bg-page);
     color: var(--page-text);
     font-size: 1rem;
     line-height: 1.7;
@@ -178,7 +178,7 @@ body.site-info-page.about-personal #quang-cao {scroll-margin-top:84px}
     body.site-info-page .site-info-opening > .hero-text {
         position:relative; z-index:2; box-sizing:border-box; width:100%; max-width:460px;
         min-width:0; margin:0 auto!important; padding:clamp(12px,4vw,20px)!important;
-        display:grid; justify-items:center; gap:8px; color:#f5ede0; background:#100e0df2;
+        display:grid; justify-items:center; gap:8px; color:#f5ede0; background:color-mix(in srgb, var(--bg-page) 94.9%, transparent);
         border:1px solid #8a703d; border-radius:20px; overflow-wrap:anywhere; transform:none!important;
     }
     body.site-info-page .site-info-opening #page-title {
@@ -199,9 +199,9 @@ body.site-info-page.about-personal #quang-cao {scroll-margin-top:84px}
 
 /* Shared card finish for the pages below the website footer. */
 body.site-info-page :is(.site-info-panel,.site-info-toc) {
-    background:linear-gradient(155deg,#19140f 0%,#100e0c 53%,#0b0b0b 100%);
+    background:linear-gradient(155deg,var(--bg-surface) 0%,var(--bg-page) 53%,var(--bg-page) 100%);
     border-color:#a5814859;
-    box-shadow:0 10px 28px #0003;
+    box-shadow:0 10px 28px color-mix(in srgb, var(--bg-header) 20%, transparent);
 }
 body.site-info-page .site-info-panel {border-inline-start-color:#bb9850}
 body.site-info-page .site-info-toc strong {color:#f0ce7b}
@@ -224,7 +224,7 @@ body.site-info-page .contact-card {
 }
 .site-info-page .contact-icon {
     display:grid; place-items:center; width:2.5rem; aspect-ratio:1; border-radius:50%;
-    border:1px solid #a5814880; background:#251b10; color:#f0ce7b;
+    border:1px solid #a5814880; background:var(--bg-surface); color:#f0ce7b;
 }
 .site-info-page .contact-icon i {margin:0;color:inherit}
 .site-info-page .contact-card h3 {

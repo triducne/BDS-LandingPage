@@ -51,7 +51,7 @@ content="bất động sản, The Win City, TT Genesis, Arcadia At Lavila, Vlast
 
 <meta name="author"
 content="Nguyễn Trí Đức">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0E1624">
 
 
 
@@ -68,23 +68,23 @@ content="Nguyễn Trí Đức">
 
 <!-- Critical inline CSS for above-fold content -->
 <style>
-  :root{--gold:#d4af37;--bg:#000;--page-text:#f4efe3;}
-  html,body{margin:0;padding:0;width:100%;font-family:'Poppins',sans-serif;background:#000;color:#f4efe3;overflow-x:hidden;}
-  .navbar{background:rgba(0,0,0,.96);position:fixed;top:0;width:100%;z-index:999;}
-  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background-color:#000;}
+  :root{--gold:#d4af37;--bg:var(--bg-page);--page-text:#f4efe3;}
+  html,body{margin:0;padding:0;width:100%;font-family:'Poppins',sans-serif;background:var(--bg-page);color:#f4efe3;overflow-x:hidden;}
+  .navbar{background:color-mix(in srgb, var(--bg-page) 96%, transparent);position:fixed;top:0;width:100%;z-index:999;}
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background-color:var(--bg-page);}
   img{max-width:100%;height:auto;}
 </style>
 <!-- Async stylesheet loading -->
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=20261216-deep-navy">
 <!-- Optimized Google Fonts -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@700;800&display=swap"></noscript>
 <!-- LCP image preload with responsive sizes -->
 <link rel="preload" as="image" href="/images/hero-banner.webp?v=2" media="(min-width:992px)" fetchpriority="high">
-    <link rel="stylesheet" href="/css/responsive.css?v=footer-palette-20261215a">
+    <link rel="stylesheet" href="/css/responsive.css?v=20261216-deep-navy">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&amp;family=Cormorant+Garamond:wght@700&amp;display=swap">
 <style>
@@ -95,7 +95,7 @@ body.homepage > .hero.home-bio{
   box-sizing:border-box;width:100%;min-height:100vh!important;min-height:100svh!important;
   margin:0;padding:clamp(72px,9vh,94px) 20px!important;display:flex;align-items:center;justify-content:center;isolation:isolate
 }
-body.homepage > .hero.home-bio::before{z-index:1;background:#0005!important}
+body.homepage > .hero.home-bio::before{z-index:1;background:color-mix(in srgb, var(--bg-page) 33.3%, transparent)!important}
 .home-bio .home-desktop-banner{display:block;position:absolute;inset:0;pointer-events:none}
 body.homepage > .hero.home-bio .hero-lcp{
   width:100%;height:100%;object-fit:cover;object-position:center;
@@ -105,13 +105,13 @@ body.homepage > .hero.home-bio .hero-lcp{
   position:relative;z-index:2;display:grid;gap:14px;min-width:0;width:min(100%,540px);
   padding:clamp(18px,3vh,26px) clamp(15px,4vw,28px);color:var(--bio-paper);text-align:center;
   border:1px solid #d4af37b3;border-radius:25px;
-  background:linear-gradient(150deg,#000b,#000d),url('/images/bio-background.webp') center/cover no-repeat,#11100e;
-  box-shadow:0 25px 90px #000a,0 0 22px #d4af3714;
+  background:linear-gradient(150deg,color-mix(in srgb, var(--bg-page) 73.3%, transparent),color-mix(in srgb, var(--bg-page) 86.7%, transparent)),url('/images/bio-background.webp') center/cover no-repeat,var(--bg-page);
+  box-shadow:0 25px 90px color-mix(in srgb, var(--bg-header) 66.7%, transparent),0 0 22px #d4af3714;
   font:500 .9rem/1.5 'Be Vietnam Pro',system-ui,sans-serif
 }
 .home-bio .home-bio-avatar{
   display:block;width:104px;height:104px;margin:0 auto 9px;padding:4px;border:2px solid var(--bio-bright);
-  border-radius:50%;background:#000;box-shadow:0 0 0 3px #d4af374d,0 0 14px #d4af372e
+  border-radius:50%;background:var(--bg-page);box-shadow:0 0 0 3px #d4af374d,0 0 14px #d4af372e
 }
 .home-bio .home-bio-avatar-clip{position:relative;display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden}
 .home-bio .home-bio-avatar img{position:absolute;top:-43%;left:50%;width:188%;max-width:none;height:auto;transform:translateX(-50%);animation:none;transition:none}
@@ -127,9 +127,9 @@ body.homepage .hero.home-bio a.home-bio-pill[href]{
   border:1px solid var(--pill-border);border-radius:999px;background:var(--pill-fill);color:var(--pill-text)!important;
   text-decoration:none;font-size:.79rem;font-weight:800;line-height:1.3
 }
-.home-bio .home-bio-pill--zalo{--pill-fill:linear-gradient(110deg,#d4af37,#b8882c);--pill-border:#d4af3773;--pill-text:#111}
-.home-bio .home-bio-pill--phone{--pill-fill:linear-gradient(#0005,#0005),linear-gradient(100deg,#34c759,#248a3d);--pill-border:#25a244;--pill-text:#fff}
-.home-bio .home-bio-pill-icon{display:grid;place-items:center;width:24px;height:24px;background:#0002;border-radius:50%;font-size:.9rem}
+.home-bio .home-bio-pill--zalo{--pill-fill:linear-gradient(110deg,#d4af37,#b8882c);--pill-border:#d4af3773;--pill-text:var(--bg-page)}
+.home-bio .home-bio-pill--phone{--pill-fill:linear-gradient(color-mix(in srgb, var(--bg-page) 33.3%, transparent),color-mix(in srgb, var(--bg-page) 33.3%, transparent)),linear-gradient(100deg,#34c759,#248a3d);--pill-border:#25a244;--pill-text:#fff}
+.home-bio .home-bio-pill-icon{display:grid;place-items:center;width:24px;height:24px;background:color-mix(in srgb, var(--bg-page) 13.3%, transparent);border-radius:50%;font-size:.9rem}
 .home-bio .home-bio-arrow{font-size:1.16rem;font-weight:400;line-height:1}
 .home-bio .home-bio-kicker{
   display:flex;align-items:center;gap:8px;margin:0 0 6px!important;color:var(--bio-bright);
@@ -148,7 +148,7 @@ body.homepage .hero.home-bio .home-bio-links a[href="#contact"]{color:var(--bio-
 .home-bio a:hover{filter:brightness(1.12)}
 body.homepage .hero.home-bio .home-bio-links a[href]:hover{border-color:#d4af378c}
 .home-bio a:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
-.home-bio a.home-bio-pill--zalo:focus-visible{outline-color:#111;outline-offset:-3px}
+.home-bio a.home-bio-pill--zalo:focus-visible{outline-color:var(--border-navy);outline-offset:-3px}
 body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px}
 /* Tablet menu: equal links when expanded, full-width rows when collapsed. */
 @media(min-width:992px) and (max-width:1366px){
@@ -169,7 +169,7 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
   .home-desktop-intro{display:none}
   body.homepage .navbar .navbar-logo{width:auto;max-width:145px;height:38px;object-fit:contain}
   body.homepage .navbar .navbar-toggler{min-width:44px;min-height:44px}
-  body.homepage > .hero.home-bio{padding:72px 12px 14px!important;background:#070707!important}
+  body.homepage > .hero.home-bio{padding:72px 12px 14px!important;background:var(--bg-page)!important}
   body.homepage > .hero.home-bio::before,.home-bio .home-desktop-banner{display:none!important}
   .home-bio .home-bio-card{max-width:470px}
 }
@@ -210,21 +210,21 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
         grid-template-columns:18px minmax(0,1fr);
         justify-items:start;align-items:center;align-content:center;gap:7px;
         min-height:46px;padding:7px 8px;border-radius:12px;text-align:left;
-        color:var(--tile-ink,#f4efe3)!important;background:var(--tile-bg,#201b14);
+        color:var(--tile-ink,#f4efe3)!important;background:var(--tile-bg,var(--bg-surface));
         border-color:var(--tile-border,#d4af3773);font-size:.79rem;
     }
     body.homepage .hero.home-bio .home-bio-links a[href] i{color:var(--tile-icon,#f4d06f);font-size:.94rem;text-align:center}
     body.homepage .hero.home-bio .home-bio-links a[href="#projects"]{
-        --tile-bg:linear-gradient(100deg,#fff,#e8e8e8);--tile-ink:#111;--tile-icon:#302519;--tile-border:#fff
+        --tile-bg:linear-gradient(100deg,#fff,#e8e8e8);--tile-ink:var(--bg-page);--tile-icon:var(--bg-subtle);--tile-border:#fff
     }
     body.homepage .hero.home-bio .home-bio-links a[href="#news"]{
-        --tile-bg:linear-gradient(#0004,#0004),linear-gradient(100deg,#3191ff,#1877f2);--tile-ink:#fff;--tile-icon:#fff;--tile-border:#1877f2
+        --tile-bg:linear-gradient(color-mix(in srgb, var(--bg-page) 26.7%, transparent),color-mix(in srgb, var(--bg-page) 26.7%, transparent)),linear-gradient(100deg,#3191ff,#1877f2);--tile-ink:#fff;--tile-icon:#fff;--tile-border:#1877f2
     }
     body.homepage .hero.home-bio .home-bio-links a[href="#contact"]{
-        --tile-bg:linear-gradient(100deg,#181818,#050505);--tile-ink:#f4d06f;--tile-border:#d4af37;
+        --tile-bg:linear-gradient(100deg,var(--bg-surface),var(--bg-page));--tile-ink:#f4d06f;--tile-border:#d4af37;
         color:var(--tile-ink)!important;background:var(--tile-bg);border-color:var(--tile-border)
     }
-    .home-bio .home-bio-links a[href="#projects"]:focus-visible{outline-color:#1a140d;outline-offset:-3px}
+    .home-bio .home-bio-links a[href="#projects"]:focus-visible{outline-color:var(--border-navy);outline-offset:-3px}
 }
 @media(max-width:767.98px) and (max-height:620px){
     body.homepage > .hero.home-bio{--home-mobile-top:66px;--home-mobile-bottom:max(9px,env(safe-area-inset-bottom,0px))}
@@ -234,7 +234,7 @@ body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px
     body.homepage .hero.home-bio .home-bio-links a[href],body.homepage .hero.home-bio a.home-bio-pill[href]{min-height:44px}
 }
 </style>
-<link rel="stylesheet" href="/bio/home-mobile.css?v=20261216-one-opening" media="(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)">
+<link rel="stylesheet" href="/bio/home-mobile.css?v=20261216-deep-navy" media="(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)">
 <style>
 @media(min-width:992px){
 body.homepage > .navbar #menu .nav-link,
@@ -256,16 +256,16 @@ body.homepage #about .about-card-brief{display:none}
 #leadForm :is(#home-project-picker,#project)[hidden]{display:none!important}
 #home-project-picker > summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}
 #home-project-picker > summary::-webkit-details-marker{display:none}
-#home-project-picker .project-picker-panel{padding:8px;margin-top:6px;border:1px solid #b7954d;border-radius:10px;background:#15110d;color:#f5ede0}
+#home-project-picker .project-picker-panel{padding:8px;margin-top:6px;border:1px solid #b7954d;border-radius:10px;background:var(--bg-page);color:#f5ede0}
 #home-project-query{font-size:16px!important;margin:0;min-height:44px}
 #home-project-picker .project-picker-results{display:grid;gap:4px;max-height:13rem;overflow:auto;overscroll-behavior:contain}
-#home-project-picker .project-picker-results > input{width:100%;min-height:42px;padding:.45rem .65rem;border:1px solid #ad8e5247;border-radius:7px;background:#21190f;color:#f5ede0;text-align:left;white-space:normal;cursor:pointer;font-size:15px}
+#home-project-picker .project-picker-results > input{width:100%;min-height:42px;padding:.45rem .65rem;border:1px solid #ad8e5247;border-radius:7px;background:var(--bg-surface);color:#f5ede0;text-align:left;white-space:normal;cursor:pointer;font-size:15px}
 #home-project-picker .project-picker-results > input[aria-pressed="true"]{border-color:#f0ce7b;color:#f0ce7b}
 #home-project-picker :is(summary,input):focus-visible{outline:2px solid #d4af37;outline-offset:1px}
 #home-project-picker .project-picker-status{font-size:.84rem;margin:.4rem 0 0;color:#f0ce7b}
 #home-project-picker .project-picker-status:empty{display:none}
 </style>
-<link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
+<link rel="stylesheet" href="/css/site-shell.css?v=20261216-deep-navy">
 <style id="home-touch-scroll">
 /* A single vertical page scroll on phones. Keep the card rails horizontal. */
 @media (max-width: 991.98px), (pointer: coarse) {
@@ -318,16 +318,16 @@ body.homepage #about .about-card-brief{display:none}
  body.homepage > .hero.home-bio > picture.home-desktop-banner{
   position:absolute;inset:var(--index-desktop-nav-end, 77px) 0 0;
   overflow:hidden;isolation:isolate;z-index:0;
-  background:radial-gradient(ellipse at 50% 51%,rgba(5,8,14,.68) 0%,rgba(5,8,14,.39) 43%,rgba(5,8,14,.12) 100%),url("/images/hero-banner.webp?v=2") center/cover no-repeat,#0c1018!important
+  background:radial-gradient(ellipse at 50% 51%,color-mix(in srgb, var(--bg-page) 68%, transparent) 0%,color-mix(in srgb, var(--bg-page) 39%, transparent) 43%,color-mix(in srgb, var(--bg-page) 12%, transparent) 100%),url("/images/hero-banner.webp?v=2") center/cover no-repeat,var(--bg-surface)!important
  }
  body.homepage > .hero.home-bio::before{content:none!important}
  body.homepage > .hero.home-bio > picture.home-desktop-banner img.hero-lcp{visibility:hidden!important}
  body.homepage > .hero.home-bio .home-bio-card{
   background:transparent!important;border-color:transparent!important;box-shadow:none!important;
-  text-shadow:0 2px 12px #000c
+  text-shadow:0 2px 12px color-mix(in srgb, var(--bg-header) 80%, transparent)
  }
  body.homepage > .hero.home-bio .home-bio-card .home-bio-pill{text-shadow:none}
- body.homepage > .hero.home-bio .home-bio-links{border-color:transparent;background:#080a0f33}
+ body.homepage > .hero.home-bio .home-bio-links{border-color:transparent;background:color-mix(in srgb, var(--bg-page) 20%, transparent)}
 }
 </style>
 <link rel="canonical" href="https://triducrealty.com/">
@@ -361,13 +361,13 @@ body.homepage #projects .home-project-search-icon {
     color:#d4af37;pointer-events:none;
 }
 body.homepage #projects .home-project-search input {
-    padding-inline-start:40px;font-size:1rem;border-color:#63543a;background:#13110e;
+    padding-inline-start:40px;font-size:1rem;border-color:#63543a;background:var(--bg-page);
 }
 body.homepage #projects .home-project-search input:placeholder-shown + button {display:none}
 body.homepage nav.site-info-navbar .home-nav-search {
     display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
     padding:0;margin-inline-start:8px;border:1px solid #5a4b31;border-radius:9px;
-    color:#d4af37;background:#11100c;line-height:1;cursor:pointer;
+    color:#d4af37;background:var(--bg-page);line-height:1;cursor:pointer;
 }
 body.homepage nav.site-info-navbar .home-nav-search:hover {color:#ffe3a0;border-color:#aa8c57}
 body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px solid #ffe3a0;outline-offset:2px}
@@ -420,6 +420,7 @@ body.homepage #home-main :is(#projects,#news) .home-card-counter[hidden] { displ
 body.homepage #home-main .project-carousel .home-card-counter { margin-top:.5rem; }
 body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(--gold);font-weight:700; }
 </style>
+<link rel="stylesheet" href="/css/brand-navy.css?v=20261216-deep-navy">
 </head>
 
 <body class="homepage">
@@ -956,7 +957,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
     <div class="card project">
       <div class="project-img-container">
         <img loading="lazy" decoding="async" src="/images/news/nguyen-huu-tho-mat-cat.webp" alt="" aria-hidden="true" class="project-img-blur" width="1325" height="744">
-        <img loading="lazy" decoding="async" src="/images/news/nguyen-huu-tho-mat-cat.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="1325" height="744">
+        <img loading="lazy" decoding="async" src="/images/news/nguyen-huu-tho-mat-cat.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="1325" height="744">
       </div>
       <div class="card-body"><h3 class="home-card-heading">Nguyễn Hữu Thọ mở rộng</h3><p class="project-description">Đoạn nào dự kiến khởi công ngày 31/12?</p></div>
     </div>
@@ -977,7 +978,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
   <a href="/ha-tang/dai-hoc-y-duoc-tiep-nhan-co-so-nha-be.html" class="text-decoration-none text-white"><div class="card project">
     <div class="project-img-container">
       <img loading="lazy" decoding="async" src="/images/news/y-duoc-nha-be-ban-giao.webp" alt="" aria-hidden="true" class="project-img-blur" width="1280" height="751">
-      <img loading="lazy" decoding="async" src="/images/news/y-duoc-nha-be-ban-giao.webp" alt="Lễ bàn giao cơ sở nhà, đất tại 306/4 Nguyễn Bình cho Đại học Y Dược TP.HCM" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="1280" height="751">
+      <img loading="lazy" decoding="async" src="/images/news/y-duoc-nha-be-ban-giao.webp" alt="Lễ bàn giao cơ sở nhà, đất tại 306/4 Nguyễn Bình cho Đại học Y Dược TP.HCM" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="1280" height="751">
     </div>
     <div class="card-body"><h3 class="home-card-heading">Đại học Y Dược tại Nhà Bè</h3><span class="small text-secondary">Ảnh lễ bàn giao</span><p class="project-description">Đã bàn giao cơ sở gần 10.000 m² trên đường Nguyễn Bình. Khi nào có thể đến khám?</p></div>
   </div></a>
@@ -987,7 +988,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
   <a href="/ha-tang/dai-hoc-sai-gon-co-so-nha-be.html" class="text-decoration-none text-white"><div class="card project">
     <div class="project-img-container">
       <img loading="lazy" decoding="async" src="/images/news/dai-hoc-sai-gon-co-so-hien-huu.webp" alt="" aria-hidden="true" class="project-img-blur" width="1080" height="608">
-      <img loading="lazy" decoding="async" src="/images/news/dai-hoc-sai-gon-co-so-hien-huu.webp" alt="Cơ sở hiện hữu của Trường Đại học Sài Gòn, không phải cơ sở Nhà Bè" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="1080" height="608">
+      <img loading="lazy" decoding="async" src="/images/news/dai-hoc-sai-gon-co-so-hien-huu.webp" alt="Cơ sở hiện hữu của Trường Đại học Sài Gòn, không phải cơ sở Nhà Bè" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="1080" height="608">
     </div>
     <div class="card-body"><h3 class="home-card-heading">Đại học Sài Gòn tại Nhà Bè</h3><span class="small text-secondary">Cơ sở hiện hữu · không phải Nhà Bè</span><p class="project-description">TP.HCM điều chuyển cơ sở hơn 4,6 ha. Sinh viên đã có lịch học tại Nhà Bè chưa?</p></div>
   </div></a>
@@ -1024,7 +1025,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
     <div class="card project">
       <div class="project-img-container">
         <img loading="lazy" decoding="async" src="/images/news/south-infrastructure-aerial.webp" alt="" aria-hidden="true" class="project-img-blur" width="1000" height="563">
-        <img loading="lazy" decoding="async" src="/images/news/south-infrastructure-aerial.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:#15211e" width="1000" height="563">
+        <img loading="lazy" decoding="async" src="/images/news/south-infrastructure-aerial.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="1000" height="563">
       </div>
       <div class="card-body"><h3 class="home-card-heading">Hạ tầng và thị trường khu Nam</h3><p class="project-description">Công trình nào dùng được ngay, công trình nào còn phải chờ?</p></div>
     </div>
@@ -1036,7 +1037,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
     <div class="card project">
       <div class="project-img-container">
         <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" aria-hidden="true" class="project-img-blur" width="588" height="393">
-        <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:#171d20" width="588" height="393">
+        <img loading="lazy" decoding="async" src="/images/news/ben-thanh-can-gio-phoi-canh.webp" alt="" class="project-img-main" style="object-fit:contain!important;background:var(--bg-surface)" width="588" height="393">
       </div>
       <div class="card-body"><h3 class="home-card-heading">Đường sắt Bến Thành – Cần Giờ</h3><p class="project-description">Công trường tháng 12 đang làm gì?</p></div>
     </div>
@@ -1219,7 +1220,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- FOOTER -->
 
-<link rel="stylesheet" href="/css/footer-layout.css?v=16-line-spacing">
+<link rel="stylesheet" href="/css/footer-layout.css?v=20261216-deep-navy">
 <footer class="site-footer site-footer-v2" id="footer" aria-label="Chân trang Trí Đức Realty">
     <div class="foot-wrap">
         <div class="foot-grid">
@@ -1256,7 +1257,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-home-card-counter" defer></script>
+<script src="/js/main.js?v=20261216-deep-navy" defer></script>
 <script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->

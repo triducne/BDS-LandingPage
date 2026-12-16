@@ -780,7 +780,7 @@ body.homepage .navbar,
 body.project-page .navbar,
 body.news-article .navbar,
 body.privacy-policy-page .navbar {
-    background: linear-gradient(180deg, rgba(0, 0, 0, .98), rgba(0, 0, 0, .9));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 98%, transparent), color-mix(in srgb, var(--bg-page) 90%, transparent));
     border-bottom: 0;
 }
 
@@ -808,7 +808,7 @@ body #leadForm select#project.form-select {
     padding: .65rem 1rem !important;
     border: 1px solid #665431 !important;
     border-radius: 12px;
-    background: #101010 !important;
+    background: var(--bg-page) !important;
     color: #f4efe3 !important;
     box-shadow: none !important;
     font-weight: 600;
@@ -826,7 +826,7 @@ body #leadForm select#project.form-select:has(> option[value=""]:checked) {
 }
 
 body #leadForm select#project.form-select option {
-    background: #101010;
+    background: var(--bg-page);
     color: #f4efe3;
     text-transform: none;
 }
@@ -844,9 +844,9 @@ body #leadForm select#project.form-select option {
         overflow-y: auto;
         border: 1px solid #665431;
         border-radius: 12px;
-        background: #101010;
+        background: var(--bg-page);
         color: #f4efe3;
-        box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .5);
+        box-shadow: 0 .8rem 2rem color-mix(in srgb, var(--bg-header) 50%, transparent);
     }
 
     body #leadForm select#project.form-select::picker-icon {
@@ -871,12 +871,12 @@ body #leadForm select#project.form-select option {
 
     body #leadForm select#project.form-select option:hover,
     body #leadForm select#project.form-select option:focus {
-        background: #211c13;
+        background: var(--bg-surface);
         color: #fff;
     }
 
     body #leadForm select#project.form-select option:checked {
-        background: #332917;
+        background: var(--bg-subtle);
         color: #f4d78b;
         font-weight: 700;
     }
@@ -961,7 +961,7 @@ body #leadForm select#project.form-select option {
         padding-inline: .65rem;
         border-color: #d4af37;
         background: #d4af37;
-        color: #111;
+        color: var(--text-on-gold);
         font-size: .8rem;
         white-space: nowrap;
     }
@@ -970,7 +970,7 @@ body #leadForm select#project.form-select option {
     .section-search-header .section-search-toggle[aria-expanded="true"] {
         border-color: #f0d68a;
         background: #f0d68a;
-        color: #111;
+        color: var(--text-on-gold);
     }
 
     .homepage .section-search-panel {

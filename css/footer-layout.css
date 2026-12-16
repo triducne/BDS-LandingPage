@@ -8,7 +8,7 @@
     min-width:0;
     margin:0;
     border:0;
-    background:#080808;
+    background:var(--bg-page);
     color:var(--foot-paper);
     text-align:left;
     padding:clamp(20px,4vw,38px) max(12px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
@@ -102,5 +102,5 @@ body #footer.site-footer-v2 a:is(:hover,:focus-visible,:active) {
 
 /* A warm charcoal footer separates project pages from their flat black content. */
 body.project-appearance .site-footer.site-footer-v2 {
-    background:#13110e;
+    background:var(--bg-page);
 }

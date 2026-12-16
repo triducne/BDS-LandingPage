@@ -1,6 +1,6 @@
 /* Editorial articles only; project pages and editorial directories keep their own design. */
 body:is(.blog-article, .news-article) {
-    --editorial-panel: #000;
+    --editorial-panel: var(--bg-surface);
     background: var(--editorial-panel) !important;
     --editorial-copy: #fff6e7;
     --editorial-gold: #f4d06f;
@@ -65,7 +65,7 @@ body:is(.blog-article, .news-article) .hero.project-hero :is(.hero-copy, .hero-t
     position: absolute;
     z-index: -1;
     inset: -1.2rem -.75rem;
-    background: radial-gradient(ellipse at center, #000b 0%, #0005 49%, transparent 75%);
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--bg-page) 73.3%, transparent) 0%, color-mix(in srgb, var(--bg-page) 33.3%, transparent) 49%, transparent 75%);
     pointer-events: none;
 }
 body:is(.blog-article, .news-article) .hero.project-hero :is(h1, #blog-title) {

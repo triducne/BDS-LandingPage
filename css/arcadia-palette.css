@@ -1,11 +1,11 @@
 /* Arcadia only. Keep the hero, media, geometry and shared price/related panels intact. */
 body.project-page.arcadia {
-    --arcadia-canvas: #080808;
-    --arcadia-section: #080808;
-    --arcadia-panel: #080808;
-    --arcadia-field: #080808;
+    --arcadia-canvas: var(--bg-page);
+    --arcadia-section: var(--bg-page);
+    --arcadia-panel: var(--bg-surface);
+    --arcadia-field: var(--bg-subtle);
     --arcadia-rule: #5a4b31;
-    --arcadia-divider: #423e36;
+    --arcadia-divider: var(--border-navy);
     --arcadia-frame-radius: 14px;
     --gold: #d4af37;
     --gold-dark: #b8882c;

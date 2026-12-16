@@ -2,17 +2,17 @@
     --gold:#d4af37;
     --gold-dark:#b8882c;
     --gold-soft:rgba(212,175,55,.18);
-    --dark:#070707;
-    --dark-soft:#101010;
-    --light:#191919;
+    --dark:var(--bg-page);
+    --dark-soft:var(--bg-page);
+    --light:var(--bg-surface);
     --muted:#d6cbbb;
     --page-text:#f4efe3;
     --accent:#ffffff;
-    --bg:#050505;
-    --section-bg:rgba(15,15,15,.92);
-    --frame-bg:#111111;
+    --bg:var(--bg-page);
+    --section-bg:color-mix(in srgb, var(--bg-page) 92%, transparent);
+    --frame-bg:var(--bg-page);
     --image-filter:saturate(1.18) contrast(1.15) brightness(1.08);
-    --card:#121212;
+    --card:var(--bg-surface);
 }
 
 h1,
@@ -32,11 +32,11 @@ h6 {
     --muted: rgba(255,255,255,.78);
     --page-text: #f4efe3;
     --accent: #ffffff;
-    --bg: #060606;
-    --section-bg: rgba(15,15,15,.94);
-    --frame-bg: #111111;
+    --bg: var(--bg-page);
+    --section-bg: color-mix(in srgb, var(--bg-page) 94%, transparent);
+    --frame-bg: var(--bg-page);
     --image-filter: saturate(1.18) contrast(1.15) brightness(1.08);
-    background: radial-gradient(circle at top, rgba(212,175,55,.05), transparent 24%), #070707;
+    background: radial-gradient(circle at top, rgba(212,175,55,.05), transparent 24%), var(--bg-page);
     color: var(--page-text);
 }
 
@@ -84,7 +84,7 @@ h6 {
 }
 
 .project-page .contact-form .btn-gold {
-    color: #111 !important;
+    color: var(--text-on-gold) !important;
 }
 
 .project-page .title,
@@ -118,8 +118,8 @@ h6 {
     padding: 1.8rem 0;
     border: 1px solid rgba(255,255,255,.05);
     border-radius: 1rem;
-    background: rgba(0,0,0,.82);
-    box-shadow: 0 24px 50px rgba(0,0,0,.35);
+    background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+    box-shadow: 0 24px 50px color-mix(in srgb, var(--bg-header) 35%, transparent);
     margin: 2.5rem 0 0;
     max-width: none;
     width: 100%;
@@ -182,14 +182,14 @@ h6 {
 .project-page .btn-primary,
 .project-page .btn-gold{
     background: var(--gold) !important;
-    color: #111 !important;
+    color: var(--text-on-gold) !important;
     box-shadow: 0 18px 50px rgba(212,175,55,.22);
     padding: 12px 26px !important;
     font-size: 0.95rem !important;
 }
 
 .project-page .btn-secondary{
-    background: rgba(0,0,0,.70);
+    background: color-mix(in srgb, var(--bg-page) 70%, transparent);
     color: #fff !important;
     border: 1px solid rgba(255,255,255,.16);
 }
@@ -228,24 +228,24 @@ h6 {
 }
 
 .project-page .section.bg-light{
-    background: rgba(0,0,0,.72);
+    background: color-mix(in srgb, var(--bg-page) 72%, transparent);
     border: 1px solid rgba(255,255,255,.05);
     background-clip: border-box;
 }
 
 .project-page .section.bg-secondary{
-    background: rgba(0,0,0,.85);
+    background: color-mix(in srgb, var(--bg-page) 85%, transparent);
     border: 1px solid rgba(255,255,255,.06);
     background-clip: border-box;
 }
 
 .project-page .section.cta-repeat,
 .project-page .section.cta-repeat.bg-secondary {
-    background: #000 !important;
-    background-color: #000 !important;
+    background: var(--bg-page) !important;
+    background-color: var(--bg-page) !important;
     border: 1px solid rgba(255,255,255,.08) !important;
     border-radius: 42px !important;
-    box-shadow: 0 32px 120px rgba(0,0,0,.32);
+    box-shadow: 0 32px 120px color-mix(in srgb, var(--bg-header) 32%, transparent);
     padding: 48px 32px;
     max-width: 1120px;
     margin: 0 auto;
@@ -312,10 +312,10 @@ h6 {
 }
 
 .project-page .info-box{
-    background: rgba(0,0,0,.68);
+    background: color-mix(in srgb, var(--bg-page) 68%, transparent);
     border: 1px solid rgba(255,255,255,.08);
     border-radius: 28px;
-    box-shadow: 0 24px 60px rgba(0,0,0,.24);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--bg-header) 24%, transparent);
     padding: 28px;
 }
 
@@ -376,7 +376,7 @@ h6 {
     content:'';
     position:absolute;
     inset:0;
-    background: rgba(0,0,0,.25) !important;
+    background: color-mix(in srgb, var(--bg-page) 25%, transparent) !important;
     pointer-events:none;
 }
 
@@ -400,7 +400,7 @@ h6 {
     max-width:840px;
     margin-left:auto;
     margin-right:auto;
-    text-shadow:0 14px 24px rgba(0,0,0,.28);
+    text-shadow:0 14px 24px color-mix(in srgb, var(--bg-header) 28%, transparent);
 }
 
 .project-page .hero p,
@@ -435,7 +435,7 @@ body.project-page .hero .hero-label {
     text-transform:uppercase !important;
     opacity:.9 !important;
     color:var(--gold) !important;
-    text-shadow: 0 4px 24px rgba(0,0,0,.55);
+    text-shadow: 0 4px 24px color-mix(in srgb, var(--bg-header) 55%, transparent);
 }
 
 @media (max-width: 768px) {
@@ -489,8 +489,8 @@ body.project-page .hero .hero-label {
 }
 
 .project-page.sunshine-sky-city .section.bg-light{
-    background-color: #111;
-    background: linear-gradient(180deg, rgba(12,12,12,.96), rgba(24,24,24,.98));
+    background-color: var(--bg-page);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 96%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent));
     border: 1px solid rgba(212,175,55,.09);
     background-clip: border-box;
 }
@@ -555,7 +555,7 @@ body.project-page .hero .hero-label {
 }
 
 .project-page.arcadia{
-    --section-bg: rgba(18,18,18,.95);
+    --section-bg: color-mix(in srgb, var(--bg-page) 95%, transparent);
     --accent: #ffffff;
     --page-text: #ffffff;
 }
@@ -566,11 +566,11 @@ body.project-page .hero .hero-label {
 .project-page.arcadia .carousel-img-container,
 .project-page.arcadia .spec-selector,
 .project-page.arcadia .info-box{
-    background: rgba(10,10,10,.96);
+    background: color-mix(in srgb, var(--bg-page) 96%, transparent);
 }
 
 .project-page.arcadia .section.bg-light{
-    background: linear-gradient(180deg, rgba(10,10,10,.96), rgba(18,18,18,.98));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 96%, transparent), color-mix(in srgb, var(--bg-page) 98%, transparent));
     border: 1px solid rgba(212,175,55,.08);
     background-clip: border-box;
 }
@@ -578,7 +578,7 @@ body.project-page .hero .hero-label {
 .project-page.arcadia .hero-highlights,
 .project-page.arcadia .location-panel,
 .project-page.arcadia .info-box{
-    background: rgba(10,10,10,.72);
+    background: color-mix(in srgb, var(--bg-page) 72%, transparent);
     border: 1px solid rgba(212,175,55,.08);
 }
 
@@ -635,7 +635,7 @@ body.project-page .hero .hero-label {
     background:
         radial-gradient(circle at 25% 15%, rgba(255,255,255,.04), transparent 20%),
         radial-gradient(circle at 80% 10%, rgba(255,255,255,.02), transparent 14%),
-        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.42));
+        linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 18%, transparent), color-mix(in srgb, var(--bg-page) 42%, transparent));
 }
 
 body.project-page.peakgarden .hero-content,
@@ -650,8 +650,8 @@ body.project-page.peakgarden .hero-actions {
 }
 
 .project-page.thewincity .section.bg-light{
-    background-color: #111;
-    background: linear-gradient(180deg, rgba(12,12,12,.96), rgba(24,24,24,.98));
+    background-color: var(--bg-page);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 96%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent));
     border: 1px solid rgba(212,175,55,.09);
     background-clip: border-box;
 }
@@ -661,9 +661,9 @@ body.project-page.peakgarden .hero-actions {
 /* NAVBAR */
 
 .navbar{
-    background:rgba(17,17,17,.9);
+    background:color-mix(in srgb, var(--bg-page) 90%, transparent);
     backdrop-filter:blur(12px);
-    box-shadow:0 10px 35px rgba(0,0,0,.12);
+    box-shadow:0 10px 35px color-mix(in srgb, var(--bg-header) 12%, transparent);
 }
 
 .navbar-brand{
@@ -687,7 +687,7 @@ body.project-page.peakgarden .hero-actions {
 
 .hero-highlights{
     padding:36px 0 70px;
-    background:rgba(5,5,5,.72);
+    background:color-mix(in srgb, var(--bg-page) 72%, transparent);
     border-top:1px solid rgba(212,175,55,.08);
     backdrop-filter:blur(16px);
 }
@@ -857,17 +857,17 @@ body.project-page.peakgarden .hero-actions {
         max-width:300px !important;
         padding:10px 24px !important;
         font-size:0.95rem !important;
-        box-shadow:0 10px 30px rgba(0,0,0,.12) !important;
+        box-shadow:0 10px 30px color-mix(in srgb, var(--bg-header) 12%, transparent) !important;
     }
 
     .project-page .hero .btn-primary.hero-btn{
         background:var(--gold) !important;
-        color:#111 !important;
+        color:var(--text-on-gold) !important;
     }
 
     .project-page .hero .btn-secondary.hero-btn{
         background:#fff !important;
-        color:#111 !important;
+        color:var(--text-on-gold) !important;
     }
 }
 
@@ -888,7 +888,7 @@ body.project-page.peakgarden .hero-actions {
 
     .project-page .hero .btn-primary.hero-btn{
         background:var(--gold) !important;
-        color:#111 !important;
+        color:var(--text-on-gold) !important;
     }
 }
 
@@ -910,7 +910,7 @@ body.homepage .hero .hero-label {
 /* duplicate hero-quick removed */
 
     .quick-card{
-    background:rgba(0,0,0,.32);
+    background:color-mix(in srgb, var(--bg-page) 32%, transparent);
     border:1px solid rgba(212,175,55,.14);
     backdrop-filter:blur(16px);
     border-radius:16px;
@@ -921,7 +921,7 @@ body.homepage .hero .hero-label {
     justify-content:center;
     gap:10px;
     color:#f2efe9;
-    box-shadow:0 20px 45px rgba(0,0,0,.22);
+    box-shadow:0 20px 45px color-mix(in srgb, var(--bg-header) 22%, transparent);
     min-height:70px;
     text-align:center;
     transition:transform .25s ease, box-shadow .25s ease;
@@ -929,7 +929,7 @@ body.homepage .hero .hero-label {
 
 .quick-card:hover{
     transform:translateY(-4px);
-    box-shadow:0 24px 55px rgba(0,0,0,.28);
+    box-shadow:0 24px 55px color-mix(in srgb, var(--bg-header) 28%, transparent);
 }
 
 .quick-card i{
@@ -977,14 +977,14 @@ body.homepage .hero .hero-label {
     border-radius:50px;
     font-size:1.05rem;
     border:1px solid rgba(255,255,255,.18);
-    box-shadow:0 18px 40px rgba(0,0,0,.14);
+    box-shadow:0 18px 40px color-mix(in srgb, var(--bg-header) 14%, transparent);
     transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
 }
 
 .project-page .project-nav-cta .btn-secondary:hover{
     background:rgba(255,255,255,.16);
     transform:translateY(-2px);
-    box-shadow:0 22px 48px rgba(0,0,0,.18);
+    box-shadow:0 22px 48px color-mix(in srgb, var(--bg-header) 18%, transparent);
 }
 
 @media (max-width: 768px) {
@@ -1016,7 +1016,7 @@ body.homepage .hero .hero-label {
 .btn-gold{
     background:var(--gold);
     border:none;
-    color:#111;
+    color:var(--text-on-gold);
     font-weight:700;
     padding:14px 40px;
     border-radius:50px;
@@ -1080,7 +1080,7 @@ body.homepage .hero .hero-label {
 
 .spec-table{
     width:100%;
-    background:#050403;
+    background:var(--bg-page);
     border-radius:18px;
     overflow:hidden;
     border:1px solid rgba(212,175,55,.25);
@@ -1096,7 +1096,7 @@ body.homepage .hero .hero-label {
 }
 
 .spec-table thead{
-    background:#111;
+    background:var(--bg-page);
 }
 
 .spec-table th,
@@ -1167,8 +1167,8 @@ body.homepage .hero .hero-label {
     overflow:hidden;
     border-radius:28px;
     border:1px solid rgba(212,175,55,.16);
-    box-shadow:0 25px 70px rgba(0,0,0,.18);
-    background:#050403;
+    box-shadow:0 25px 70px color-mix(in srgb, var(--bg-header) 18%, transparent);
+    background:var(--bg-page);
 }
 
 .map-card iframe{
@@ -1208,8 +1208,8 @@ body.homepage .hero .hero-label {
     overflow:hidden;
     border-radius:28px;
     border:1px solid rgba(255,255,255,.05);
-    box-shadow:0 25px 70px rgba(0,0,0,.4);
-    background:#000;
+    box-shadow:0 25px 70px color-mix(in srgb, var(--bg-header) 40%, transparent);
+    background:var(--bg-page);
 }
 
 .wincity-location-media img{
@@ -1241,7 +1241,7 @@ body.homepage .hero .hero-label {
     padding:24px;
     border-radius:20px;
     border:1px solid rgba(212,175,55,.12);
-    box-shadow:0 18px 35px rgba(0,0,0,.18);
+    box-shadow:0 18px 35px color-mix(in srgb, var(--bg-header) 18%, transparent);
     min-height:260px;
     width:100%;
     display:flex;
@@ -1272,7 +1272,7 @@ body.homepage .hero .hero-label {
 .location-tab.active,
 .amenities-tab.active{
     background:var(--gold);
-    color:#111;
+    color:var(--text-on-gold);
     border-color:var(--gold);
 }
 
@@ -1335,7 +1335,7 @@ body.thewincity .spec-table td{
 }
 
 body.thewincity .spec-table{
-    background:#050403 !important;
+    background:var(--bg-page) !important;
     border:1px solid rgba(212,175,55,.28) !important;
 }
 
@@ -1358,7 +1358,7 @@ body.sunshine-sky-city .spec-table td{
 }
 
 body.sunshine-sky-city .spec-table{
-    background:#050403 !important;
+    background:var(--bg-page) !important;
     border:1px solid rgba(212,175,55,.28) !important;
 }
 
@@ -1420,7 +1420,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     padding:1rem;
     border-radius:12px;
     border:1px solid rgba(255,255,255,.03);
-    background:var(--panel, #0f0f0f);
+    background:var(--panel, var(--bg-page));
     margin-top:1rem;
     scroll-behavior:smooth;
 }
@@ -1524,8 +1524,8 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
 }
 
 .bg-light{
-    background-color: #050505;
-    background: #050505;
+    background-color: var(--bg-page);
+    background: var(--bg-page);
     background-clip: border-box;
     border: 1px solid rgba(255,255,255,.08);
 }
@@ -1547,17 +1547,17 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     align-items:center;
     gap:12px;
     padding:12px 24px;
-    background:#111;
+    background:var(--bg-page);
     color:#fff;
     border-radius:50px;
     text-decoration:none;
     font-weight:600;
-    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    box-shadow:0 10px 30px color-mix(in srgb, var(--bg-header) 15%, transparent);
 }
 
 .back-link:hover{
     background:var(--gold);
-    color:#111;
+    color:var(--text-on-gold);
     transform:translateY(-2px);
 }
 
@@ -1577,13 +1577,13 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     object-fit:cover;
     object-position:center;
     border-radius:24px;
-    box-shadow:0 18px 45px rgba(0,0,0,.12);
+    box-shadow:0 18px 45px color-mix(in srgb, var(--bg-header) 12%, transparent);
     display:block;
 }
 
 .info-box{
     /* Unified card appearance shared across site */
-    background: rgba(0,0,0,0.70);
+    background: color-mix(in srgb, var(--bg-page) 70%, transparent);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 28px;
     padding: 24px;
@@ -1605,9 +1605,9 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     display:grid;
     gap:24px;
     border-radius:34px;
-    background: rgba(0,0,0,.68);
+    background: color-mix(in srgb, var(--bg-page) 68%, transparent);
     border:1px solid rgba(255,255,255,.12);
-    box-shadow:0 28px 72px rgba(0,0,0,.26);
+    box-shadow:0 28px 72px color-mix(in srgb, var(--bg-header) 26%, transparent);
     backdrop-filter:blur(16px);
 }
 
@@ -1669,7 +1669,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     border:1px solid rgba(255,255,255,.14);
     border-radius:24px;
     background:rgba(255,255,255,.08);
-    box-shadow:0 20px 50px rgba(0,0,0,.14);
+    box-shadow:0 20px 50px color-mix(in srgb, var(--bg-header) 14%, transparent);
 }
 
 .spec-layout-scroll{
@@ -1752,7 +1752,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
 
 .spec-layout-btn.active{
     background:var(--gold);
-    color:#111;
+    color:var(--text-on-gold);
     border-color:var(--gold);
     box-shadow:0 14px 35px rgba(212,175,55,.18);
 }
@@ -1766,7 +1766,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.18);
     border-radius:30px;
-    box-shadow:0 30px 80px rgba(0,0,0,.20);
+    box-shadow:0 30px 80px color-mix(in srgb, var(--bg-header) 20%, transparent);
     min-height:170px;
     display:flex;
     flex-direction:column;
@@ -1776,7 +1776,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
 
 .spec-result-card:hover{
     transform:translateY(-1px);
-    box-shadow:0 34px 88px rgba(0,0,0,.22);
+    box-shadow:0 34px 88px color-mix(in srgb, var(--bg-header) 22%, transparent);
 }
 
 @media (max-width: 992px) {
@@ -2193,7 +2193,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     display: flex;
     gap: 18px;
     min-height: 150px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 18px 45px color-mix(in srgb, var(--bg-header) 15%, transparent);
 }
 
 .stat-card i {
@@ -2251,7 +2251,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     border-radius: 28px;
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, 0.14);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 60px color-mix(in srgb, var(--bg-header) 20%, transparent);
     background: var(--frame-bg);
 }
 
@@ -2337,11 +2337,11 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     min-height:520px;
     object-fit:cover;
     display:block;
-    box-shadow:0 35px 110px rgba(0,0,0,.28);
+    box-shadow:0 35px 110px color-mix(in srgb, var(--bg-header) 28%, transparent);
 }
 
 .carousel-inner{
-    background:#111;
+    background:var(--bg-page);
     min-height:520px;
     overflow:hidden;
     backface-visibility: hidden;
@@ -2368,7 +2368,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     align-items: center;
     justify-content: center;
     border-radius: 40px;
-    box-shadow: 0 25px 70px rgba(0,0,0,.22);
+    box-shadow: 0 25px 70px color-mix(in srgb, var(--bg-header) 22%, transparent);
     min-height: 560px;
 }
 
@@ -2534,9 +2534,9 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     top:50%;
     bottom:auto;
     border-radius:50%;
-    background:rgba(0,0,0,.55);
+    background:color-mix(in srgb, var(--bg-page) 55%, transparent);
     border:1px solid rgba(212,175,55,.25);
-    box-shadow:0 18px 38px rgba(0,0,0,.38);
+    box-shadow:0 18px 38px color-mix(in srgb, var(--bg-header) 38%, transparent);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -2548,7 +2548,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
 .carousel-control-prev:hover,
 .carousel-control-next:hover{
     transform:translateY(-50%) scale(1.05);
-    background:rgba(30,30,30,.85);
+    background:color-mix(in srgb, var(--bg-surface) 85%, transparent);
     border-color:rgba(212,175,55,.45);
 }
 
@@ -2579,7 +2579,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     bottom:24px;
     left:50%;
     transform:translateX(-50%);
-    background:rgba(3,3,3,0.62);
+    background:color-mix(in srgb, var(--bg-page) 62%, transparent);
     backdrop-filter: blur(14px);
     border-radius:20px;
     padding:16px 24px;
@@ -2614,9 +2614,9 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     height:420px;
     object-fit:contain;
     object-position:center;
-    background:#111;
+    background:var(--bg-page);
     border-radius:24px;
-    box-shadow:0 18px 45px rgba(0,0,0,.24);
+    box-shadow:0 18px 45px color-mix(in srgb, var(--bg-header) 24%, transparent);
     display:block;
     transition:transform .35s ease, box-shadow .35s ease;
 }
@@ -2626,17 +2626,17 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
     object-fit:cover;
     border-radius:28px;
     border:1px solid rgba(212,175,55,0.12);
-    box-shadow:0 18px 45px rgba(0,0,0,.24);
+    box-shadow:0 18px 45px color-mix(in srgb, var(--bg-header) 24%, transparent);
 }
 
 .plan .unified-img:hover{
     transform:translateY(-4px) scale(1.01);
-    box-shadow:0 24px 70px rgba(0,0,0,.30);
+    box-shadow:0 24px 70px color-mix(in srgb, var(--bg-header) 30%, transparent);
 }
 
 .plan img:hover{
     transform:translateY(-4px) scale(1.01);
-    box-shadow:0 24px 70px rgba(0,0,0,.30);
+    box-shadow:0 24px 70px color-mix(in srgb, var(--bg-header) 30%, transparent);
 }
 
 #location .container,
@@ -2667,7 +2667,7 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
 
 #location {
     position:relative;
-    background: linear-gradient(180deg, rgba(10,10,10,.96), rgba(20,20,20,.98));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 96%, transparent), color-mix(in srgb, var(--bg-page) 98%, transparent));
     border-top: 1px solid rgba(212,175,55,.12);
     border-bottom: 1px solid rgba(212,175,55,.12);
     overflow:hidden;
@@ -2689,8 +2689,8 @@ body.sunshine-sky-city .spec-table tbody td:last-child{
 }
 
 body.thewincity .section.bg-light{
-    background-color: #111;
-    background: linear-gradient(180deg, rgba(12,12,12,.96), rgba(24,24,24,.98));
+    background-color: var(--bg-page);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 96%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent));
     border: 1px solid rgba(212,175,55,.09);
     background-clip: border-box;
 }
@@ -2711,7 +2711,7 @@ body.thewincity .section.bg-light .info-box {
     object-fit:contain;
     object-position:center;
     border-radius:24px;
-    box-shadow:0 14px 32px rgba(0,0,0,.18);
+    box-shadow:0 14px 32px color-mix(in srgb, var(--bg-header) 18%, transparent);
     border:1px solid rgba(255,255,255,.08);
     background:none;
     filter: brightness(1.05) saturate(1.08);
@@ -2720,10 +2720,10 @@ body.thewincity .section.bg-light .info-box {
 
 /* CONTACT FORM REDESIGN */
 .contact-card {
-    background: rgba(0,0,0,.68);
+    background: color-mix(in srgb, var(--bg-page) 68%, transparent);
     border: 1px solid rgba(255,255,255,.08);
     border-radius: 28px;
-    box-shadow: 0 35px 90px rgba(0,0,0,.24);
+    box-shadow: 0 35px 90px color-mix(in srgb, var(--bg-header) 24%, transparent);
     padding: 32px;
     overflow: hidden;
     position: relative;
@@ -2788,12 +2788,12 @@ body.thewincity .section.bg-light .info-box {
 
 /* Featured projects block */
 .featured-projects-card {
-    background: rgba(10, 10, 10, 0.92);
+    background: color-mix(in srgb, var(--bg-page) 92%, transparent);
     border: 1px solid rgba(212, 175, 55, 0.15);
     border-radius: 32px;
     padding: 0;
     overflow: hidden;
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.30);
+    box-shadow: 0 30px 90px color-mix(in srgb, var(--bg-header) 30%, transparent);
     max-width: 980px;
     margin: 0 auto 1.8rem;
 }
@@ -2860,7 +2860,7 @@ details[open] .featured-projects-icon i {
     align-items: center;
     gap: 14px;
     padding: 18px 24px;
-    background: rgba(0, 0, 0, 0.78);
+    background: color-mix(in srgb, var(--bg-page) 78%, transparent);
     color: var(--page-text);
     text-decoration: none;
     transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
@@ -2968,7 +2968,7 @@ details[open] .featured-projects-icon i {
 
 /* Form color adjustments */
 #form .contact-card {
-    background: linear-gradient(180deg, rgba(0,0,0,.88), rgba(0,0,0,.80));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 88%, transparent), color-mix(in srgb, var(--bg-page) 80%, transparent));
     border-color: rgba(212, 175, 55, 0.22);
 }
 
@@ -3001,7 +3001,7 @@ details[open] .featured-projects-icon i {
 
 #form .contact-form .btn-gold {
     background: var(--gold);
-    color: #111;
+    color: var(--text-on-gold);
     border-color: rgba(212, 175, 55, 0.25);
 }
 
@@ -3256,7 +3256,7 @@ details[open] .featured-projects-icon i {
 /* CONTACT */
 
 .contact{
-    background:#070707;
+    background:var(--bg-page);
     color:#fff;
 }
 
@@ -3323,7 +3323,7 @@ details[open] .featured-projects-icon i {
 /* FOOTER */
 
 footer{
-    background:#111;
+    background:var(--bg-page);
     color:#ddd;
     text-align:center;
     padding:50px 20px;
@@ -3758,17 +3758,17 @@ footer p{
 /* SINGLE PAYMENT FRAME (tabbed single-panel view) */
 .payment-frame{
     margin-top:18px;
-    background: linear-gradient(180deg, rgba(15,12,10,0.96), rgba(25,20,16,0.98));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 96%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent));
     border: 1px solid rgba(212,175,55,0.16);
     padding: 26px;
     border-radius: 30px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--bg-header) 22%, transparent);
 }
 
 /* Override: display legal carousel images fully (portrait/legal docs) without forcing a wide horizontal frame */
 #legal .carousel-inner{
     border-radius:28px;
-    background:#0b0b0b;
+    background:var(--bg-page);
     overflow:visible; /* allow image height to expand */
     min-height:auto;
     max-height:none;
@@ -3856,18 +3856,18 @@ footer p{
 }
 .tab-btn.active{
     background: linear-gradient(135deg, rgba(212,175,55,0.95), rgba(245,220,135,0.95));
-    color:#111;
+    color:var(--text-on-gold);
     border-color: rgba(212,175,55,0.9);
     box-shadow: 0 18px 30px rgba(212,175,55,0.18);
 }
 /* Scrollable FAQ layout for project pages */
 .faq-wrap{display:flex;gap:1.5rem;align-items:flex-start}
-.faq-sidebar{padding:1rem;border-radius:12px;background:var(--panel, #0f0f0f);border:1px solid rgba(255,255,255,0.03)}
+.faq-sidebar{padding:1rem;border-radius:12px;background:var(--panel, var(--bg-page));border:1px solid rgba(255,255,255,0.03)}
 .faq-sidebar .faq-nav{position:sticky;top:110px}
 .faq-sidebar .faq-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .faq-sidebar .faq-nav li{font-weight:600;color:var(--muted,#dcd6cb);cursor:pointer;padding:8px 10px;border-radius:8px}
 .faq-sidebar .faq-nav li.active{background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06));color:var(--gold)}
-.faq-scroll{max-height:60vh;overflow:auto;padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:var(--panel, #0f0f0f)}
+.faq-scroll{max-height:60vh;overflow:auto;padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:var(--panel, var(--bg-page))}
 .faq-list details{margin-bottom:0.75rem;padding:0.4rem 0.6rem;border-radius:8px}
 .faq-list summary{cursor:pointer;padding:12px 14px;list-style:none;font-weight:600;text-align:left}
 .faq-list details[open] summary{background:rgba(212,175,55,0.06);color:var(--gold)}
@@ -3938,7 +3938,7 @@ footer p{
     border-radius: 28px;
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 28px 50px rgba(0,0,0,0.18);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 28px 50px color-mix(in srgb, var(--bg-header) 18%, transparent);
     min-height: 320px;
 }
 
@@ -4367,16 +4367,16 @@ body.project-page .hero .hero-title {
 .project-page .form-control,
 .project-page .form-select {
     background-image: none !important;
-    background-color: #000 !important;
-    background: #000 !important;
+    background-color: var(--bg-page) !important;
+    background: var(--bg-page) !important;
     border-color: rgba(255,255,255,.08) !important;
-    box-shadow: 0 18px 48px rgba(0,0,0,.32) !important;
+    box-shadow: 0 18px 48px color-mix(in srgb, var(--bg-header) 32%, transparent) !important;
     color: var(--page-text) !important;
 }
 
 .project-page .section.bg-light,
 .project-page .section.bg-secondary {
-    background: #050505 !important;
+    background: var(--bg-page) !important;
 }
 
 .project-page .carousel-img-container {
@@ -4392,7 +4392,7 @@ body.project-page .hero .hero-title {
 .project-page .carousel-thumb-btn,
 .project-page .hero-highlights,
 .project-page .quick-card {
-    background: rgba(0,0,0,.70) !important;
+    background: color-mix(in srgb, var(--bg-page) 70%, transparent) !important;
 }
 
 /* Restore checkbox checkmark visuals (overrides broad input background reset) */
@@ -4421,7 +4421,7 @@ body.project-page .hero .hero-title {
     content: '' !important;
     position: absolute !important;
     inset: 0 !important;
-    background: rgba(0,0,0,.28) !important;
+    background: color-mix(in srgb, var(--bg-page) 28%, transparent) !important;
     pointer-events: none !important;
 }
 

@@ -1,0 +1,606 @@
+/* Trí Đức Realty · Deep Midnight Navy */
+:root {
+  color-scheme: dark;
+  --bg-page: #0E1624;
+  --bg-surface: #172132;
+  --bg-header: #0B121E;
+  --bg-subtle: #1E2B40;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --gold-accent: #DDB74B;
+  --gold-hover: #E8C663;
+  --gold-text: #E5C158;
+  --text-on-gold: #0E1624;
+  --border-navy: #25334A;
+  --border-gold: rgba(221, 183, 75, 0.28);
+  --shadow-card: 0 10px 28px rgba(5, 10, 18, 0.45);
+}
+html, body { background: var(--bg-page) !important; }
+html body { color: var(--text-primary) !important; }
+html body,
+html body.project-page.project-appearance,
+html body.project-appearance .hero-highlights {
+  --page-text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --gold: var(--gold-text);
+  --gold-dark: var(--gold-hover);
+  --gold-soft: var(--border-gold);
+  --project-appearance-canvas: var(--bg-page);
+  --project-appearance-section: var(--bg-page);
+  --project-appearance-panel: var(--bg-surface);
+  --project-appearance-field: var(--bg-subtle);
+  --project-appearance-rule: var(--border-navy);
+  --project-appearance-divider: var(--border-navy);
+  --project-table-surface: var(--bg-surface);
+  --project-table-row: var(--bg-surface);
+  --project-table-heading: var(--bg-subtle);
+  --project-table-rule: var(--border-navy);
+  --project-table-muted: var(--text-secondary);
+  --project-table-gold: var(--gold-text);
+  --site-menu-text: var(--text-primary);
+  --site-menu-gold: var(--gold-text);
+  --site-link-paper: var(--text-primary);
+}
+body :is(.section,.site-wrapper,.bg-light,.bg-secondary):not(.hero,.home-bio) {
+  background-color: var(--bg-page) !important;
+}
+html body nav.navbar.navbar-expand-lg.fixed-top,
+html body .watch-site-header,
+html body .site-info-navbar {
+  background: var(--bg-header) !important;
+  border-bottom: 1px solid var(--border-navy) !important;
+}
+html body :is(.site-footer.site-footer-v2, .watch-footer, footer.site-footer) {
+  background: var(--bg-header) !important;
+  border-top: 1px solid var(--border-navy) !important;
+  --foot-paper: var(--text-primary);
+  --foot-hover: var(--gold-text);
+  --foot-muted: var(--text-muted);
+}
+html body .site-footer.site-footer-v2 h2 { color: var(--gold-text); }
+html body nav.navbar.navbar-expand-lg button.navbar-toggler,
+html body .watch-site-header button.watch-menu-toggle,
+html body :is(nav.navbar,.watch-site-header) :is(.nav-search-toggle,.navbar-search-toggle,.home-nav-search,[data-home-search-toggle],.nav-search-btn,[data-home-search-jump],.nav-search-link) {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-gold) !important;
+  color: var(--gold-text) !important;
+}
+html body :is(nav.navbar,.watch-site-header) :is(button.navbar-toggler,.watch-menu-toggle,.nav-search-toggle,.navbar-search-toggle,.home-nav-search,[data-home-search-jump],.nav-search-link):is(:hover,[aria-expanded="true"]) { background: var(--bg-subtle) !important; }
+html body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav {
+  border-color: var(--border-navy);
+}
+@media(max-width:991.98px) {
+  html body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav,
+  html body .watch-site-header .watch-primary-nav { background: var(--bg-surface) !important; }
+}
+body :is(main,#main-content,.section) :is(h2.title,h2.section-title,h2.section-heading) { color: var(--gold-text) !important; }
+body :is(h2.title,h2.section-title,h2.section-heading)::after { background-color: var(--gold-accent); }
+html body :is(.project-card-slide .card.project,.news-card,.project-card,.featured-projects-card,.watch-related-card) {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-navy) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+html body :is(.project-card-slide .card.project,.news-card,.project-card) :is(.card-body,.news-card-body) {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-navy) !important;
+  box-shadow: none !important;
+}
+html body :is(.project-card-slide .card.project,.project-card) :is(h3,h4,h5,.card-title,.project-name) {
+  color: var(--gold-text) !important;
+}
+html body .news-card :is(h3,h4,h5,.news-card-title,.card-title) { color: var(--text-primary) !important; }
+html body :is(.project-card-slide .card.project,.project-card,.news-card) :is(p,.card-text,.news-card-excerpt,.project-description) { color: var(--text-secondary) !important; }
+html body :is(.news-card,.project-card) :is(time,.news-card-date,.project-location) { color: var(--text-muted) !important; }
+html body :is(.site-carousel-position,.carousel-position,.site-carousel-total,.site-carousel-divider,.carousel-page-total,.carousel-page-divider,.carousel-position-total,.carousel-position-divider) { color: var(--text-muted) !important; }
+html body :is(.site-carousel-position > .site-carousel-current,.carousel-page-current,.carousel-position-current) { color: var(--gold-text) !important; }
+html body :is(.section-search-header .section-search-toggle,.section-search-form button,.carousel-nav,.floating .floating-btn,.btn-gold,.btn-warning) {
+  --bs-btn-color: var(--text-on-gold);
+  --bs-btn-bg: var(--gold-accent);
+  --bs-btn-border-color: var(--gold-accent);
+  --bs-btn-hover-color: var(--text-on-gold);
+  --bs-btn-hover-bg: var(--gold-hover);
+  --bs-btn-hover-border-color: var(--gold-hover);
+  --bs-btn-active-color: var(--text-on-gold);
+  --bs-btn-active-bg: var(--gold-hover);
+  background: var(--gold-accent) !important;
+  border-color: var(--gold-accent) !important;
+  color: var(--text-on-gold) !important;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: var(--text-on-gold);
+}
+html body :is(.section-search-header .section-search-toggle,.section-search-form button,.carousel-nav,.floating .floating-btn,.btn-gold,.btn-warning):not(:disabled):is(:hover,:active,[aria-expanded="true"]) {
+  background: var(--gold-hover) !important;
+  border-color: var(--gold-hover) !important;
+}
+html body :is(.section-search-header .section-search-toggle,.carousel-nav,.floating .floating-btn,.btn-gold,.btn-warning) :is(i,svg,span) { color: inherit !important; }
+html body :is(.section-search-panel,.project-search,.project-search-results,.spec-layout-menu,.faq-sidebar,.pay-panel,.payment-frame,.tab-pane) {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-navy) !important;
+}
+html body :is(input:not([type="checkbox"],[type="radio"],[type="submit"],[type="button"],[type="reset"],[type="file"]),textarea,select,.form-control,.form-select) {
+  background-color: var(--bg-subtle) !important;
+  border-color: var(--border-navy) !important;
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+html body :is(input,textarea,.form-control)::placeholder { color: var(--text-muted) !important; opacity: 1; }
+html body :is(input,textarea,select,.form-control,.form-select):focus { border-color: var(--gold-accent) !important; }
+html body :is(.project-data-table,.table,table) {
+  --bs-table-bg: var(--bg-surface);
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border-navy);
+  --bs-table-striped-bg: var(--bg-subtle);
+  --bs-table-striped-color: var(--text-primary);
+  --bs-table-hover-bg: var(--bg-subtle);
+  --bs-table-hover-color: var(--text-primary);
+  color: var(--text-primary);
+}
+html body table :is(thead th,thead td) { background-color: var(--bg-subtle) !important; color: var(--gold-text) !important; }
+html body table :is(th,td) { border-color: var(--border-navy) !important; }
+html body :is(.project-search,.section-search-form,.floating,.carousel) :is(button,a):focus-visible {
+  outline: 2px solid var(--gold-hover);
+  outline-offset: 3px;
+}
+@media(max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
+  html body .floating, html body.homepage .floating {
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    right: max(8px,env(safe-area-inset-right,0px));
+    bottom: calc(8px + env(safe-area-inset-bottom,0px));
+    align-items: flex-end;
+    gap: 4px;
+  }
+  html body .floating .floating-btn {
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    gap: 5px;
+    font-size: .75rem;
+  }
+  html body .floating .floating-btn :is(i,svg) { font-size: .9rem; }
+}
+/* Deep navy: homepage opening / homepage-only controls / standalone Bio. */
+body.homepage > #home-opening,
+body.bio-standalone {
+    --bio-gold: var(--gold-accent);
+    --bio-bright: var(--gold-text);
+    --bio-gold-bright: var(--gold-text);
+    --bio-paper: var(--text-primary);
+    --bio-muted: var(--text-secondary);
+    --bio-panel: var(--bg-surface);
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+body.homepage > #home-opening.hero.home-bio,
+body.homepage > #home-opening.home-bio-mobile,
+body.bio-standalone {
+    background-color: var(--bg-page) !important;
+}
+
+body.homepage > #home-opening.hero.home-bio .home-bio-avatar,
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .avatar-wrap {
+    background: var(--bg-header);
+    border-color: var(--gold-accent);
+    box-shadow: 0 0 0 3px var(--border-gold);
+}
+body.homepage > #home-opening.hero.home-bio :is(.home-bio-role, .home-bio-kicker) {
+    color: var(--gold-text);
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-intro {
+    color: var(--text-secondary);
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-kicker::before,
+body.homepage > #home-opening.hero.home-bio .home-bio-kicker::after {
+    background: linear-gradient(90deg, transparent, var(--border-gold));
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-pill--zalo {
+    --pill-fill: var(--gold-accent);
+    --pill-border: var(--gold-accent);
+    --pill-text: var(--text-on-gold);
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-pill--zalo:hover {
+    --pill-fill: var(--gold-hover);
+    --pill-border: var(--gold-hover);
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-links a[href] {
+    color: var(--text-primary) !important;
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-links a[href] i {
+    color: var(--gold-text);
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-links a[href]:is(:hover, :focus-visible) {
+    color: var(--gold-hover) !important;
+    border-color: var(--border-gold);
+    background: var(--bg-subtle);
+}
+body.homepage > #home-opening.hero.home-bio .home-bio-links {
+    border-color: var(--border-gold);
+    background: var(--bg-surface);
+}
+
+@media (min-width: 992px) {
+    body.homepage > #home-opening.hero.home-bio > picture.home-desktop-banner {
+        background: radial-gradient(ellipse at 50% 51%, rgba(11,18,30,.68) 0%, rgba(14,22,36,.34) 48%, rgba(14,22,36,.10) 100%),
+            url("/images/hero-banner.webp?v=2") center / cover no-repeat, var(--bg-page) !important;
+    }
+    body.homepage > #home-opening.hero.home-bio .home-bio-links {
+        background: rgba(11,18,30,.36);
+    }
+}
+@media (max-width: 991.98px) {
+    body.homepage > #home-opening.hero.home-bio .home-bio-card {
+        background: linear-gradient(150deg, rgba(23,33,50,.88), rgba(14,22,36,.94)),
+            url("/images/bio-background.webp") center / cover no-repeat, var(--bg-surface);
+        border-color: var(--border-gold);
+        box-shadow: var(--shadow-card);
+    }
+}
+
+body.homepage > #home-opening.home-bio-mobile .bio-card {
+    background: radial-gradient(ellipse at 50% 0%, var(--bg-subtle), var(--bg-surface) 65%) !important;
+    border-color: var(--border-gold);
+    box-shadow: var(--shadow-card);
+}
+body.bio-standalone > .bio-card {
+    background: linear-gradient(150deg, rgba(23,33,50,.88), rgba(14,22,36,.94)),
+        url("/images/bio-background.webp") center / cover no-repeat, var(--bg-surface) !important;
+    border-color: var(--border-gold);
+    box-shadow: var(--shadow-card);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card::before,
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card::after,
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .service-points {
+    border-color: var(--border-gold);
+}
+body.homepage > #home-opening.home-bio-mobile .home-market-label {
+    background: var(--bg-surface);
+    border-color: var(--border-gold);
+    color: var(--gold-text);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card
+    :is(.brand strong, .role, .service-point > span, .quick-nav a > span, .section-label) {
+    color: var(--gold-text);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card
+    :is(.brand small, .profile-note, .role span, .intro, .service-point small, .quick-nav small, .project small) {
+    color: var(--text-secondary);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .project {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-navy);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .project strong {
+    color: var(--gold-text);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card
+    :is(.project, .quick-nav a):is(:hover, :focus-visible) {
+    background: var(--bg-subtle);
+    border-color: var(--gold-accent);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .quick-nav {
+    background: var(--bg-surface);
+    border-color: var(--border-navy);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .section-label::before,
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .section-label::after {
+    background: linear-gradient(90deg, transparent, var(--border-gold));
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .link-zalo {
+    color: var(--text-on-gold) !important;
+    background: var(--gold-accent) !important;
+    border-color: var(--gold-accent);
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .link-zalo:hover {
+    background: var(--gold-hover) !important;
+}
+:is(body.homepage > #home-opening.home-bio-mobile, body.bio-standalone) .bio-card .link-website {
+    color: var(--text-primary) !important;
+    background: var(--bg-subtle) !important;
+    border-color: var(--border-gold);
+}
+body.bio-standalone .bio-more-projects summary {
+    color: var(--gold-text);
+}
+body.bio-standalone .bio-card :focus-visible,
+body.homepage > #home-opening :focus-visible {
+    outline-color: var(--gold-hover);
+}
+
+/* Override homepage-only inline colors, leaving measurements and JS alone. */
+body.homepage #home-main #home-project-picker .project-picker-panel,
+body.homepage #home-main #home-project-picker .project-picker-results > input {
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border-color: var(--border-navy);
+}
+body.homepage #home-main #home-project-picker .project-picker-results > input[aria-pressed="true"] {
+    color: var(--gold-text);
+    background: var(--bg-subtle);
+    border-color: var(--gold-accent);
+}
+body.homepage #home-main #home-project-picker .project-picker-status,
+body.homepage #project-search-panel .home-search-category,
+body.homepage #project-search-panel .home-search-more,
+body.homepage #projects .home-project-search-icon {
+    color: var(--gold-text);
+}
+body.homepage :is(#project-search-panel .home-search-more, #projects .home-project-search input) {
+    background: var(--bg-surface);
+    border-color: var(--border-navy);
+}
+body.homepage #projects .home-project-search input {
+    color: var(--text-primary);
+}
+body.homepage nav.site-info-navbar .home-nav-search,
+body.homepage nav.site-info-navbar .home-nav-search:hover {
+    color: var(--gold-text);
+    background: var(--bg-surface);
+    border-color: var(--border-navy);
+}
+body.homepage nav.site-info-navbar .home-nav-search:hover {
+    border-color: var(--gold-accent);
+}
+body.homepage nav.site-info-navbar .home-nav-search:focus-visible,
+body.homepage #home-project-picker :is(summary,input):focus-visible {
+    outline-color: var(--gold-hover);
+}
+body.homepage #home-main :is(#projects,#news) .home-card-counter {
+    color: var(--text-muted);
+}
+body.homepage #home-main :is(#projects,#news) .home-card-counter [data-carousel-current],
+body.homepage #home-main :is(#projects,#news) .project-card-slide .home-card-heading {
+    color: var(--gold-text) !important;
+}
+
+/* Existing global form palettes use !important; only re-skin these homepage fields. */
+body.homepage #home-main #projects .home-project-search input,
+body.homepage #home-main #home-project-picker :is(.project-picker-panel, .project-picker-results > input) {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-navy) !important;
+}
+body.homepage #home-main #home-project-picker .project-picker-results > input[aria-pressed="true"] {
+    background: var(--bg-subtle) !important;
+    color: var(--gold-text) !important;
+    border-color: var(--gold-accent) !important;
+}
+/* Editorial content: Deep Navy overrides without changing artwork or placement. */
+body:is(.blog-article,.news-article,.blog-directory,.infra-page,.site-info-page,.thank-you-page,.bio-standalone),
+body:has(.watch-site-header) {
+    background: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+}
+body:is(.blog-article,.news-article) {
+    --blog-bg: var(--bg-page);
+    --blog-panel: var(--bg-surface);
+    --blog-border: var(--border-navy);
+    --blog-surface: var(--bg-subtle);
+    --blog-text: var(--text-primary);
+    --blog-muted: var(--text-secondary);
+    --editorial-panel: var(--bg-surface);
+    --editorial-copy: var(--text-secondary);
+    --editorial-gold: var(--gold-text);
+}
+body:is(.blog-article,.news-article) main {background-color:var(--bg-page)!important}
+body:is(.blog-article,.news-article) main > .section:not(.hero) {
+    background:var(--bg-page)!important;
+    border-color:var(--border-navy)!important;
+    box-shadow:none!important;
+}
+body:is(.blog-article,.news-article) :is(article.news-main,article.libre-article,#article .article-body,.news-sidebar .news-card,.article-header,.related-links,.blog-cta,.south-article aside,.project-context-box) {
+    background:var(--bg-surface)!important;
+    border-color:var(--border-navy)!important;
+    color:var(--text-primary)!important;
+    box-shadow:var(--shadow-card)!important;
+}
+body:is(.blog-article,.news-article) article.news-main :is(.article-body,.blog-copy) {
+    background:transparent!important;
+    box-shadow:none!important;
+    border-color:var(--border-navy)!important;
+}
+body:is(.blog-article,.news-article) :is(.news-main,.libre-article,.article-body,.blog-copy,.blog-video-lead,.news-card,.article-header,.south-article)
+    :is(p,li,dd,blockquote,figcaption,.section-note) {color:var(--text-secondary)!important}
+body:is(.blog-article,.news-article) :is(.news-main,.libre-article,.article-body,.blog-copy,.blog-video-lead,.news-card,.article-header,.south-article)
+    :is(h2,h3,h4,h5,h6) {color:var(--gold-text)!important}
+body:is(.blog-article,.news-article) :is(.article-meta,.news-meta,.author-date,time,.south-photo-frame figcaption,.news-cover-frame figcaption) {color:var(--text-secondary)!important}
+body:is(.blog-article,.news-article) :is(.article-body,.blog-copy,.libre-article,.south-article,.news-sidebar)
+    a:not(.btn,.carousel-control-prev,.carousel-control-next,.featured-projects-item):any-link {color:var(--gold-text)!important}
+body:is(.blog-article,.news-article) :is(.article-body,.blog-copy,.libre-article,.south-article,.news-sidebar)
+    a:not(.btn,.carousel-control-prev,.carousel-control-next,.featured-projects-item):is(:hover,:focus-visible) {color:var(--gold-hover)!important}
+body:is(.blog-article,.news-article) :is(.article-body,.blog-copy,.libre-article,.south-article) table {
+    --bs-table-bg:var(--bg-surface);
+    --bs-table-color:var(--text-secondary);
+    --bs-table-border-color:var(--border-navy);
+    --bs-table-striped-bg:var(--bg-subtle);
+    --bs-table-striped-color:var(--text-primary);
+    --bs-table-hover-bg:var(--bg-subtle);
+    --bs-table-hover-color:var(--text-primary);
+    background:var(--bg-surface)!important;
+    color:var(--text-secondary)!important;
+    border-color:var(--border-navy)!important;
+}
+body:is(.blog-article,.news-article) :is(.article-body,.blog-copy,.libre-article,.south-article) table :is(th,td) {
+    background:var(--bg-surface)!important;
+    color:var(--text-secondary)!important;
+    border-color:var(--border-navy)!important;
+    box-shadow:none!important;
+}
+body:is(.blog-article,.news-article) :is(.article-body,.blog-copy,.libre-article,.south-article) table thead :is(th,td) {
+    background:var(--bg-subtle)!important;
+    color:var(--text-primary)!important;
+}
+body:is(.blog-article,.news-article) .hero.project-hero {
+    background-color:var(--bg-page)!important;
+}
+body:is(.blog-article,.news-article) .hero.project-hero :is(h1,#blog-title) {
+    color:var(--gold-text)!important;
+}
+body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-subtitle,.hero-copy > p):not(.article-kicker) {
+    color:var(--text-primary)!important;
+}
+body:is(.blog-article,.news-article) .hero.project-hero :is(.hero-copy,.hero-text)::before {
+    background:radial-gradient(ellipse at center,rgba(11,18,30,.92) 0%,rgba(11,18,30,.70) 53%,transparent 79%);
+}
+body:is(.blog-article,.news-article) :is(.south-photo-frame,.news-cover-frame) figcaption {
+    background:var(--bg-surface)!important;
+    border-color:var(--border-navy)!important;
+}
+body:is(.blog-article,.news-article) .featured-projects-card {
+    background:var(--bg-surface)!important;
+    border-color:var(--border-navy)!important;
+    box-shadow:var(--shadow-card)!important;
+}
+body:is(.blog-article,.news-article) .featured-projects-card :is(.featured-projects-summary,.featured-projects-list,.featured-projects-item) {
+    background:transparent!important;
+    color:var(--text-primary)!important;
+    border-color:var(--border-navy);
+}
+body:is(.blog-article,.news-article) .featured-projects-card .featured-projects-item:is(:hover,:focus-visible) {background:var(--bg-subtle)!important}
+
+/* Blog directory and infrastructure hub. */
+body.blog-directory :is(.blog-lead,.blog-index-grid section) {
+    background:var(--bg-surface)!important;
+    border-color:var(--border-navy)!important;
+    box-shadow:var(--shadow-card)!important;
+}
+body.blog-directory .blog-lead h1 {color:var(--text-primary)!important}
+body.blog-directory :is(.blog-lead p,.blog-filters) {color:var(--text-secondary)!important}
+body.blog-directory :is(.blog-lead .kicker,.blog-index-grid h2,.blog-list a span) {color:var(--gold-text)!important}
+body.blog-directory :is(.blog-list a,.blog-filters select) {
+    background:var(--bg-subtle)!important;
+    color:var(--text-primary)!important;
+    border-color:var(--border-navy)!important;
+}
+body.blog-directory .blog-list a:is(:hover,:focus-visible) {
+    background:var(--bg-page)!important;
+    color:var(--gold-hover)!important;
+}
+body.blog-directory :is(.blog-list a,.blog-filters select):focus-visible {outline-color:var(--gold-accent)}
+body.infra-page .infra-hub {
+    --hub-dark:var(--bg-surface);
+    --hub-row:var(--bg-surface);
+    --hub-alt:var(--bg-subtle);
+    --hub-head:var(--bg-subtle);
+    --hub-line:var(--border-navy);
+    --hub-gold:var(--gold-text);
+    --hub-muted:var(--text-secondary);
+}
+body.infra-page .hub-hero {background:var(--bg-surface)!important;box-shadow:var(--shadow-card)!important}
+body.infra-page .hub-hero h1 {color:var(--text-primary)!important}
+body.infra-page .hub-table-scroll table {color:var(--text-secondary)!important}
+body.infra-page .hub-filters button {color:var(--text-primary)}
+body.infra-page .hub-filters button:is(:hover,[aria-pressed=true]) {
+    background:var(--gold-accent);border-color:var(--gold-accent);color:var(--text-on-gold);
+}
+
+/* Standalone video: preserve the cover artwork, iframe and 9:16 media sizing. */
+body:has(.watch-site-header) main {color:var(--text-primary)}
+body:has(.watch-site-header) .watch-hero h1 {color:var(--text-primary)}
+body:has(.watch-site-header) .watch-hero .kicker {color:var(--gold-text)}
+body:has(.watch-site-header) :is(.watch-hero .description,main > .note,.foot-video-credit) {color:var(--text-secondary)}
+body:has(.watch-site-header) .frame {background-color:var(--bg-surface);box-shadow:0 0 0 1px var(--border-gold)}
+body:has(.watch-site-header) main > nav a {
+    color:var(--gold-text)!important;
+    background:var(--bg-surface);
+    border-color:var(--border-gold);
+}
+body:has(.watch-site-header) main > nav a:is(:hover,:focus-visible) {background:var(--bg-subtle);color:var(--gold-hover)!important}
+
+/* Informational pages. */
+body.site-info-page :is(.site-info-panel,.site-info-toc,.contact-intro,.contact-card,.policy-hero,.policy-toc,.policy-card) {
+    background:var(--bg-surface)!important;
+    color:var(--text-primary)!important;
+    border-color:var(--border-navy)!important;
+    box-shadow:var(--shadow-card)!important;
+}
+body.site-info-page :is(.site-info-panel,.site-info-toc,.contact-intro,.contact-card) :is(p,li) {color:var(--text-secondary)!important}
+body.site-info-page :is(.site-info-panel,.site-info-toc,.contact-intro,.contact-card) :is(h1,h2,h3,.contact-action) {color:var(--gold-text)!important}
+body.site-info-page :is(.contact-icon,.policy-number) {background:var(--bg-subtle)!important;color:var(--gold-text)!important;border-color:var(--border-gold)!important}
+body.homepage:is(.privacy-page,.terms-page) {
+    --policy-bg:var(--bg-page);
+    --policy-paper:var(--text-primary);
+    --policy-soft:var(--text-secondary);
+    --policy-gold:var(--gold-text);
+    --policy-line:var(--border-navy);
+}
+body:is(.privacy-page,.terms-page) .policy-card:target {border-color:var(--border-gold)!important;box-shadow:0 0 0 2px var(--border-gold)!important}
+body:is(.privacy-page,.terms-page) .policy-intro a.policy-jump:any-link {background:var(--bg-subtle);border-color:var(--border-gold);color:var(--text-primary)!important}
+body:is(.privacy-page,.terms-page) .policy-intro a.policy-jump:is(:hover,:active,:focus-visible) {background:var(--gold-accent);color:var(--text-on-gold)!important}
+body:is(.privacy-page,.terms-page) .policy-toc a:is(:hover,:active,:focus-visible) {background:var(--bg-subtle)}
+body.thank-you-page {
+    --thanks-canvas:var(--bg-page);
+    --thanks-ink:var(--text-primary);
+    --thanks-muted:var(--text-secondary);
+    --thanks-gold:var(--gold-text);
+    --thanks-line:var(--border-navy);
+}
+body.thank-you-page :is(.thanks-main,.thanks-layout,.thanks-shell) {background:var(--bg-page)!important}
+body.thank-you-page .thanks-card {background:var(--bg-surface)!important;border-color:var(--border-navy)!important;box-shadow:var(--shadow-card)!important}
+body.thank-you-page .thanks-header {background:var(--bg-header)!important;border-color:var(--border-navy)!important}
+body.thank-you-page :is(.thanks-check,.thanks-project) {background:var(--bg-subtle)!important;border-color:var(--border-gold)!important;color:var(--gold-text)!important}
+body.thank-you-page :is(.thanks-status,.thanks-project dd,.thanks-contact a) {color:var(--gold-text)!important}
+body.thank-you-page .thanks-status span {background:var(--gold-accent)}
+body.thank-you-page .thanks-button-primary {background:var(--gold-accent)!important;color:var(--text-on-gold)!important;border-color:var(--gold-accent)!important}
+body.thank-you-page .thanks-button-primary:hover {background:var(--gold-hover)!important}
+body.thank-you-page .thanks-button-secondary:is(:any-link,:hover) {background:var(--bg-surface)!important;color:var(--gold-text)!important;border-color:var(--border-gold)!important}
+
+/* Bio retains its original background image, portraits and destination icons. */
+body.bio-standalone {
+    --bio-gold:var(--gold-accent);
+    --bio-gold-bright:var(--gold-text);
+    --bio-paper:var(--text-primary);
+    --bio-muted:var(--text-secondary);
+    --bio-panel:var(--bg-surface);
+}
+body.bio-standalone .bio-card {
+    background-image:linear-gradient(rgba(14,22,36,.75),rgba(14,22,36,.90)),url('/images/bio-background.webp');
+    background-color:var(--bg-surface);
+    border-color:var(--border-gold);
+    box-shadow:var(--shadow-card);
+}
+body.bio-standalone :is(.stats,.project,.project-card,.bio-more-projects summary,.quick-nav a) {
+    background:var(--bg-subtle)!important;
+    border-color:var(--border-navy)!important;
+}
+body.bio-standalone .link:any-link {
+    background:var(--bg-surface)!important;
+    color:var(--text-primary)!important;
+    border-color:var(--border-gold)!important;
+}
+body.bio-standalone .link-zalo:any-link {background:var(--gold-accent)!important;color:var(--text-on-gold)!important}
+body.bio-standalone .link-zalo:is(:hover,:focus-visible) {background:var(--gold-hover)!important}
+
+/* The informational-page hero uses the older direct gold value. */
+body.site-info-page .hero :is(h1,.hero-title) {color:var(--gold-text)!important}
+body.site-info-page .hero :is(.hero-subtitle,.hero-copy > p) {color:var(--text-primary)!important}
+
+/* Win against the earlier page-family overrides while preserving their layout. */
+html body:is(.project-page.project-appearance,.blog-article,.news-article,.homepage,.site-info-page)
+  :is(nav.site-info-navbar.fixed-top,nav.navbar.navbar-expand-lg.fixed-top) {
+  background: var(--bg-header) !important;
+  border-bottom-color: var(--border-navy) !important;
+}
+html body:is(.project-page,.blog-article,.news-article,.homepage,.site-info-page)
+  footer.site-footer.site-footer-v2 {
+  background: var(--bg-header) !important;
+  border-top: 1px solid var(--border-navy) !important;
+}
+html body :is(nav.navbar,.site-info-navbar) :is(.home-nav-search,.project-search-nav-button) {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-gold) !important;
+  color: var(--gold-text) !important;
+}
+html body :is(nav.navbar,.site-info-navbar) :is(.home-nav-search,.project-search-nav-button):hover { background: var(--bg-subtle) !important; }
+html body.project-page.project-appearance .hero.project-hero .hero-title {
+  color: var(--gold-text) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--gold-text) !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: 0 2px 10px var(--bg-header) !important;
+  filter: none !important;
+}
+html body.project-page.project-appearance .hero.project-hero .hero-subtitle { color: var(--text-primary) !important; }

@@ -4,7 +4,7 @@
     --bio-gold-bright: #f4d06f;
     --bio-paper: #f4efe3;
     --bio-muted: #d6cbbb;
-    --bio-panel: rgba(0, 0, 0, .96);
+    --bio-panel: color-mix(in srgb, var(--bg-surface) 96%, transparent);
 }
 
 * {
@@ -20,7 +20,7 @@ body {
     overflow-x: hidden;
     color: var(--bio-paper);
     font-family: 'Be Vietnam Pro', sans-serif;
-    background: #000;
+    background: var(--bg-page);
 }
 
 .bio-card {
@@ -32,10 +32,10 @@ body {
     border: 1px solid rgba(212, 175, 55, .7);
     border-radius: 25px;
     background:
-        linear-gradient(rgba(0, 0, 0, .68), rgba(0, 0, 0, .8)),
+        linear-gradient(color-mix(in srgb, var(--bg-page) 68%, transparent), color-mix(in srgb, var(--bg-page) 80%, transparent)),
         url('../images/bio-background.webp') center / cover no-repeat,
         var(--bio-panel);
-    box-shadow: 0 25px 90px rgba(0, 0, 0, .68), 0 0 22px rgba(212, 175, 55, .08);
+    box-shadow: 0 25px 90px color-mix(in srgb, var(--bg-header) 68%, transparent), 0 0 22px rgba(212, 175, 55, .08);
     text-align: center;
 }
 
@@ -116,7 +116,7 @@ body {
     padding: 4px;
     border: 2px solid var(--bio-gold-bright);
     border-radius: 50%;
-    background: #000;
+    background: var(--bg-page);
     box-shadow: 0 0 0 3px rgba(212, 175, 55, .3), 0 0 14px rgba(212, 175, 55, .18);
 }
 
@@ -250,7 +250,7 @@ h1 {
     border: 1px solid rgba(212, 175, 55, .45);
     border-radius: 999px;
     background: linear-gradient(110deg, #d4af37, #b8882c);
-    color: #111;
+    color: var(--text-on-gold);
     font-size: .75rem;
     font-weight: 800;
     text-decoration: none;
@@ -269,7 +269,7 @@ h1 {
     height: 24px;
     place-items: center;
     border-radius: 50%;
-    background: rgba(0, 0, 0, .13);
+    background: color-mix(in srgb, var(--bg-page) 13%, transparent);
     font-size: .92rem;
     font-weight: 800;
 }
@@ -287,14 +287,14 @@ h1 {
 .link-phone,
 .link-website {
     border-color: rgba(212, 175, 55, .28);
-    background: linear-gradient(100deg, #181818, #050505);
+    background: linear-gradient(100deg, var(--bg-surface), var(--bg-page));
     color: var(--bio-paper);
 }
 
 .link-zalo {
     border-color: rgba(212, 175, 55, .45);
     background: linear-gradient(110deg, #d4af37, #b8882c);
-    color: #111;
+    color: var(--text-on-gold);
 }
 
 .link-phone {
@@ -306,7 +306,7 @@ h1 {
 .link-website {
     border-color: #fff;
     background: linear-gradient(100deg, #fff, #e8e8e8);
-    color: #111;
+    color: var(--text-on-gold);
 }
 
 .link-facebook {
@@ -357,7 +357,7 @@ h1 {
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, .5);
     border-radius: 10px;
-    background: rgba(8, 8, 8, .88);
+    background: color-mix(in srgb, var(--bg-page) 88%, transparent);
     color: var(--bio-paper);
     text-align: center;
     text-decoration: none;
@@ -435,7 +435,7 @@ footer {
     padding: 14px 12px 10px;
     border: 1px solid rgba(212, 175, 55, .28);
     border-radius: 12px;
-    background: #050505;
+    background: var(--bg-page);
     color: var(--bio-paper);
     text-align: left;
 }

@@ -4,7 +4,7 @@ body.news-article .hero.hero-vd3.news-cover-hero {
     align-content:center; gap:clamp(.75rem,2vw,1.35rem);
     min-height:0!important; height:auto!important; width:100%; max-width:100%;
     padding:clamp(78px,10vw,110px) clamp(12px,3vw,30px) clamp(16px,3vw,30px);
-    box-sizing:border-box; overflow:hidden; background:#12191c!important;
+    box-sizing:border-box; overflow:hidden; background:var(--bg-surface)!important;
 }
 body.news-article .hero.hero-vd3.news-cover-hero::before {content:none!important}
 body.news-article .news-cover-hero .news-cover-frame {position:relative; z-index:2; width:100%; min-width:0; max-width:1040px; margin:0}
