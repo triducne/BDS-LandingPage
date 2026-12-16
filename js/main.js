@@ -227,6 +227,58 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const form = document.getElementById("leadForm");
 
+    // Preserve the originating project, without locking the visitor to that choice.
+    const leadProjects = new Map([
+        ['the-win-city', 'The Win City'],
+        ['tt-genesis', 'TT Genesis'],
+        ['khai-hoan-prime', 'Khải Hoàn Prime'],
+        ['terra-luxury', 'Terra Luxury'],
+        ['arcadia-at-lavila', 'Arcadia At Lavila'],
+        ['vlasta-premier', 'Vlasta Premier'],
+        ['sunshine-sky-city', 'Sunshine Sky City'],
+        ['noble-crystal-riverside', 'Noble Crystal Riverside'],
+        ['the-peak-garden', 'The Peak Garden'],
+        ['destino-centro', 'Destino Centro'],
+    ]);
+    const projectSlug = pathname => pathname.match(/^\/([a-z0-9-]+)\.html$/)?.[1] || '';
+    const previousPage = document.referrer ? new URL(document.referrer) : null;
+    const sourceSlug = previousPage?.origin === location.origin ? projectSlug(previousPage.pathname) : '';
+    const requestedSlug = new URLSearchParams(location.search).get('du-an');
+    const incomingSlug = leadProjects.has(requestedSlug) ? requestedSlug : sourceSlug;
+    const currentSlug = projectSlug(location.pathname);
+    const projectField = form?.querySelector('#project[name="project"]');
+
+    if (leadProjects.has(currentSlug) && projectField?.type === 'hidden' &&
+            projectField.value === leadProjects.get(currentSlug)) {
+        const select = document.createElement('select');
+        select.id = projectField.id;
+        select.name = projectField.name;
+        select.className = 'form-select mb-3';
+        select.setAttribute('aria-label', 'Dự án quan tâm');
+        select.add(new Option('Cần tư vấn chọn dự án', ''));
+        for (const name of leadProjects.values()) {
+            const isCurrent = name === projectField.value;
+            select.add(new Option(name, name, isCurrent, isCurrent));
+        }
+        projectField.replaceWith(select);
+    } else if (document.body.classList.contains('homepage') && projectField instanceof HTMLSelectElement &&
+               !projectField.value && (location.hash === '#contact' || leadProjects.has(requestedSlug))) {
+        const name = leadProjects.get(incomingSlug);
+        if (Array.from(projectField.options).some(option => option.value === name)) {
+            projectField.value = name;
+            projectField.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    }
+
+    // Carry a known project through the standalone Contact page to the homepage form.
+    if (location.pathname === '/contact.html' && leadProjects.has(incomingSlug)) {
+        for (const link of document.querySelectorAll('a[href="/#contact"]')) {
+            const target = new URL(link.href);
+            target.searchParams.set('du-an', incomingSlug);
+            link.href = target.pathname + target.search + target.hash;
+        }
+    }
+
     // Ensure checkbox rows in the lead form are clickable (defensive runtime fix)
     (function ensureLeadFormCheckboxesClickable(){
         const leadFormContainer = document.querySelector('#form .contact-form') || document.querySelector('#form');
