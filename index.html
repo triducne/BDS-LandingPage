@@ -402,41 +402,23 @@ body.homepage #home-main :is(#projects,#news) .project-card-slide .home-card-hea
     -webkit-text-stroke:.35px currentColor;
   }
 }
-/* Keep the dot small, but give every button a 24 × 24 px target. */
-body.homepage #home-main :is(#projects,#news) .carousel-dots {
-  flex-wrap:wrap;
-  gap:0;
-  padding-top:.25rem;
+/* A position counter uses the same slot as the old dots. */
+body.homepage #home-main :is(#projects,#news) .home-card-counter {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  min-height:28px;
+  margin:0;
+  color:#b5aa93;
+  font-size:.82rem;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.08em;
+  line-height:1.4;
 }
-body.homepage #home-main :is(#projects,#news) .carousel-dots > button {
-  position:relative;
-  flex:0 0 24px;
-  width:24px;
-  height:24px;
-  padding:0;
-  background:transparent;
-  transform:none;
-}
-body.homepage #home-main :is(#projects,#news) .carousel-dots > button::before {
-  content:"";
-  position:absolute;
-  inset:7px;
-  border-radius:50%;
-  background:rgba(255,255,255,.35);
-  transition:background .25s ease, transform .25s ease;
-  pointer-events:none;
-}
-body.homepage #home-main :is(#projects,#news) .carousel-dots > button.active::before {
-  background:var(--gold);
-  transform:scale(1.2);
-}
-body.homepage #home-main :is(#projects,#news) .carousel-dots > button:focus-visible {
-  outline:2px solid var(--gold);
-  outline-offset:-2px;
-}
-@media (prefers-reduced-motion:reduce) {
-  body.homepage #home-main :is(#projects,#news) .carousel-dots > button::before { transition:none; }
-}
+body.homepage #home-main :is(#projects,#news) .home-card-counter[hidden] { display:none; }
+body.homepage #home-main .project-carousel .home-card-counter { margin-top:.5rem; }
+body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(--gold);font-weight:700; }
 </style>
 </head>
 
@@ -685,10 +667,10 @@ GIỚI THIỆU
 </div>
 
 <div class="project-carousel position-relative">
-    <button class="carousel-nav carousel-nav-prev" aria-label="Previous dự án">
+    <button class="carousel-nav carousel-nav-prev" aria-label="Dự án trước">
         <i class="fa-solid fa-chevron-left"></i>
     </button>
-    <button class="carousel-nav carousel-nav-next" aria-label="Next dự án">
+    <button class="carousel-nav carousel-nav-next" aria-label="Dự án sau">
         <i class="fa-solid fa-chevron-right"></i>
     </button>
     <div class="project-carousel-track">
@@ -916,7 +898,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
 
 </div>
     </div>
-    <div class="carousel-dots" role="group" aria-label="Chuyển thẻ dự án nổi bật"></div>
+    <p class="home-card-counter" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
 </div>
 
 </section>
@@ -951,10 +933,10 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
 </div>
 
 <div class="project-carousel position-relative">
-    <button class="carousel-nav carousel-nav-prev" aria-label="Previous tin tức">
+    <button class="carousel-nav carousel-nav-prev" aria-label="Tin trước">
         <i class="fa-solid fa-chevron-left"></i>
     </button>
-    <button class="carousel-nav carousel-nav-next" aria-label="Next tin tức">
+    <button class="carousel-nav carousel-nav-next" aria-label="Tin sau">
         <i class="fa-solid fa-chevron-right"></i>
     </button>
     <div class="project-carousel-track">
@@ -1136,7 +1118,7 @@ Căn hộ mặt tiền Quốc lộ 1A tại Mỹ Yên, Tây Ninh, cửa ngõ ph�
         </div>
 
     </div>
-    <div class="carousel-dots" role="group" aria-label="Chuyển thẻ tin tức thị trường"></div>
+    <p class="home-card-counter" hidden><span data-carousel-current aria-hidden="true"></span><span aria-hidden="true">/</span><span data-carousel-total aria-hidden="true"></span><span class="visually-hidden" data-carousel-status role="status" aria-atomic="true"></span></p>
 </div>
 
 
@@ -1274,7 +1256,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-home-accessible-rails" defer></script>
+<script src="/js/main.js?v=20261216-home-card-counter" defer></script>
 <script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->

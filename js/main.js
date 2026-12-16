@@ -555,6 +555,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         const prev = section.querySelector('.carousel-nav-prev');
         const next = section.querySelector('.carousel-nav-next');
         const dotsContainer = section.querySelector('.carousel-dots');
+        const counter = section.querySelector('.home-card-counter');
+        const counterCurrent = counter?.querySelector('[data-carousel-current]');
+        const counterTotal = counter?.querySelector('[data-carousel-total]');
+        const counterStatus = counter?.querySelector('[data-carousel-status]');
         const cards = Array.from(section.querySelectorAll('.project-card-slide'));
 
         if (!track || !prev || !next || cards.length === 0) return;
@@ -593,6 +597,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
 
         const updateDots = () => {
+            if (counter && counterCurrent && counterTotal && counterStatus) {
+                const current = activePage + 1;
+                const label = sectionId === 'projects' ? 'Dự án nổi bật' : 'Tin tức thị trường';
+                const position = groupSize === 1 ? 'thẻ' : 'nhóm thẻ';
+                const text = `${label}: ${position} ${current} trên ${pages}.`;
+                counterCurrent.textContent = String(current).padStart(2, '0');
+                counterTotal.textContent = String(pages).padStart(2, '0');
+                if (counterStatus.textContent !== text) counterStatus.textContent = text;
+                counter.hidden = false;
+            }
             if (!dotsContainer) return;
             Array.from(dotsContainer.children).forEach((dot, index) => {
                 const isCurrent = index === activePage;
