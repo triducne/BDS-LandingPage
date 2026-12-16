@@ -33,7 +33,7 @@ body {
     border-radius: 25px;
     background:
         linear-gradient(rgba(0, 0, 0, .68), rgba(0, 0, 0, .8)),
-        url('../images/bio.png') center / cover no-repeat,
+        url('../images/bio-background.webp') center / cover no-repeat,
         var(--bio-panel);
     box-shadow: 0 25px 90px rgba(0, 0, 0, .68), 0 0 22px rgba(212, 175, 55, .08);
     text-align: center;
