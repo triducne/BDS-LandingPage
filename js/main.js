@@ -389,30 +389,50 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     };
 
-    const syncCarouselTracker = (carouselId) => {
-        const carouselEl = document.getElementById(carouselId);
-        if (!carouselEl) return;
-
-        const items = carouselEl.querySelectorAll('.carousel-item');
+    const syncCarouselTracker = (carouselEl) => {
+        const carouselId = carouselEl.id;
+        const items = Array.from(carouselEl.querySelectorAll(':scope > .carousel-inner > .carousel-item'));
         const total = items.length;
+        if (total < 2 || carouselEl.dataset.positionCounterReady === 'true') return;
+
         const progressFill = document.getElementById(`${carouselId}-progress`);
-        const counter = document.getElementById(`${carouselId}-counter`);
+        let counter = document.getElementById(`${carouselId}-counter`);
+        if (!counter) {
+            counter = document.createElement('div');
+            counter.id = `${carouselId}-counter`;
+            carouselEl.after(counter);
+        }
+        counter.classList.add('site-carousel-position');
+        const makePart = (type, value) => {
+            const part = document.createElement('span');
+            part.className = `site-carousel-${type}`;
+            part.textContent = value;
+            part.setAttribute('aria-hidden', 'true');
+            return part;
+        };
+        const current = makePart('current', '');
+        const divider = makePart('divider', '/');
+        const count = makePart('total', String(total).padStart(2, '0'));
+        const status = document.createElement('span');
+        status.className = 'site-carousel-sr';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-atomic', 'true');
+        // Auto-playing slides must not announce repeatedly while visitors are reading.
+        if (carouselEl.getAttribute('data-bs-ride') === 'carousel') status.setAttribute('aria-live', 'off');
+        counter.replaceChildren(current, divider, count, status);
+        carouselEl.dataset.positionCounterReady = 'true';
 
         const updateTracker = (index) => {
-            if (progressFill) {
-                const percentage = ((index + 1) / total) * 100;
-                progressFill.style.width = `${percentage}%`;
-            }
-            if (counter) {
-                counter.innerText = `${index + 1} / ${total}`;
-            }
+            if (!Number.isInteger(index) || index < 0 || index >= total) return;
+            if (progressFill) progressFill.style.width = `${((index + 1) / total) * 100}%`;
+            const number = index + 1;
+            current.textContent = String(number).padStart(2, '0');
+            const spoken = `Ảnh ${number} trên ${total}.`;
+            if (status.textContent !== spoken) status.textContent = spoken;
         };
-
-        // Initialize progress
-        updateTracker(0);
-
+        updateTracker(Math.max(0, items.findIndex((item) => item.classList.contains('active'))));
         carouselEl.addEventListener('slid.bs.carousel', (event) => {
-            updateTracker(event.to);
+            if (event.target === carouselEl) updateTracker(event.to);
         });
     };
 
@@ -541,11 +561,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     syncCarouselThumbnails('scheduleCarousel');
     syncCarouselThumbnails('legalCarousel');
 
-    syncCarouselTracker('amenitiesCarousel');
-    syncCarouselTracker('apartmentCarousel');
-    syncCarouselTracker('paymentCarousel');
-    syncCarouselTracker('scheduleCarousel');
-    syncCarouselTracker('legalCarousel');
+    document.querySelectorAll('.carousel.slide[id]').forEach(syncCarouselTracker);
 
     const initCarousel = (sectionId) => {
         const section = document.getElementById(sectionId);

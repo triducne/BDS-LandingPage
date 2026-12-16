@@ -45,6 +45,7 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 <link rel="stylesheet" href="/css/editorial-links.css?v=20261215a">
 <link rel="stylesheet" href="/css/project-appearance.css?v=20261216-deep-project-gold">
 <script defer src="/js/project-jump.js?v=20261215-search-toggle"></script>
+<link rel="stylesheet" href="/css/carousel-position.css?v=20261216-site-numbers">
 </head>
 <body class="project-page project-appearance terra-luxury">
 <div data-include="/shared/site-navbar.html?v=20261215-logo-clear"></div>
@@ -396,19 +397,10 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 </main>
 <div data-include="/shared/footer.html?v=16-line-spacing"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261215-floating-contact" defer></script>
+<script src="/js/main.js?v=20261216-site-carousel-position" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const layouts = document.getElementById('planCarousel');
-  const updateLayoutCount = (index) => {
-    document.getElementById('planCarousel-counter').textContent = (index + 1) + ' / 2';
-    document.getElementById('planCarousel-progress').style.width = ((index + 1) * 50) + '%';
-  };
-  if (layouts) {
-    updateLayoutCount(0);
-    layouts.addEventListener('slid.bs.carousel', event => updateLayoutCount(event.to));
-  }
   document.querySelectorAll('.terra-luxury .amenities-tabs, .terra-luxury .payment-tabs').forEach(group => {
     group.addEventListener('click', event => {
       const selected = event.target.closest('button[aria-pressed]');
