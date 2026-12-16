@@ -1,0 +1,67 @@
+# Node.js dependencies
+node_modules/
+
+# Generated image optimization artifacts
+image-refs.json
+image-refs.txt
+image-conversion-report.json
+image-update-report.json
+image-cleanup-report.json
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Ignore temporary files created by editors
+*.swp
+*.swo
+*~
+
+# Ignore downloaded junk directory that is not part of the site
+images/news/vanhdai3_files/
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Temporary and build artifacts
+tmp/
+tmp/unneeded/
+dist/
+build/
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Generated image reports (already tracked sometimes)
+image-cleanup-report.json
+image-conversion-report.json
+image-update-report.json
+image-refs.json
+image-refs.txt
+
+# Design sources
+*.psd
+*.ai
+*.xcf
+
+# Misc
+*.bak
+*~
+
+# Archive of unneeded/backup files
+/archive/
+
+# Specific backup folders moved to archive
+/archive/unneeded/
+
+# Old favicon backups
+/images/favicon-backup*/

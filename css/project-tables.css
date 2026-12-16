@@ -1,0 +1,143 @@
+/* Shared table colors for the project detail templates. No layout changes to accordions or tabs. */
+body.project-page {
+    --project-table-surface:#101010;
+    --project-table-row:#141414;
+    --project-table-heading:#1c1914;
+    --project-table-border:#655436;
+    --project-table-rule:#3b3225;
+    --project-table-paper:#f5f0e7;
+    --project-table-muted:#d8cebd;
+    --project-table-gold:#f5d68e;
+}
+body.project-page .project-data-card {
+    background:var(--project-table-surface)!important;
+    border:1px solid var(--project-table-border)!important;
+    color:var(--project-table-paper)!important;
+    box-shadow:0 12px 30px #0005!important;
+}
+body.project-page .project-data-card .project-data-table {
+    --bs-table-bg:var(--project-table-row);
+    --bs-table-color:var(--project-table-paper);
+    --bs-table-border-color:var(--project-table-rule);
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    overflow:hidden;
+    border:1px solid var(--project-table-rule);
+    border-radius:10px;
+    overflow-wrap:anywhere;
+}
+body.project-page .project-data-card .project-data-table thead th {
+    --bs-table-bg:var(--project-table-heading);
+    --bs-table-color:var(--project-table-gold);
+}
+body.project-page .project-data-card .project-data-table > :is(thead,tbody) > tr > :is(th,td) {
+    background:var(--bs-table-bg)!important;
+    border-color:var(--project-table-rule)!important;
+    color:var(--bs-table-color)!important;
+    box-shadow:none!important;
+}
+body.project-page .project-data-card .project-data-table[aria-labelledby="bang-gia"] tbody td {
+    --bs-table-color:var(--project-table-gold);
+    font-variant-numeric:tabular-nums;
+}
+body.project-page .project-data-card .project-data-table tbody tr:last-child > * {border-bottom:0}
+body.project-page .project-data-card > p {color:var(--project-table-muted)}
+/* One continuous surface for related-content accordions, including project links. */
+body:is(.project-page,.news-article) .featured-projects-card {
+    background:linear-gradient(180deg,#211c11,#171614);
+    border-color:#534629;
+}
+body:is(.project-page,.news-article) .featured-projects-card > .featured-projects-summary {
+    background:none;
+    color:var(--page-text,#f5f0e7);
+    font-weight:600;
+}
+body:is(.project-page,.news-article) .featured-projects-card > .featured-projects-list {
+    background:none;
+}
+body:is(.project-page,.news-article) .featured-projects-card .featured-projects-item,
+body:is(.project-page,.news-article) .featured-projects-card .featured-projects-item:is(:hover,:focus-visible,:active) {
+    background:none;
+    border-color:#3b3225;
+    transform:none;
+    box-shadow:none;
+}
+body:is(.project-page,.news-article) .featured-projects-card :is(.featured-projects-summary,.featured-projects-item):focus-visible {
+    outline:2px solid #f5d68e;
+    outline-offset:-2px;
+}
+
+/* Match the price summaries and pricing/payment tabs without restyling CTAs or other sections. */
+body.project-page :is(#price .info-box, #payment .info-box#price, #payment .payment-frame) {
+    background:var(--project-table-surface)!important;
+    border-color:var(--project-table-border)!important;
+    color:var(--project-table-paper)!important;
+    box-shadow:0 12px 30px #0005!important;
+}
+body.project-page #payment :is(.payment-tabs, .pay-panel ul li) {
+    background:var(--project-table-row)!important;
+    border-color:var(--project-table-rule)!important;
+    color:var(--project-table-paper)!important;
+    box-shadow:none!important;
+}
+body.project-page #payment :is(.tab-btn, .tab-btn:hover, .tab-btn:active, .tab-btn:focus-visible, .tab-btn.active) {
+    background:var(--project-table-row)!important;
+    color:var(--project-table-paper)!important;
+    border-color:var(--project-table-rule)!important;
+    box-shadow:none!important;
+    transition:none;
+    transform:none;
+}
+body.project-page #payment .tab-btn.active {
+    color:var(--project-table-gold)!important;
+    border-color:#9d8253!important;
+}
+body.project-page #payment .tab-btn:focus-visible {
+    outline:2px solid var(--project-table-gold);
+    outline-offset:2px;
+}
+body.project-page #payment .pay-panel .card-head {border-color:var(--project-table-rule)}
+body.project-page #payment .pay-panel .card-head h4 {color:var(--project-table-gold)}
+
+/* Only the accordion contents: keep section heading accents unchanged. */
+body:is(.project-page,.news-article) .featured-projects-card .featured-projects-list > .featured-projects-item:not(:last-child) {
+    border-bottom-color:transparent;
+}
+body.project-page #du-an-noi-bat-khac > p.small {
+    text-align:center;
+}
+
+/* Compact related-project, article, video and infrastructure accordions on project pages. */
+body.project-page:not(.blog-article) :is(.featured-projects-grid, #bai-viet-lien-quan .row.gy-4) {
+    --bs-gutter-y: .9rem;
+}
+body.project-page:not(.blog-article) details.featured-projects-card {
+    height:auto !important;
+    margin-bottom:0;
+}
+body.project-page:not(.blog-article) details.featured-projects-card > .featured-projects-summary {
+    display:grid;
+    grid-template-columns:2rem minmax(0,1fr) 2rem;
+    align-items:center;
+    gap:.5rem;
+    min-height:60px;
+    padding:.65rem 1rem;
+    text-align:center;
+    line-height:1.4;
+}
+body.project-page:not(.blog-article) .featured-projects-summary > span:first-child {
+    grid-column:2;
+    min-width:0;
+}
+body.project-page:not(.blog-article) .featured-projects-summary > .featured-projects-icon {
+    grid-column:3;
+    width:2rem;
+    height:2rem;
+}
+@media (max-width:767.98px) {
+    body.project-page:not(.blog-article) details.featured-projects-card > .featured-projects-summary {
+        min-height:54px;
+        padding:.55rem .75rem;
+    }
+}
