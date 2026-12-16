@@ -266,6 +266,14 @@ body.homepage #about .about-card-brief{display:none}
 #home-project-picker .project-picker-status:empty{display:none}
 </style>
 <link rel="stylesheet" href="/css/site-shell.css?v=footer-palette-20261215a">
+<style id="home-touch-scroll">
+/* Keep horizontal snapping, but don't swallow a vertical gesture starting on a card. */
+@media (max-width: 991.98px), (pointer: coarse) {
+    body.homepage :is(#projects,#news) :is(.project-carousel-track,.news-carousel-track) {
+        touch-action: auto;
+    }
+}
+</style>
 <style id="index-desktop-edge-to-edge-hero">
 @media(min-width:992px){
  body.homepage > .hero.home-bio > picture.home-desktop-banner{
@@ -445,16 +453,24 @@ body.homepage nav.site-info-navbar .home-nav-search:focus-visible {outline:2px s
     }));
     const opening = document.querySelector('.home-bio-mobile');
     const phone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
-    const syncMenu = () => {
-        const visible = phone.matches && opening.getBoundingClientRect().bottom <= 72;
-        document.body.classList.toggle('home-mobile-nav-visible', visible);
+    const setMenuVisible = bottom => {
+        document.body.classList.toggle('home-mobile-nav-visible', phone.matches && bottom <= 72);
     };
-    let frame = 0;
-    const onScroll = () => {
-        if (!phone.matches || frame) return;
-        frame = requestAnimationFrame(() => { frame = 0; syncMenu(); });
-    };
-    window.addEventListener('scroll', onScroll, {passive:true});
+    const syncMenu = () => setMenuVisible(opening.getBoundingClientRect().bottom);
+    if ('IntersectionObserver' in window) {
+        // Track the boundary instead of measuring the hero on every scroll frame.
+        const menuObserver = new IntersectionObserver(([entry]) => {
+            if (entry) setMenuVisible(entry.boundingClientRect.bottom);
+        }, {rootMargin:'-72px 0px 0px 0px',threshold:0});
+        menuObserver.observe(opening);
+        phone.addEventListener?.('change', syncMenu);
+    } else {
+        let frame = 0;
+        window.addEventListener('scroll', () => {
+            if (!phone.matches || frame) return;
+            frame = requestAnimationFrame(() => { frame = 0; syncMenu(); });
+        }, {passive:true});
+    }
     window.addEventListener('resize', syncMenu, {passive:true});
     window.addEventListener('pageshow', syncMenu);
     syncMenu();
