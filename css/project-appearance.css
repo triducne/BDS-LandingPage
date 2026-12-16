@@ -443,11 +443,25 @@ body.project-page.project-appearance .hero.project-hero :is(.hero-title,.hero-su
   text-shadow: 0 1px 2px rgba(0,0,0,.98), 0 2px 6px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.78);
 }
 body.project-page.project-appearance .hero.project-hero .hero-title {
-  color: #e8bb63 !important;
+  color: #e3b35b !important;
   -webkit-text-stroke-color: #fff;
   -webkit-text-stroke-width: 1.25px;
 }
 body.project-page.project-appearance .hero.project-hero .hero-subtitle {
   color: #fff !important;
   -webkit-text-stroke-width: .65px;
+}
+
+/* Metallic lettering sampled from the actual navbar wordmark:
+   pale upper highlight, warm gold middle, bronze at the lower edge. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  body.project-page.project-appearance .hero.project-hero .hero-title {
+    background-image: linear-gradient(180deg, #f8d783 8%, #ffe5a0 25%, #e3b35b 43%, #be7a27 83%, #d99842 100%);
+    background-size: 100% 1lh;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.93)) drop-shadow(0 1px 4px rgba(0,0,0,.68));
+  }
 }
