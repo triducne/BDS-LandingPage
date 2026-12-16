@@ -429,3 +429,8 @@ body.project-appearance .site-info-navbar .project-search-nav-button:focus-visib
         padding-inline: .5rem;
     }
 }
+
+/* Slightly brighten project hero photographs without recoloring the overlay or UI. */
+body.project-page.project-appearance .hero.project-hero > .hero-lcp {
+  filter: brightness(.66);
+}
