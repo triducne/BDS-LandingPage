@@ -89,6 +89,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const footer = document.querySelector('.site-footer');
         const homeHero = document.getElementById('home-opening');
+        const desktopHome = () => homeHero && !smallScreen.matches;
         const homeContact = document.querySelector('#home-opening [data-wide="home-bio-contacts"], .hero.home-bio .home-bio-contacts');
         const homeContactLinks = [...(homeContact?.querySelectorAll('a[href^="tel:"], a[href^="https://zalo.me/"]') || [])];
         const fastContactPhone = matchMedia('(max-width: 767.98px), (max-width: 940px) and (orientation: landscape) and (pointer: coarse)');
@@ -135,9 +136,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             const mobileBlocked = phoneHome
                 ? scrolling || !hasPassedHomeContacts() || overlapsAction()
                 : smallScreen.matches && (scrolling || overlapsAction() || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)));
-            const desktopHeroBlocked = !smallScreen.matches && homeHero && homeHero.getBoundingClientRect().bottom > (visual?.offsetTop || 0);
+            const desktopContactBlocked = desktopHome() && (scrolling || homeHero.getBoundingClientRect().bottom > (visual?.offsetTop || 0));
             const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
-                || searchPanels.some(isOnScreen) || isOnScreen(document.querySelector('.lead-project-picker[open] .lead-project-panel')) || mobileBlocked || desktopHeroBlocked);
+                || searchPanels.some(isOnScreen) || isOnScreen(document.querySelector('.lead-project-picker[open] .lead-project-panel')) || mobileBlocked || desktopContactBlocked);
             if (lastHidden === hidden) return;
             lastHidden = hidden;
             floatingActions.classList.toggle('is-hidden', hidden);
@@ -154,10 +155,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             queue();
         };
         const onScroll = () => {
-            if (smallScreen.matches) {
+            const desktop = desktopHome();
+            if (smallScreen.matches || desktop) {
                 scrolling = true;
                 clearTimeout(idleTimer);
-                const delay = fastContactPhone.matches && isFastContactPage ? (homePage ? 160 : 240) : 720;
+                const delay = desktop ? 160 : fastContactPhone.matches && isFastContactPage ? (homePage ? 160 : 240) : 720;
                 idleTimer = setTimeout(endContactScroll, delay);
             }
             queue();
