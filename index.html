@@ -84,7 +84,7 @@ content="Nguyễn Trí Đức">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@700;800&display=swap"></noscript>
 <!-- LCP image preload with responsive sizes -->
 <link rel="preload" as="image" href="/images/hero-banner.webp?v=2" media="(min-width:992px)" fetchpriority="high">
-    <link rel="stylesheet" href="/css/responsive.css?v=20261216-deep-navy">
+    <link rel="stylesheet" href="/css/responsive.css?v=20261216-lead-search">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&amp;family=Cormorant+Garamond:wght@700&amp;display=swap">
 <style>
@@ -252,26 +252,12 @@ body.homepage #about .about-card-brief{display:none}
 }
 </style>
 
-<style id="home-project-picker-style">
-#leadForm :is(#home-project-picker,#project)[hidden]{display:none!important}
-#home-project-picker > summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}
-#home-project-picker > summary::-webkit-details-marker{display:none}
-#home-project-picker .project-picker-panel{padding:8px;margin-top:6px;border:1px solid #b7954d;border-radius:10px;background:var(--bg-page);color:#f5ede0}
-#home-project-query{font-size:16px!important;margin:0;min-height:44px}
-#home-project-picker .project-picker-results{display:grid;gap:4px;max-height:13rem;overflow:auto;overscroll-behavior:contain}
-#home-project-picker .project-picker-results > input{width:100%;min-height:42px;padding:.45rem .65rem;border:1px solid #ad8e5247;border-radius:7px;background:var(--bg-surface);color:#f5ede0;text-align:left;white-space:normal;cursor:pointer;font-size:15px}
-#home-project-picker .project-picker-results > input[aria-pressed="true"]{border-color:#f0ce7b;color:#f0ce7b}
-#home-project-picker :is(summary,input):focus-visible{outline:2px solid #d4af37;outline-offset:1px}
-#home-project-picker .project-picker-status{font-size:.84rem;margin:.4rem 0 0;color:#f0ce7b}
-#home-project-picker .project-picker-status:empty{display:none}
-</style>
 <link rel="stylesheet" href="/css/site-shell.css?v=20261216-navbar-gold">
 <style id="home-touch-scroll">
 /* A single vertical page scroll on phones. Keep the card rails horizontal. */
 @media (max-width: 991.98px), (pointer: coarse) {
     body.homepage .section-search-panel,
-    body.homepage .section-search-results,
-    body.homepage #home-project-picker .project-picker-results {
+    body.homepage .section-search-results {
         max-height: none;
         overflow: visible;
         overscroll-behavior: auto;
@@ -1744,17 +1730,6 @@ class="form-select mb-3">
 <option>Destino Centro</option>
 
 </select>
-<details id="home-project-picker" class="project-picker mb-3" hidden>
-    <summary class="form-select" aria-controls="home-project-options">
-        <span class="visually-hidden">Dự án quan tâm: </span><span id="home-project-value">Dự án quan tâm</span>
-    </summary>
-    <div id="home-project-options" class="project-picker-panel">
-        <label class="visually-hidden" for="home-project-query">Tìm tên dự án</label>
-        <input id="home-project-query" class="form-control" type="search" placeholder="Tìm tên dự án…" autocomplete="off">
-        <p id="home-project-status" class="project-picker-status" role="status"></p>
-        <div id="home-project-results" class="project-picker-results" role="group" aria-label="Chọn dự án"></div>
-    </div>
-</details>
 
 <button
                 type="submit"
@@ -1828,7 +1803,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-<script src="/js/main.js?v=20261216-project-context" defer></script>
+<script src="/js/main.js?v=20261216-lead-search" defer></script>
 <script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
@@ -1837,78 +1812,6 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
 </script>
 
 
-<script>
-(() => {
-    const form = document.getElementById('leadForm');
-    const select = document.getElementById('project');
-    const picker = document.getElementById('home-project-picker');
-    const summary = picker?.querySelector('summary');
-    const label = document.getElementById('home-project-value');
-    const search = document.getElementById('home-project-query');
-    const status = document.getElementById('home-project-status');
-    const list = document.getElementById('home-project-results');
-    if (!form || !select || !picker || !summary || !search || !list || !label || !status) return;
-    const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
-    const guidanceLabel = 'Cần tư vấn chọn dự án';
-    let wantsGuidance = false;
-    const projects = Array.from(select.options, option => ({ value: option.value, label: option.value ? option.textContent.trim() : guidanceLabel }));
-    const sync = () => { label.textContent = select.value ? select.selectedOptions[0].textContent.trim() : wantsGuidance ? guidanceLabel : 'Dự án quan tâm'; };
-    const close = focus => { picker.open = false; if (focus) summary.focus(); };
-    let matches = [];
-    function choose(project) {
-        wantsGuidance = !project.value;
-        select.value = project.value;
-        select.dispatchEvent(new Event('change', { bubbles:true }));
-        close(true);
-    }
-    function render() {
-        const q = normalize(search.value);
-        const words = q ? q.split(' ') : [];
-        matches = projects.filter(p => !q || words.every(word => normalize(p.label).includes(word)));
-        list.replaceChildren();
-        for (const project of matches) {
-            // An input button preserves the form's existing submit-button lookup.
-            const option = document.createElement('input');
-            option.type = 'button';
-            option.value = project.label;
-            option.setAttribute('aria-pressed', String(project.value === select.value));
-            option.addEventListener('click', () => choose(project));
-            list.append(option);
-        }
-        status.textContent = matches.length ? '' : 'Không tìm thấy dự án phù hợp.';
-    }
-    summary.addEventListener('click', event => {
-        event.preventDefault();
-        if (picker.open) { close(false); return; }
-        sync();
-        picker.open = true;
-        search.value = '';
-        render();
-        search.focus({preventScroll:true});
-    });
-    search.addEventListener('input', render);
-    search.addEventListener('keydown', event => {
-        if (event.key === 'Enter') {
-            event.preventDefault();
-            if (search.value.trim() && matches.length) choose(matches[0]);
-        } else if (event.key === 'ArrowDown') {
-            event.preventDefault();
-            list.firstElementChild?.focus();
-        }
-    });
-    picker.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && picker.open) { event.preventDefault(); close(true); }
-    });
-    document.addEventListener('pointerdown', event => {
-        if (picker.open && !picker.contains(event.target)) close(false);
-    });
-    select.addEventListener('change', sync);
-    form.addEventListener('reset', () => { wantsGuidance = false; close(false); setTimeout(sync, 0); });
-    sync();
-    select.hidden = true;
-    picker.hidden = false;
-})();
-</script>
 <script>
 (() => {
   const nav = document.querySelector('body.homepage > nav.navbar');

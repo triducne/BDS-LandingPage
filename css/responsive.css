@@ -1185,3 +1185,45 @@ body #leadForm select#project.form-select option {
         width:26px!important; height:26px!important;
     }
 }
+
+/* A short, searchable lead-form project picker; the page remains the only scroll area. */
+#leadForm select#project[hidden] { display: none !important; }
+#leadForm .lead-project-picker > summary {
+    display: grid; grid-template-columns: minmax(0, 1fr) 12px; align-items: center;
+    column-gap: .65rem; min-height: 44px; list-style: none; cursor: pointer;
+    background-image: none; padding: .6rem .85rem; overflow-wrap: anywhere;
+}
+#leadForm .lead-project-picker > summary::-webkit-details-marker { display: none; }
+#leadForm .lead-project-picker > summary::after {
+    content: ''; grid-column: 2; grid-row: 1 / span 2; width: 8px; height: 8px;
+    border-right: 2px solid var(--gold-text, #e5c158); border-bottom: 2px solid var(--gold-text, #e5c158);
+    transform: rotate(45deg); margin-top: -3px;
+}
+#leadForm .lead-project-picker[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
+#leadForm .lead-project-picker [data-project-value] { grid-column: 1; color: var(--gold-text, #e5c158); font-size: .95rem; }
+#leadForm .lead-project-picker [data-project-value][hidden] { display: none; }
+#leadForm .lead-project-picker > summary:has([data-project-value]:not([hidden])) > span {
+    font-size: .78rem; color: var(--text-secondary, #cbd5e1);
+}
+#leadForm .lead-project-panel {
+    margin-top: .4rem; padding: .6rem; border: 1px solid var(--border-navy, #25334a);
+    border-radius: 12px; background: var(--bg-surface, #172132);
+}
+#leadForm #lead-project-search { font-size: 16px !important; min-height: 44px; margin: 0; }
+#leadForm .lead-project-status { margin: .5rem .15rem .3rem; color: var(--text-secondary, #cbd5e1); font-size: .82rem; }
+#leadForm .lead-project-results { display: grid; gap: .25rem; }
+#leadForm .lead-project-panel button[type="button"] {
+    min-height: 44px; width: 100%; padding: .45rem .65rem;
+    border: 1px solid var(--border-navy, #25334a); border-radius: 8px;
+    color: var(--text-primary, #f8fafc); background: var(--bg-page, #0e1624);
+    font-size: .9rem; text-align: left; white-space: normal; cursor: pointer;
+}
+#leadForm .lead-project-panel button.lead-project-guidance {
+    margin-top: .35rem; color: var(--gold-text, #e5c158); background: transparent;
+}
+ #leadForm .lead-project-panel button[type="button"][aria-pressed="true"] {
+    color: var(--gold-text, #e5c158); border-color: var(--gold-accent, #ddb74b);
+}
+#leadForm .lead-project-picker :is(summary, input, button):focus-visible {
+    outline: 2px solid var(--gold-accent, #ddb74b); outline-offset: 1px;
+}

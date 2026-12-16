@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const homePage = document.body.classList.contains('homepage');
         const isFastContactPage = homePage || document.body.matches('.project-page.project-appearance');
         const searchPanels = Array.from(document.querySelectorAll('.project-search-results, .section-search-panel'));
-        const protectedActions = Array.from(document.querySelectorAll('.section-search-toggle, .home-project-search, #form button[type="submit"]'));
+        const protectedActions = Array.from(document.querySelectorAll('.section-search-toggle, .home-project-search, #form button[type="submit"], #leadForm button[type="submit"]'));
         const overlapsAction = () => {
             const fixed = floatingActions.getBoundingClientRect();
             return protectedActions.some((action) => {
@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ? scrolling || !hasPassedHomeContacts() || overlapsAction()
                 : smallScreen.matches && (scrolling || overlapsAction() || (homeContact?.matches('.home-bio-contacts') && isOnScreen(homeContact)));
             const hidden = !floatingActions.contains(focused) && Boolean(editing || isOnScreen(footer)
-                || searchPanels.some(isOnScreen) || mobileBlocked);
+                || searchPanels.some(isOnScreen) || isOnScreen(document.querySelector('.lead-project-picker[open] .lead-project-panel')) || mobileBlocked);
             if (lastHidden === hidden) return;
             lastHidden = hidden;
             floatingActions.classList.toggle('is-hidden', hidden);
@@ -165,6 +165,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (event.target === document && fastContactPhone.matches && scrolling) endContactScroll();
             }, {passive:true});
         }
+        document.addEventListener('toggle', event => {
+            if (event.target.matches?.('.lead-project-picker')) queue();
+        }, true);
         const syncMotion = () => { floatingActions.style.transition = reducedMotion.matches ? 'none' : ''; };
         syncMotion();
         reducedMotion.addEventListener?.('change', syncMotion);
@@ -270,6 +273,109 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
+    const leadSelect = form?.querySelector('select#project[name="project"]');
+    if (leadSelect) {
+        leadSelect.insertAdjacentHTML('afterend', '<details class="lead-project-picker mb-3"><summary class="form-select" aria-controls="lead-project-options"><span>Dự án quan tâm</span><strong data-project-value hidden></strong></summary><div id="lead-project-options" class="lead-project-panel"><label class="visually-hidden" for="lead-project-search">Tìm theo tên dự án</label><input id="lead-project-search" class="form-control" type="search" autocomplete="off" placeholder="Tìm theo tên dự án…"><p class="lead-project-status" role="status"></p><div class="lead-project-results" role="group" aria-label="Chọn dự án"></div><button class="lead-project-guidance" type="button">Cần tư vấn chọn dự án</button></div></details>');
+        const picker = leadSelect.nextElementSibling;
+        const trigger = picker.querySelector('summary');
+        const value = picker.querySelector('[data-project-value]');
+        const input = picker.querySelector('input[type="search"]');
+        const status = picker.querySelector('[role="status"]');
+        const results = picker.querySelector('.lead-project-results');
+        const guidance = picker.querySelector('.lead-project-guidance');
+        const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+        const options = Array.from(leadSelect.options).filter(option => option.value);
+        let wantsGuidance = false;
+        let shown = [];
+        const sync = () => {
+            value.textContent = leadSelect.value ? leadSelect.selectedOptions[0].textContent.trim() : wantsGuidance ? guidance.textContent : '';
+            value.hidden = !value.textContent;
+            if (picker.open) render();
+        };
+        const choose = selected => {
+            wantsGuidance = !selected;
+            leadSelect.value = selected;
+            picker.open = false;
+            leadSelect.dispatchEvent(new Event('change', {bubbles: true}));
+            trigger.focus({preventScroll: true});
+        };
+        const makeOption = option => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = option.textContent.trim();
+            button.setAttribute('aria-pressed', String(option.value === leadSelect.value));
+            button.addEventListener('click', () => choose(option.value));
+            return button;
+        };
+        function render() {
+            const term = normalize(input.value);
+            if (!term) {
+                const ranking = [leadSelect.value, 'Arcadia At Lavila', 'The Win City', 'TT Genesis'];
+                shown = [...new Set(ranking)].map(name => options.find(option => option.value === name)).filter(Boolean).concat(options);
+                shown = [...new Set(shown)].slice(0, 3);
+                status.textContent = shown.length ? 'Gợi ý nhanh' : 'Chưa có dự án để chọn.';
+            } else {
+                const words = term.split(' ');
+                const matches = options.filter(option => words.every(word => normalize(option.textContent).includes(word)));
+                matches.sort((a, b) => Number(normalize(b.textContent).startsWith(term)) - Number(normalize(a.textContent).startsWith(term)));
+                shown = matches.slice(0, 5);
+                status.textContent = !matches.length ? 'Không tìm thấy dự án. Thử tên khác nhé.'
+                    : matches.length > 5 ? 'Hiện 5/' + matches.length + ' kết quả. Gõ thêm để lọc.'
+                    : matches.length + ' kết quả';
+            }
+            results.replaceChildren(...shown.map(makeOption));
+            guidance.setAttribute('aria-pressed', String(wantsGuidance && !leadSelect.value));
+        }
+        trigger.addEventListener('click', event => {
+            event.preventDefault();
+            picker.open = !picker.open;
+            if (picker.open) {
+                input.value = '';
+                render();
+                if (matchMedia('(pointer: fine)').matches) input.focus({preventScroll: true});
+            }
+        });
+        trigger.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowDown') return;
+            event.preventDefault();
+            if (!picker.open) {
+                picker.open = true;
+                input.value = '';
+                render();
+            }
+            input.focus({preventScroll: true});
+        });
+        input.addEventListener('input', render);
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                if (!event.isComposing && normalize(input.value) && shown.length === 1) choose(shown[0].value);
+            } else if (event.key === 'ArrowDown' && results.firstElementChild) {
+                event.preventDefault();
+                results.firstElementChild.focus();
+            }
+        });
+        picker.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && picker.open) {
+                event.preventDefault();
+                picker.open = false;
+                trigger.focus({preventScroll: true});
+            }
+        });
+        document.addEventListener('pointerdown', event => {
+            if (picker.open && !picker.contains(event.target)) picker.open = false;
+        });
+        guidance.addEventListener('click', () => choose(''));
+        leadSelect.addEventListener('change', sync);
+        form.addEventListener('reset', () => {
+            wantsGuidance = false;
+            picker.open = false;
+            setTimeout(sync, 0);
+        });
+        sync();
+        leadSelect.hidden = true;
+    }
+
     // Carry a known project through the standalone Contact page to the homepage form.
     if (location.pathname === '/contact.html' && leadProjects.has(incomingSlug)) {
         for (const link of document.querySelectorAll('a[href="/#contact"]')) {
@@ -316,7 +422,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     })();
 
     if (form) {
-        const btn = form.querySelector("button");
+        const btn = form.querySelector('button[type="submit"], button:not([type])');
         const originalText = btn ? btn.innerText : '';
         let pendingLeadId = '';
         let pendingLeadKey = '';
