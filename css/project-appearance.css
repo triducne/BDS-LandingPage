@@ -1,4 +1,4 @@
-/* Shared appearance for the ten canonical project pages. Keep the hero and project content intact. */
+/* Shared appearance for the ten canonical project pages. Keep project content and layout intact. */
 body.project-page.project-appearance {
     --project-appearance-canvas: #080808;
     --project-appearance-section: #080808;
@@ -428,4 +428,41 @@ body.project-appearance .site-info-navbar .project-search-nav-button:focus-visib
     body.project-appearance .site-info-navbar .navbar-nav .nav-link {
         padding-inline: .5rem;
     }
+}
+
+/* Project hero palette only; original images, crop and layout stay intact. */
+body.project-page.project-appearance .hero.project-hero {
+  --project-hero-ink: #f4efe3;
+  --project-hero-button: #e9c776;
+  background-color: #080808 !important;
+}
+body.project-page.project-appearance .hero.project-hero > .hero-lcp {
+  filter: none !important;
+}
+body.project-page.project-appearance .hero.project-hero::before {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(0,0,0,.62) 0%, rgba(0,0,0,.54) 35%, rgba(0,0,0,.14) 79%),
+    linear-gradient(180deg, rgba(0,0,0,.18), transparent 26%, transparent 67%, rgba(8,8,8,.73)) !important;
+}
+body.project-page.project-appearance .hero.project-hero > :is(.hero-content,.hero-text) {
+  z-index: 2;
+}
+body.project-page.project-appearance .hero.project-hero :is(.hero-title,.hero-subtitle) {
+  color: var(--project-hero-ink) !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.85);
+}
+body.project-page.project-appearance .hero.project-hero .hero-actions .hero-btn {
+  background: var(--project-hero-button) !important;
+  border-color: var(--project-hero-button) !important;
+  color: #14110c !important;
+}
+body.project-page.project-appearance .hero.project-hero .hero-actions .hero-btn:is(:hover,:focus-visible) {
+  background: #f4d58d !important;
+  border-color: #f4d58d !important;
+}
+@media (max-width: 767.98px) {
+  body.project-page.project-appearance .hero.project-hero::before {
+    background: linear-gradient(180deg, rgba(0,0,0,.17), rgba(0,0,0,.62) 36%, rgba(0,0,0,.65) 69%, rgba(8,8,8,.77)) !important;
+  }
 }
