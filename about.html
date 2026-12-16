@@ -8,7 +8,6 @@
     <link rel="canonical" href="https://triducrealty.com/about.html">
     <link rel="icon" href="/images/favicon-32x32.png" type="image/png">
     <meta name="theme-color" content="#0E1624">
-    <link rel="preload" href="/images/hero-banner.webp?v=2" as="image" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Montserrat:wght@700;800&display=swap">
@@ -118,7 +117,7 @@ body.about-personal #quang-cao .disclosure-terms {
   body.about-personal #about #quang-cao {margin-top:clamp(12px,2.5svh,20px)!important;padding:clamp(12px,4vw,18px)}
 }
 </style>
-<link rel="stylesheet" href="/css/site-shell.css?v=20261216-deep-navy">
+<link rel="stylesheet" href="/css/site-shell.css?v=20261216-navbar-gold">
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-arcadia-hero-sync">
 <style id="about-expanded-shared-style">
 body.about-personal .about-hero-shared {
@@ -132,7 +131,7 @@ body.about-personal .about-expanded {
   color:var(--text-secondary,#cbd5e1);text-align:left;
 }
 body.about-personal .about-expanded p {margin:0;color:inherit;font-size:clamp(.94rem,1.55vw,1.02rem);line-height:1.7;text-align:left}
-body.about-personal .about-expanded h3 {margin:0 0 .35rem;color:var(--gold-text,#e5c158);font-size:clamp(1.03rem,2.12vw,1.24rem);line-height:1.3;text-align:left;text-transform:none}
+body.about-personal .about-expanded h2 {margin:0 0 .35rem;color:var(--gold-text,#e5c158);font-size:clamp(1.03rem,2.12vw,1.24rem);line-height:1.3;text-align:left;text-transform:none}
 body.about-personal .about-expanded-intro {display:grid;grid-template-columns:8.25rem minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,1.6rem)}
 body.about-personal .about-expanded-intro strong {color:var(--text-primary,#f8fafc)}
 body.about-personal .about-expanded-portrait .avatar {display:block;width:8.25rem;height:8.25rem;margin:0}
@@ -149,26 +148,32 @@ body.about-personal .about-expanded-projects {justify-self:start}
   body.about-personal .about-shared-disclosure {font-size:.71rem}
 }
 </style>
+<style id="about-reading-without-hero">
+html body.about-personal main > #about.about-reading-start {
+  display:block;min-height:0;
+  padding-block:clamp(96px,10vw,120px) clamp(18px,4vw,36px)!important;
+}
+html body.about-personal #about.about-reading-start #profile-title {
+  width:min(100%,50rem);margin:0 auto clamp(12px,2.5vw,22px)!important;
+  color:var(--gold-text,#e5c158);
+  font-size:clamp(1.42rem,4.8vw,2.35rem)!important;line-height:1.14!important;
+  text-align:left!important;text-transform:none;
+}
+html body.about-personal #about.about-reading-start #profile-title::after {margin-inline:0 auto}
+html body.about-personal #about .about-operations {padding-inline-start:.8rem;border-inline-start:2px solid var(--border-gold,#d4af3760)}
+html body.about-personal #about .about-operations p+p {margin-top:.25rem}
+@media (max-width:767.98px){
+  html body.about-personal main > #about.about-reading-start {padding-block:84px 18px!important}
+  html body.about-personal #about.about-reading-start #profile-title {width:min(100%,460px)}
+}
+</style>
 </head>
 <body class="homepage site-info-page about-personal">
     <div data-include="/shared/privacy-navbar.html"></div>
     <main>
-        <section class="hero about-opening" aria-labelledby="page-title">
-            <img class="hero-lcp" src="/images/hero-banner.webp?v=2" alt="" aria-hidden="true" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
-            <div class="hero-text">
-                <img class="about-mobile-only about-portrait-mini" src="/images/avatar-triduc-mobile.webp" width="80" height="80" alt="Nguyễn Trí Đức" decoding="async">
-                <h1 id="page-title">Giới thiệu Trí Đức Realty</h1>
-                <p class="hero-subtitle">Tư vấn bất động sản độc lập tại Tây và Nam Sài Gòn.</p>
-                <div class="about-mobile-copy about-hero-shared">
-                    <div class="about-mobile-actions"><a class="btn btn-gold" href="/contact.html">Liên hệ em Đức</a><a class="about-mobile-more" href="#about">Xem chi tiết</a></div>
-                </div>
-                <a class="about-shared-disclosure" href="#quang-cao">Công khai quảng cáo và tiếp thị</a>
-            </div>
-        </section>
-
-        <section id="about" class="section" aria-labelledby="profile-title">
+        <section id="about" class="section about-reading-start" aria-labelledby="profile-title">
             <div class="container">
-                <h2 id="profile-title" class="title">Nguyễn Trí Đức</h2>
+                <h1 id="profile-title" class="title">Giới thiệu Trí Đức Realty</h1>
                 <div class="about-expanded" id="gioi-thieu-chi-tiet">
                     <div class="about-expanded-intro">
                         <div class="about-expanded-portrait">
@@ -183,19 +188,19 @@ body.about-personal .about-expanded-projects {justify-self:start}
                     </div>
 
                     <section aria-labelledby="about-nhu-cau">
-                        <h3 id="about-nhu-cau">Bắt đầu từ nhu cầu của anh chị</h3>
+                        <h2 id="about-nhu-cau">Bắt đầu từ nhu cầu của anh chị</h2>
                         <p>Khi tư vấn, em thường hỏi trước ba điều: anh chị mua để ở hay đầu tư, ngân sách dự kiến bao nhiêu và muốn nhận nhà khi nào. Nếu mua để ở, em cùng anh chị xem đường đi làm, trường học, chỗ gửi xe và cách bố trí căn hộ. Nếu mua để đầu tư, em ưu tiên xem số tiền cần chuẩn bị theo từng đợt, chi phí giữ căn và những giả định đằng sau mức thuê kỳ vọng.</p>
                     </section>
                     <section aria-labelledby="about-so-sanh">
-                        <h3 id="about-so-sanh">So sánh cụ thể trước khi chọn căn</h3>
+                        <h2 id="about-so-sanh">So sánh cụ thể trước khi chọn căn</h2>
                         <p>Khi cân nhắc hai căn, em cùng anh chị đặt lên bàn cân giá bán, diện tích sử dụng, lịch thanh toán, phí quản lý và những khoản có thể phát sinh sau khi nhận nhà. Em cũng chỉ ra điểm nào cần xem tận nơi, chẳng hạn lối vào dự án giờ cao điểm hoặc ánh sáng thực tế trong phòng. Với giá và chính sách, em ghi rõ đâu là thông tin tham khảo để anh chị đối chiếu lại trước khi quyết định.</p>
                     </section>
                     <section aria-labelledby="about-dong-hanh">
-                        <h3 id="about-dong-hanh">Đồng hành từ lúc đi xem đến khi nhận nhà</h3>
+                        <h2 id="about-dong-hanh">Đồng hành từ lúc đi xem đến khi nhận nhà</h2>
                         <p>Em hỗ trợ anh chị chuẩn bị câu hỏi khi đi xem dự án, ghi lại những giấy tờ cần kiểm tra và theo dõi các mốc thanh toán, bàn giao. Với thông tin hạ tầng, em phân biệt công trình đã sử dụng được với công trình còn trong kế hoạch, để anh chị cân nhắc dựa trên điều kiện đi lại thực tế.</p>
                     </section>
                     <section aria-labelledby="about-minh-bach">
-                        <h3 id="about-minh-bach">Tư vấn miễn phí, thông tin minh bạch</h3>
+                        <h2 id="about-minh-bach">Tư vấn miễn phí, thông tin minh bạch</h2>
                         <p>Nếu bài viết là quảng cáo, được tài trợ hoặc có liên kết mang lại hoa hồng tiếp thị, em ghi rõ ngay trong bài hoặc cạnh liên kết.</p>
                     </section>
                     <p>Nếu anh chị đang phân vân giữa vài dự án, cứ <a href="/contact.html">liên hệ em Đức</a> và gửi khu vực, ngân sách cùng thời điểm muốn nhận nhà. Mình bắt đầu từ những tiêu chí đó để lọc ra các lựa chọn đáng đi xem.</p>
@@ -214,6 +219,6 @@ body.about-personal .about-expanded-projects {justify-self:start}
             </div>
         </section>
     </main>
-    <div data-include="/shared/footer.html?v=13"></div>
+    <div data-include="/shared/footer.html?v=20261216-footer-spacing"></div>
 </body>
 </html>
