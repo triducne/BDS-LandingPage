@@ -1276,9 +1276,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <style id="home-contact-app-colors-dec17">
 /* Homepage hero only. Keep the tap area without a visible frame. */
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts {
-  --home-zalo-blue:#64c5ff;
-  --home-phone-green:#63e397;
-  --home-facebook-blue:#89afff;
+  --home-zalo-blue:#0068ff;
+  --home-phone-green:#34c759;
+  --home-facebook-blue:#0866ff;
 }
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts a.zalo:any-link {
   display:flex;
@@ -1304,6 +1304,27 @@ html body.homepage #home-opening.home-hero-dec17 .hero-contacts .secondary a {
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:is(:hover,:focus-visible) {
   text-decoration:underline;
   text-underline-offset:.23em;
+}
+
+/* Very light edge for blue lettering over the dark photo, not a button frame. */
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts :is(.zalo, .secondary a[href*="facebook.com"]) {
+  text-shadow:0 0 1.5px #d6e9ffb3,0 2px 6px #050d1d;
+}
+html body.homepage #home-opening.home-hero-dec17 .quick {
+  background:linear-gradient(90deg,#0e17271a,#121e32aa 28%,#121e32aa 72%,#0e17271a);
+  border-block-color:#e9c46e70;
+}
+html body.homepage #home-opening.home-hero-dec17 .quick a {
+  font-weight:700;
+  color:#fff5da;
+  text-shadow:0 1px 6px #050d1d;
+}
+html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
+  stroke-width:1.85;
+  color:#f7d98b;
+}
+html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visible) {
+  color:#ffe5a4;
 }
 </style>
 </head>
