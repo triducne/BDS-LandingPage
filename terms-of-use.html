@@ -20,6 +20,17 @@
 <link rel="stylesheet" href="/css/site-shell.css?v=20261216-deep-navy">
 <link rel="stylesheet" href="/css/privacy-policy.css?v=20261216-deep-navy">
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-content-type">
+<style id="terms-disclosure-jump">
+html body.terms-page #minh-bach-noi-dung-title .policy-disclosure-jump {
+  display:inline-flex;align-items:center;gap:.6rem;max-width:100%;color:inherit !important;text-decoration:none !important;
+}
+html body.terms-page #minh-bach-noi-dung-title .policy-disclosure-jump:is(:hover,:focus-visible) span:last-child {
+  text-decoration:underline;text-underline-offset:.22em;
+}
+html body.terms-page #minh-bach-noi-dung-title .policy-disclosure-jump:focus-visible {
+  outline:2px solid var(--gold-text,#e5c158);outline-offset:4px;border-radius:4px;
+}
+</style>
 </head>
 <body class="homepage site-info-page terms-page">
     <div data-include="/shared/privacy-navbar.html"></div>
@@ -44,7 +55,7 @@
             <ol>
               <li><a href="#thong-tin-du-an"><span aria-hidden="true">01</span>Thông tin dự án</a></li>
               <li><a href="#tu-van-va-giao-dich"><span aria-hidden="true">02</span>Tư vấn và giao dịch</a></li>
-              <li><a href="#minh-bach-noi-dung"><span aria-hidden="true">03</span>Quảng cáo và tiếp thị</a></li>
+              <li><a href="/about.html#quang-cao"><span aria-hidden="true">03</span>Quảng cáo và tiếp thị</a></li>
               <li><a href="#du-lieu-va-lien-he"><span aria-hidden="true">04</span>Dữ liệu và liên hệ</a></li>
             </ol>
           </details>
@@ -59,7 +70,7 @@
             <div class="policy-card-body"><p>Biểu mẫu chỉ dùng để gửi yêu cầu tư vấn. Website không xử lý thanh toán. Nếu quyết định giao dịch, anh/chị cần xác minh đơn vị tiếp nhận, hợp đồng và thông tin thanh toán qua kênh chính thức của dự án.</p></div>
           </section>
           <section class="policy-card" id="minh-bach-noi-dung" aria-labelledby="minh-bach-noi-dung-title" tabindex="-1">
-            <h2 id="minh-bach-noi-dung-title"><span class="policy-num" aria-hidden="true">03</span><span>Quảng cáo và tiếp thị</span></h2>
+            <h2 id="minh-bach-noi-dung-title"><a class="policy-disclosure-jump" href="/about.html#quang-cao"><span class="policy-num" aria-hidden="true">03</span><span>Quảng cáo và tiếp thị</span></a></h2>
             <div class="policy-card-body"><p>Xem <a href="/about.html#quang-cao">cách Trí Đức Realty công khai quảng cáo, tài trợ và liên kết tiếp thị</a>.</p></div>
           </section>
           <section class="policy-card policy-contact" id="du-lieu-va-lien-he" aria-labelledby="du-lieu-va-lien-he-title" tabindex="-1">

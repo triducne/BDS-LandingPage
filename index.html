@@ -1055,6 +1055,17 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
     body.homepage > .floating[data-contact-ready]:not(.is-hidden) {visibility:visible;pointer-events:auto}
 }
 </style>
+<style id="home-lead-outline">
+html body.homepage #contact #leadForm > button.btn-gold[type=submit] {
+  background:transparent !important;border:1px solid #d6b575 !important;
+  border-radius:12px !important;color:#f2dfb3 !important;box-shadow:none !important;
+  min-height:44px;text-shadow:none !important;
+}
+html body.homepage #contact #leadForm > button.btn-gold[type=submit]:is(:hover,:focus-visible,:active) {
+  background-color:rgba(214,181,117,.09) !important;border-color:#efd6a0 !important;color:#fff1ce !important;
+}
+html body.homepage #contact #leadForm > button.btn-gold[type=submit]:focus-visible {outline:2px solid #f2dfb3;outline-offset:3px;}
+</style>
 </head>
 
 <body class="homepage">
