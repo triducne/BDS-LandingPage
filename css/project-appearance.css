@@ -466,3 +466,32 @@ body.project-page.project-appearance .hero.project-hero .hero-subtitle {
     filter: drop-shadow(0 2px 2px rgba(0,0,0,.93)) drop-shadow(0 1px 4px rgba(0,0,0,.68));
   }
 }
+
+/* Project reading headings align to their content edge. */
+html body.project-page.project-appearance
+  :is(#overview,#location,#partners,#payment,#price:not(.cta-repeat),#legal,#schedule,#faq) > .container > :is(h2,h3,h4),
+html body.project-page.project-appearance #location .wincity-location > :is(h2,h3,h4),
+html body.project-page.project-appearance
+  :is(#overview,#location,#partners,#payment,#price:not(.cta-repeat),#legal,#schedule,#faq)
+  :is(h3,h4):not(:where(.hero *, .carousel *, .quick-card *, .cta-repeat *, .project-lead *, form *, #form *, .project-card *, .related-list *, .contact-copy *)),
+html body.project-page.project-appearance #plan .info-box :is(h3,h4),
+html body.project-page.project-appearance section.section > .container > h2.title.mb-4,
+html body.project-page.project-appearance #bai-viet-lien-quan > .container > h2.title {text-align:left !important}
+html body.project-page.project-appearance
+  :is(#overview,#location,#partners,#payment,#price:not(.cta-repeat),#legal,#schedule,#faq) > .container > :is(h2,h3,h4).title,
+html body.project-page.project-appearance #location .wincity-location > :is(h2,h3,h4).title,
+html body.project-page.project-appearance
+  :is(#overview,#location,#partners,#payment,#price:not(.cta-repeat),#legal,#schedule,#faq)
+  :is(h3,h4).title:not(:where(.hero *, .carousel *, .quick-card *, .cta-repeat *, .project-lead *, form *, #form *, .project-card *, .related-list *, .contact-copy *)),
+html body.project-page.project-appearance #plan .info-box :is(h3,h4).title,
+html body.project-page.project-appearance section.section > .container > h2.title.mb-4,
+html body.project-page.project-appearance #bai-viet-lien-quan > .container > h2.title {display:block;align-self:stretch;justify-self:stretch}
+html body.project-page.project-appearance
+  :is(#overview,#location,#partners,#payment,#price:not(.cta-repeat),#legal,#schedule,#faq) > .container > :is(h2,h3,h4).title::after,
+html body.project-page.project-appearance #location .wincity-location > :is(h2,h3,h4).title::after,
+html body.project-page.project-appearance
+  :is(#overview,#location,#partners,#payment,#price:not(.cta-repeat),#legal,#schedule,#faq)
+  :is(h3,h4).title:not(:where(.hero *, .carousel *, .quick-card *, .cta-repeat *, .project-lead *, form *, #form *, .project-card *, .related-list *, .contact-copy *))::after,
+html body.project-page.project-appearance #plan .info-box :is(h3,h4).title::after,
+html body.project-page.project-appearance section.section > .container > h2.title.mb-4::after,
+html body.project-page.project-appearance #bai-viet-lien-quan > .container > h2.title::after {margin-inline:0 auto}
