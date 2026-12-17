@@ -1066,6 +1066,227 @@ html body.homepage #contact #leadForm > button.btn-gold[type=submit]:is(:hover,:
 }
 html body.homepage #contact #leadForm > button.btn-gold[type=submit]:focus-visible {outline:2px solid #f2dfb3;outline-offset:3px;}
 </style>
+<style id="home-mobile-dock-dec17">
+/* Homepage: a mobile contact-first hero with four thumb-accessible shortcuts. */
+@media (max-width:767.98px) {
+  html:has(> body.homepage #home-opening.home-mobile-dock) {
+    scroll-padding-bottom:calc(87px + env(safe-area-inset-bottom, 0px));
+  }
+  body.homepage:has(#home-opening.home-mobile-dock) {
+    padding-bottom:calc(75px + env(safe-area-inset-bottom, 0px));
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock {
+    --dock-edge: max(10px, env(safe-area-inset-bottom, 0px));
+    --hero-gold: #efd49a;
+    isolation:auto;
+    min-height:100svh;
+    background-color:#0e1624;
+    background-image:
+      linear-gradient(180deg,#0c1525f5 0%,#101a2be0 27%,#0b172ac9 56%,#0a182b72 76%,#0b15264d 91%,#0b1526aa 100%),
+      url('/images/home-hero-landmark81-doc.webp');
+    background-position:center,52% 62%;
+    background-size:cover;
+    background-repeat:no-repeat;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .inner {
+    width:min(100%,455px);
+    padding:clamp(19px,4svh,40px) clamp(13px,4.3vw,24px) calc(80px + var(--dock-edge));
+    margin:auto;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .profile {margin:0 0 clamp(13px,2.8svh,24px)}
+  #home-opening.home-hero-dec17.home-mobile-dock .portrait {
+    width:clamp(108px,min(38vw,20svh),168px);
+    margin:0 auto clamp(14px,2.8svh,24px);
+    border:3px solid #e9c683;
+    outline:1px solid #c9a45dbb;
+    outline-offset:4px;
+    box-shadow:0 0 26px #e5be6430,0 9px 25px #07111c80;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock #home-title {
+    font-size:clamp(26px,8.75vw,43px)!important;
+    line-height:1.14!important;
+    margin-block:0 3px!important;
+    white-space:normal;
+    text-wrap:balance;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .role {
+    margin:0; font-size:clamp(13px,3.88vw,17px);line-height:1.38;color:#fff9ed;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .region {
+    margin:3px 0 0;font-size:clamp(12px,3.38vw,15px);line-height:1.4;color:#dbe3ee;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock a.zalo {
+    width:min(100%,352px);
+    min-height:48px;height:auto;
+    margin-inline:auto;
+    padding-block:7px;
+    border-radius:999px;
+    border:1px solid #f1d59a;
+    background:linear-gradient(110deg,#c39b55,#f2d89e 51%,#cca963);
+    box-shadow:0 5px 23px #070f1d77;
+    text-shadow:none;
+    color:#111a28!important;
+    font-size:clamp(14px,3.88vw,17px);
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock a.zalo:is(:hover,:focus-visible){filter:brightness(1.07);color:#111a28!important}
+  #home-opening.home-hero-dec17.home-mobile-dock .secondary {
+    margin:4px auto 0;width:fit-content;max-width:100%;
+    grid-template-columns:auto 12px auto;
+    align-items:center;justify-content:center;column-gap:6px;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .secondary a:first-child{grid-column:1;grid-row:1}
+  #home-opening.home-hero-dec17.home-mobile-dock .secondary a:last-child{grid-column:3;grid-row:1}
+  #home-opening.home-hero-dec17.home-mobile-dock .secondary::after {
+    content:"";position:static;width:4px;height:4px;border-radius:50%;
+    align-self:center;justify-self:center;grid-column:2;grid-row:1;
+    background:#dbbf87;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .secondary a {font-size:clamp(12px,3.5vw,14.5px);min-height:44px}
+  #home-opening.home-hero-dec17.home-mobile-dock .note {
+    margin:0;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:3px 6px;
+    font-size:clamp(10.25px,3.04vw,12.5px);
+    line-height:1.42;
+    color:#e7edf5;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .note .icon{width:14px;height:14px}
+  #home-opening.home-hero-dec17.home-mobile-dock .pledge-sep{font-size:13px}
+  #home-opening.home-hero-dec17.home-mobile-dock .quick {
+    position:fixed;
+    z-index:1015;
+    left:50%;
+    bottom:var(--dock-edge);
+    transform:translateX(-50%);
+    width:min(calc(100% - 24px),456px);
+    padding:5px 4px;
+    margin:0;
+    border:1px solid #ad925673;
+    border-radius:19px;
+    background:#101d2fee;
+    box-shadow:0 8px 24px #030813a6,inset 0 1px 0 #f6dfa315;
+    -webkit-backdrop-filter:blur(13px);
+    backdrop-filter:blur(13px);
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .quick a {
+    min-height:52px;
+    border-radius:12px;
+    gap:3px;
+    font-size:clamp(10.75px,3.1vw,13px);
+    color:#f6efde;
+  }
+  #home-opening.home-hero-dec17.home-mobile-dock .quick a .icon{width:23px;height:23px;color:var(--hero-gold)}
+  #home-opening.home-hero-dec17.home-mobile-dock .quick a:is(:hover,:focus-visible){outline-offset:-2px;background:#d9b97219}
+  html body.homepage:has(#home-opening.home-mobile-dock) .floating{
+    bottom:calc(75px + max(10px, env(safe-area-inset-bottom, 0px)))!important;
+  }
+}
+</style>
+<style id="home-desktop-editorial-dec17">
+.homepage .home-desktop-zalo,.homepage .hero-desktop-kicker{display:none}
+@media (min-width:768px){
+ #home-opening.home-hero-dec17.home-mobile-dock{
+   background:linear-gradient(90deg,#091426f2 0%,#0a1528cf 35%,#10192b56 69%,#1017263d 100%),linear-gradient(0deg,#0b15265c,transparent 45%),url('/images/hero-banner.webp?v=2') center 53% / cover no-repeat;
+   background-size:cover;
+   min-height:100svh;
+   isolation:auto;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .inner{
+   width:min(100% - clamp(44px,12vw,174px),1210px);
+   display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);
+   grid-template-rows:repeat(7,auto);
+   align-content:center;align-items:start;
+   column-gap:clamp(22px,6vw,100px);
+   margin:auto;padding:clamp(94px,13svh,134px) 0 clamp(36px,7svh,72px);
+   text-align:left;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .profile{display:contents}
+ #home-opening.home-hero-dec17.home-mobile-dock .hero-desktop-kicker{
+   display:block;grid-row:1;grid-column:1;justify-self:start;margin:0 0 12px;
+   padding:6px 12px;border:1px solid #e6c887;border-radius:999px;
+   background:linear-gradient(110deg,#caa465,#f1d79e,#c9a15e);
+   color:#131e2c;font-size:11px;font-weight:800;letter-spacing:.075em;line-height:1.25;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .portrait{
+   grid-column:2;grid-row:1 / span 7;align-self:center;justify-self:center;
+   width:clamp(205px,30vw,408px);max-width:95%;margin:0;
+   border:4px solid #e7c381;outline:1px solid #f0d69dbb;outline-offset:7px;
+   box-shadow:0 0 40px #e0b75b30,0 14px 36px #050b178a;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock #home-title{
+   grid-column:1;grid-row:2;text-align:left;white-space:nowrap;text-wrap:normal;
+   font-size:clamp(32px,4.9vw,69px)!important;
+   line-height:1.04!important;
+   margin:0 0 7px!important;
+   letter-spacing:.015em!important;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .role{
+   grid-column:1;grid-row:3;text-align:left;margin:0;
+   font-size:clamp(15.5px,1.63vw,24px);line-height:1.36;color:#fff8ea;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .region{
+   grid-column:1;grid-row:4;text-align:left;margin:3px 0 0;
+   font-size:clamp(13.5px,1.28vw,19px);line-height:1.4;color:#e0e7f0;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .hero-contacts{
+   grid-column:1;grid-row:5;width:min(100%,319px);margin:clamp(15px,3svh,28px) 0 0;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .hero-contacts .zalo{
+   border-radius:999px;
+   height:auto;min-height:49px;padding-block:7px;
+   border:1px solid #f1d59a;
+   background:linear-gradient(100deg,#c69d59,#f0d59a 50%,#caa764);
+   color:#101a29!important;text-shadow:none;font-size:clamp(15px,1.28vw,19px);
+   box-shadow:0 5px 22px #030b176a;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .hero-contacts .zalo:is(:hover,:focus-visible){filter:brightness(1.08)}
+ #home-opening.home-hero-dec17.home-mobile-dock .secondary{
+   width:fit-content;max-width:100%;margin:4px auto 0;
+   grid-template-columns:auto 10px auto;gap:6px;align-items:center;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .secondary a:first-child{grid-column:1;grid-row:1}
+ #home-opening.home-hero-dec17.home-mobile-dock .secondary a:last-child{grid-column:3;grid-row:1}
+ #home-opening.home-hero-dec17.home-mobile-dock .secondary::after{
+   content:"";position:static;grid-column:2;grid-row:1;justify-self:center;width:4px;height:4px;border-radius:50%;background:#dbbf87;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .note{
+   grid-column:1;grid-row:6;margin:0;width:min(100%,319px);color:#e3e9f0;font-size:clamp(11px,1vw,13px);
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .quick{
+   grid-column:1;grid-row:7;width:min(100%,390px);padding:5px 0;margin:12px 0 0;
+ }
+}
+@media (min-width:992px){
+ html body.homepage nav.site-info-navbar.home-dock-header > .container{
+   display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+   column-gap:clamp(10px,1.65vw,24px);
+ }
+ html body.homepage nav.site-info-navbar.home-dock-header .navbar-brand{margin:0}
+ html body.homepage nav.site-info-navbar.home-dock-header #menu{display:none!important}
+ html body.homepage nav.site-info-navbar.home-dock-header .home-nav-search{grid-column:3;grid-row:1;margin:0}
+ html body.homepage nav.site-info-navbar.home-dock-header .home-desktop-zalo{
+   display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+   grid-column:4;grid-row:1;
+   border-radius:999px;padding:0 clamp(11px,1.2vw,18px);
+   background:linear-gradient(110deg,#c9a15e,#f0d69f 56%,#cba761);
+   color:#121c29!important;text-decoration:none;font-size:clamp(11px,1.05vw,14px);font-weight:700;white-space:nowrap;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .quick{
+   position:fixed;z-index:1040;top:0;left:50%;transform:translateX(-50%);
+   width:fit-content;max-width:42vw;min-height:76px;
+   grid-template-columns:repeat(4,auto);align-content:center;gap:clamp(5px,1.4vw,20px);
+   margin:0;padding:0; border:0;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .quick a{
+   min-height:44px;padding-inline:clamp(5px,.7vw,12px);
+   font-size:clamp(12px,1.16vw,16px);color:#f8f0df;
+ }
+ #home-opening.home-hero-dec17.home-mobile-dock .quick a .icon{display:none}
+ #home-opening.home-hero-dec17.home-mobile-dock .quick a:hover{color:#efcf8d}
+}
+</style>
 </head>
 
 <body class="homepage">
@@ -1264,8 +1485,8 @@ html body.homepage #contact #leadForm > button.btn-gold[type=submit]:focus-visib
 <symbol id="tdr17-facebook" viewBox="0 0 24 24"><path d="M15.5 5h-2A2.5 2.5 0 0 0 11 7.5V20m-3-9h7"/></symbol>
 <symbol id="tdr17-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zm-3-10 2 2 4-4"/></symbol>
 </defs></svg>
-<section id="home-opening" data-home-opening class="home-hero-dec17" aria-labelledby="home-title"><div class="space" aria-hidden="true"></div><div class="inner">
-<section class="profile"><div class="portrait"><img src="/images/avatar-triduc-mobile.webp" width="720" height="960" decoding="async" alt="Chân dung Nguyễn Trí Đức"></div><h1 id="home-title">NGUYỄN TRÍ ĐỨC</h1><p class="role" data-wide="home-bio-role">Tư vấn bất động sản độc lập</p><p class="region" data-wide="home-bio-intro">Khu Nam &amp; Tây Sài Gòn</p></section>
+<section id="home-opening" data-home-opening class="home-hero-dec17 home-mobile-dock" aria-labelledby="home-title"><div class="space" aria-hidden="true"></div><div class="inner">
+<section class="profile"><div class="portrait"><img src="/images/avatar-triduc-mobile.webp" width="720" height="960" decoding="async" alt="Chân dung Nguyễn Trí Đức"></div><p class="hero-desktop-kicker">TƯ VẤN ĐỘC LẬP</p><h1 id="home-title">NGUYỄN TRÍ ĐỨC</h1><p class="role" data-wide="home-bio-role">Tư vấn bất động sản độc lập</p><p class="region" data-wide="home-bio-intro">Khu Nam &amp; Tây Sài Gòn</p></section>
 <nav data-home-link-group class="quick" aria-label="Đi nhanh"><a href="/about.html"><svg class="icon" aria-hidden="true"><use href="#tdr17-user"/></svg>Giới thiệu</a><a href="#projects"><svg class="icon" aria-hidden="true"><use href="#tdr17-tower"/></svg>Dự án</a><a href="#news"><svg class="icon" aria-hidden="true"><use href="#tdr17-news"/></svg>Tin tức</a><a href="#contact"><svg class="icon" aria-hidden="true"><use href="#tdr17-date"/></svg>Đăng ký</a></nav>
 <nav class="hero-contacts home-bio-contacts" data-wide="home-bio-contacts" aria-label="Kênh liên hệ"><a class="zalo" href="https://zalo.me/0876914621"><span>Nhắn tin qua Zalo</span><svg class="icon" aria-hidden="true"><use href="#tdr17-arrow"/></svg></a>
 <div class="secondary"><a href="tel:+84876914621"><svg class="icon" aria-hidden="true"><use href="#tdr17-phone"/></svg>0876 914 621</a><a href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tdr17-facebook"/></svg>Facebook</a></div></nav>
@@ -2040,6 +2261,15 @@ if('requestIdleCallback' in window){requestIdleCallback(function(){var link=docu
         button.setAttribute('aria-controls', 'home-project-search');
         button.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
         toggler.before(button);
+        const headerZalo = document.createElement('a');
+        headerZalo.href = 'https://zalo.me/0876914621';
+        headerZalo.className = 'home-desktop-zalo';
+        headerZalo.textContent = 'Nhắn tin qua Zalo ↗︎';
+        headerZalo.target = '_blank';
+        headerZalo.rel = 'noopener noreferrer';
+        toggler.before(headerZalo);
+        nav.classList.add('home-dock-header');
+
         button.addEventListener('click', () => {
             const menu = nav.querySelector('.navbar-collapse.show');
             if (menu && window.bootstrap?.Collapse) {
