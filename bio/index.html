@@ -12,7 +12,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0E1624">
+    <meta name="theme-color" content="#080a0d">
     
     <meta name="robots" content="index,follow">
     
@@ -62,6 +62,73 @@ body.bio-standalone .bio-card nav#bio-contact-links.links .link-website:any-link
 body.bio-standalone .featured-projects .projects .project > :is(strong,small) {
   text-align:center !important;
   padding-inline:4px;
+}
+</style>
+<style id="bio-noir-gold">
+/* Standalone Bio only: color treatment; existing layout and artwork stay intact. */
+html body.bio-standalone {
+  --bio-ink: #080a0d;
+  --bio-paper: #fff8e9;
+  --bio-muted: #e5ddcc;
+  --bio-gold: #d3a849;
+  --bio-gold-bright: #f2cf78;
+  --text-primary: var(--bio-paper);
+  --text-secondary: var(--bio-muted);
+  --gold-text: var(--bio-gold-bright);
+  --border-gold: #d3a84960;
+  --bg-page: var(--bio-ink);
+  color: var(--bio-paper);
+  background-color: var(--bio-ink) !important;
+}
+html body.bio-standalone > .bio-card {
+  background: linear-gradient(180deg, #02050be0 0%, #0506099e 29%, #090605a6 48%, #070708b8 73%, #08090dd6 100%),
+    url("/images/bio-background.webp") center / cover no-repeat, #080a0d !important;
+  border-color: #b28b46bc;
+  box-shadow: 0 22px 70px #0009, 0 0 21px #c9983d19;
+}
+html body.bio-standalone .bio-card::before {border-color:#d5a84678}
+html body.bio-standalone .bio-card::after {border-color:#d5a8464d}
+html body.bio-standalone .bio-card .avatar-wrap {
+  background:#0a0b0c;
+  border-color:var(--bio-gold-bright);
+  box-shadow:0 0 0 3px #b98e4166,0 0 14px #e4af4933;
+}
+html body.bio-standalone .bio-card .profile-note {color:var(--bio-gold-bright) !important;-webkit-text-fill-color:currentColor !important}
+html body.bio-standalone .bio-card :is(h1,.intro,.service-point small) {
+  text-shadow:0 1px 5px #000a;
+}
+html body.bio-standalone .bio-card nav#bio-contact-links.links .link-zalo:any-link {
+  background:linear-gradient(103deg,#e5bd55,#b88430) !important;
+  border-color:#e7c46e !important;
+  color:#100c05 !important;
+}
+html body.bio-standalone .bio-card nav#bio-contact-links.links .link-phone:any-link {
+  background:linear-gradient(103deg,#217d40,#17682f) !important;
+  border-color:#4ab260 !important;
+}
+html body.bio-standalone .bio-card nav#bio-contact-links.links .link-facebook:any-link {
+  background:linear-gradient(103deg,#236ec8,#175cb5) !important;
+  border-color:#4798ea !important;
+}
+html body.bio-standalone .bio-card nav#bio-contact-links.links .link-website:any-link {
+  background:linear-gradient(103deg,#fffdf7,#ebe8e1) !important;
+  border-color:#fff8e8 !important;
+  color:#12100c !important;
+}
+html body.bio-standalone .bio-card nav#bio-contact-links .link:any-link {
+  -webkit-text-fill-color:currentColor !important;
+}
+html body.bio-standalone .bio-card .featured-projects .project {
+  background:#0d0d0eea !important;
+  border-color:#a685478f !important;
+}
+html body.bio-standalone .bio-card .featured-projects .project strong {color:var(--bio-paper) !important;-webkit-text-fill-color:currentColor !important}
+html body.bio-standalone .bio-card .featured-projects .project:is(:hover,:focus-visible) {
+  border-color:var(--bio-gold-bright) !important;
+}
+html body.bio-standalone .bio-card .bio-more-projects summary {
+  background:linear-gradient(100deg,#16120c,#251c10) !important;
+  color:var(--bio-gold-bright);
 }
 </style>
 </head>
