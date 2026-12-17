@@ -1167,6 +1167,33 @@ html body.homepage #contact #leadForm > button.btn-gold[type=submit]:focus-visib
 #home-opening.home-hero-dec17 .quick .icon{color:#eacd93}
 #home-opening.home-hero-dec17 .secondary .icon{color:#edd5a1}
 #home-opening.home-hero-dec17 .note .icon,#home-opening.home-hero-dec17 .pledge-sep{color:#f0dfb3}
+/* Home hero typography: title, role, and area only. */
+#home-opening.home-hero-dec17 #home-title{
+  font-size:clamp(29px,10.35vw,47px)!important;
+  line-height:1.09!important;
+  letter-spacing:.006em!important;
+  margin-block:-.15em calc(clamp(5px,1.65vw,8px) - .08em)!important;
+}
+#home-opening.home-hero-dec17 .role{
+  font-size:clamp(13px,3.75vw,16px);
+  line-height:1.35;
+  margin:0;
+}
+#home-opening.home-hero-dec17 .region{
+  font-size:clamp(11px,3.2vw,13px);
+  line-height:1.4;
+  margin:4px 0 0;
+}
+@media(min-width:768px){
+  #home-opening.home-hero-dec17 #home-title{
+    font-size:clamp(48px,4.6vw,65px)!important;
+    width:calc(100% + 72px);
+    margin-inline:-36px!important;
+    margin-block:-.15em calc(9px - .08em)!important;
+  }
+  #home-opening.home-hero-dec17 .role{font-size:clamp(17px,1.5vw,21px)}
+  #home-opening.home-hero-dec17 .region{font-size:clamp(14px,1.16vw,16px);margin-top:5px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
