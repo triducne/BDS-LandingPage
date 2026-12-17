@@ -1426,7 +1426,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 @media(max-width:767.98px){
  #home-opening.home-hero-dec17{background-position:52% 43%;background-image:linear-gradient(180deg,rgba(9,17,32,.47),rgba(8,15,29,.13) 21%,rgba(8,15,29,.56) 53%,rgba(8,15,29,.88) 82%,#0e1624 100%),url('/images/home-hero-landmark81-doc.webp')}
  #home-opening.home-hero-dec17 .space{display:none}
- #home-opening.home-hero-dec17 .inner{margin-block:auto;padding-block:12px max(28px,env(safe-area-inset-bottom))}
+ #home-opening.home-hero-dec17 .inner{margin-block:auto;padding-block:16px max(22px,env(safe-area-inset-bottom))}
 }
 @media(max-width:767.98px) and (max-height:710px){.hero .inner{padding-block:14px max(14px,env(safe-area-inset-bottom))}}
 @media(max-height:710px){.space{min-height:16px;max-height:60px;flex-basis:40px}.portrait{width:109px}.profile{margin-bottom:14px}.quick{padding-block:7px}.inner{padding-bottom:22px}}
@@ -1455,6 +1455,10 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 #home-opening.home-hero-dec17 .pledge-sep{color:var(--gold);font-size:17px;font-weight:700;line-height:1}
 #home-opening.home-hero-dec17{font:14px "Be Vietnam Pro",sans-serif;color:var(--white);width:100%;min-width:0;max-width:none}
 #home-opening.home-hero-dec17 .inner{box-sizing:border-box}
+@media(min-width:768px) and (min-height:650px){
+  /* Balance the visible space underneath the fixed header. */
+  #home-opening.home-hero-dec17{padding-top:64px}
+}
 #home-opening.home-hero-dec17 .zalo:hover{filter:brightness(1.07)}
 #home-opening.home-hero-dec17 .secondary a:hover,#home-opening.home-hero-dec17 .quick a:hover{color:var(--gold)}
 @media(min-width:768px) and (max-width:940px) and (pointer:coarse) and (orientation:landscape){
@@ -1501,7 +1505,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
   margin-block:-.12em calc(6px - .08em)!important;
 }
 #home-opening.home-hero-dec17 .role {
-  font-size:clamp(14px,4.2vw,18px);
+  font-size:clamp(14px,4.05vw,17.5px);
   line-height:1.35;
   margin:0;
 }
@@ -1520,7 +1524,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 }
 /* Home hero readable scale across the centered action column. */
 #home-opening.home-hero-dec17 .inner {
-  --hero-nav-copy:clamp(11.5px,3.2vw,13.5px);
+  --hero-nav-copy:clamp(12px,3.2vw,13.5px);
   --hero-contact-copy:clamp(13px,3.65vw,15px);
   --hero-small-copy:clamp(12px,3.3vw,14px);
 }
