@@ -151,11 +151,13 @@ body.homepage .hero.home-bio .home-bio-links a[href]:hover{border-color:#d4af378
 .home-bio a.home-bio-pill--zalo:focus-visible{outline-color:var(--border-navy);outline-offset:-3px}
 body.homepage :is(#about,#projects,#news,#contact):target{scroll-margin-top:88px}
 /* Tablet menu: equal links when expanded, full-width rows when collapsed. */
-@media(min-width:992px) and (max-width:1366px){
+@media(min-width:992px){
+  body.homepage .navbar > .container{flex-wrap:nowrap;column-gap:clamp(8px,1.35vw,20px)}
+  body.homepage .navbar .navbar-brand,body.homepage .navbar .home-nav-search{flex-shrink:0}
   body.homepage .navbar #menu{flex:1 1 auto;min-width:0}
-  body.homepage .navbar #menu .navbar-nav{display:grid;width:min(100%,440px);grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;margin-inline-start:auto}
-  body.homepage .navbar #menu .nav-item{width:100%;min-width:0}
-  body.homepage .navbar #menu .nav-link{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;margin:0!important;padding:8px 4px;text-align:center}
+  body.homepage .navbar #menu .navbar-nav{display:flex;flex-flow:row nowrap;justify-content:flex-end;align-items:center;gap:clamp(2px,.75vw,12px);width:auto;min-width:0;margin-inline-start:auto}
+  body.homepage .navbar #menu .nav-item{width:auto;flex:0 0 auto}
+  body.homepage .navbar #menu .nav-link{display:flex;justify-content:center;align-items:center;min-height:44px;margin:0!important;padding:8px clamp(4px,.5vw,8px);white-space:nowrap;text-align:center;font-size:clamp(.7rem,1.06vw,.89rem)}
 }
 @media(min-width:768px) and (max-width:991.98px){
   body.homepage .navbar > .container{flex-wrap:wrap}
@@ -1130,7 +1132,15 @@ body.homepage > #home-opening.home-bio-mobile .bio-card .quick-nav a {border-col
 #home-opening.home-hero-dec17 #home-title{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(28px,10vw,50px)!important;font-weight:700!important;line-height:.99!important;letter-spacing:.012em!important;color:#f1d58d!important;margin:0 0 9px!important}
 #home-opening.home-hero-dec17 a.zalo,#home-opening.home-hero-dec17 a.zalo:visited,#home-opening.home-hero-dec17 a.zalo:hover{color:#0b1422!important}
 @media(max-width:767.98px){#home-opening.home-hero-dec17{padding-top:64px}}
-@media(min-width:768px){#home-opening.home-hero-dec17 #home-title{font-size:clamp(41px,4.3vw,59px)!important}}</style>
+@media(min-width:768px){#home-opening.home-hero-dec17 #home-title{font-size:clamp(41px,4.3vw,59px)!important}}/* Champagne accents against the hero’s existing deep navy. */
+#home-opening.home-hero-dec17{--gold:#e8cb8c;--meta:#dfdfdf}
+#home-opening.home-hero-dec17 #home-title{color:#f0d49a!important;text-shadow:0 2px 13px rgba(5,12,24,.55)}
+#home-opening.home-hero-dec17 .portrait{border-color:#e7c882;outline-color:rgba(231,200,130,.29)}
+#home-opening.home-hero-dec17 a.zalo{background:linear-gradient(108deg,#eed9a0 0%,#d6b572 100%);border-color:#e6cd94;box-shadow:0 8px 24px rgba(5,13,28,.3)}
+#home-opening.home-hero-dec17 .quick{border-color:rgba(232,203,140,.33)}
+#home-opening.home-hero-dec17 .role{color:#fff7e8;text-shadow:0 2px 8px rgba(4,13,28,.62)}
+#home-opening.home-hero-dec17 .region{text-shadow:0 2px 8px rgba(4,13,28,.62)}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
 
