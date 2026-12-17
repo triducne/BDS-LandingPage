@@ -1525,18 +1525,14 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 #home-opening.home-hero-dec17 a.zalo{background:transparent;border-color:#d6b575;box-shadow:none;text-shadow:0 1px 5px #071322}
 #home-opening.home-hero-dec17 a.zalo:is(:hover,:focus-visible){background-color:rgba(214,181,117,.09);border-color:#efd6a0}
 #home-opening.home-hero-dec17 .quick{border-color:rgba(232,203,140,.33)}
-#home-opening.home-hero-dec17 .role{color:#efd08c;text-shadow:0 2px 8px rgba(4,13,28,.62)}
-@media(forced-colors:none){
-  @supports (background-clip:text) or (-webkit-background-clip:text) {
-    #home-opening.home-hero-dec17 .role {
-      background-image:linear-gradient(177deg,#f8db98 8%,#edc77e 53%,#d7a75b 100%);
-      -webkit-background-clip:text;
-      background-clip:text;
-      -webkit-text-fill-color:transparent;
-      text-shadow:none;
-      filter:drop-shadow(0 1px 4px #071322);
-    }
-  }
+#home-opening.home-hero-dec17 .role{
+  color:#fff;
+  -webkit-text-stroke:.45px #e5b35b;
+  paint-order:stroke fill;
+  text-shadow:0 2px 8px rgba(4,13,28,.62);
+}
+@media(forced-colors:active){
+  #home-opening.home-hero-dec17 .role{color:CanvasText;-webkit-text-stroke:0}
 }
 #home-opening.home-hero-dec17 .region{text-shadow:0 2px 8px rgba(4,13,28,.62)}
 #home-opening.home-hero-dec17 .quick .icon{color:#eacd93}
