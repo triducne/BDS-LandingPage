@@ -1764,32 +1764,48 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     border:0;
     border-radius:0;
     background:
-      radial-gradient(ellipse at 50% 53%,rgba(8,16,31,.52),transparent 54%),
+      linear-gradient(90deg,rgba(8,16,31,.54),rgba(8,16,31,.30) 46%,transparent 77%),
       linear-gradient(180deg,rgba(8,16,30,.3),transparent 32%,rgba(10,19,32,.46)),
       url('/images/hero-banner.webp?v=2') center 50%/cover no-repeat;
   }
   html body.homepage #home-opening.home-hero-dec17 .inner {
-    display:block;
-    width:min(calc(100% - 80px),590px);
-    padding:20px 0 24px;
-    text-align:center;
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    grid-template-rows:repeat(3,auto);
+    column-gap:clamp(42px,6vw,100px);
+    width:min(calc(100% - 104px),1180px);
+    padding:30px 0 34px;
+    text-align:left;
   }
-  html body.homepage #home-opening.home-hero-dec17 .profile {margin:0 0 clamp(15px,2.1svh,21px)}
+  html body.homepage #home-opening.home-hero-dec17 .profile {display:contents}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy {
+    grid-area:1 / 1;
+    min-width:0;
+    margin-bottom:clamp(16px,2.4svh,24px);
+    text-align:left;
+  }
   html body.homepage #home-opening.home-hero-dec17 .portrait {
-    width:clamp(176px,24svh,225px);
-    margin:0 auto clamp(19px,2.6svh,26px);
+    grid-area:1 / 2 / span 3;
+    align-self:center;
+    justify-self:center;
+    width:min(100%,clamp(218px,24vw,340px),50svh);
+    margin:0;
   }
   html body.homepage #home-opening.home-hero-dec17 .profile-copy #home-title {font-size:clamp(47px,4.4vw,63px)!important;letter-spacing:.027em!important}
   html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(18px,1.5vw,21.5px)}
-  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {justify-content:center;margin-top:9px}
-  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {margin-inline:auto}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {justify-content:flex-start;margin-top:9px}
+  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {
+    grid-area:2 / 1;
+    margin-inline:0;
+  }
   html body.homepage #home-opening.home-hero-dec17 .note {
+    grid-area:3 / 1;
     width:100%;
-    margin:clamp(12px,1.75svh,17px) auto 0;
+    margin:clamp(12px,1.75svh,17px) 0 0;
     font-size:clamp(28.5px,2.39vw,34.3px);
     letter-spacing:0;
     line-height:1.2;
-    text-align:center;
+    text-align:left;
   }
   html body.homepage #home-opening.home-hero-dec17 .quick {display:none}
 }
