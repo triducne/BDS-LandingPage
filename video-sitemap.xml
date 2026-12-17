@@ -70,4 +70,16 @@
       <video:player_loc>https://www.tiktok.com/player/v1/7706457139153210632</video:player_loc>
     </video:video>
   </url>
+<url>
+    <loc>https://triducrealty.com/video/arcadia-uu-dai-ha-tang-thang-12-2026.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://triducrealty.com/images/arcadia/video-7720171169621609734.webp</video:thumbnail_loc>
+      <video:title>Arcadia at Lavila: Ưu đãi tháng 12 và cập nhật hạ tầng khu Nam</video:title>
+      <video:description>Em Đức điểm qua sự kiện 19/12 tại Arcadia at Lavila và các cập nhật về đường Nguyễn Hữu Thọ, Metro số 4 và dự án ngăn triều khu Nam.</video:description>
+      <video:player_loc>https://www.tiktok.com/player/v1/7720171169621609734</video:player_loc>
+      <video:duration>108</video:duration>
+      <video:publication_date>2026-12-17T14:28:17+07:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
