@@ -1649,6 +1649,50 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
   html body.homepage #home-opening.home-hero-dec17 .note {margin-top:clamp(14px,2svh,19px)}
   html body.homepage #home-opening.home-hero-dec17 .quick {margin-top:clamp(14px,1.9svh,19px)}
 }
+/* Homepage hero: larger phone shortcuts, lighter desktop editorial layout. */
+html body.homepage #home-opening.home-hero-dec17 .quick {
+  width:min(100%,384px);
+}
+html body.homepage #home-opening.home-hero-dec17 .quick a {min-height:50px}
+html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
+  width:clamp(21px,5.6vw,25px);
+  height:clamp(21px,5.6vw,25px);
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.homepage #home-opening.home-hero-dec17 {
+    background:
+      radial-gradient(ellipse at 63% 52%,rgba(8,16,31,.58),transparent 55%),
+      linear-gradient(180deg,rgba(8,16,30,.3),transparent 32%,rgba(10,19,32,.46)),
+      url('/images/hero-banner.webp?v=2') center 50%/cover no-repeat;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .inner {
+    display:grid;
+    grid-template-columns:clamp(215px,26vw,300px) minmax(0,1fr);
+    column-gap:clamp(45px,6vw,84px);
+    row-gap:14px;
+    width:min(calc(100% - 96px),900px);
+    padding:24px 0 36px;
+    text-align:left;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .profile {display:contents}
+  html body.homepage #home-opening.home-hero-dec17 .portrait {
+    grid-column:1;
+    grid-row:1 / 4;
+    align-self:center;
+    width:clamp(215px,29svh,268px);
+    margin:0 auto;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy {grid-column:2;grid-row:1;min-width:0}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {justify-content:flex-start;margin-top:9px}
+  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {grid-column:2;grid-row:2;margin-inline:0}
+  html body.homepage #home-opening.home-hero-dec17 .note {
+    grid-column:2;grid-row:3;
+    width:min(100%,384px);
+    margin:0;
+    text-align:center;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .quick {display:none}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
@@ -1663,7 +1707,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 <symbol id="tdr17-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zm-3-10 2 2 4-4"/></symbol>
 </defs></svg>
 <section id="home-opening" data-home-opening class="home-hero-dec17" aria-labelledby="home-title"><div class="space" aria-hidden="true"></div><div class="inner">
-<section class="profile"><div class="portrait"><img src="/images/avatar-triduc-mobile.webp" width="720" height="960" decoding="async" alt="Chân dung Nguyễn Trí Đức"></div><h1 id="home-title">NGUYỄN TRÍ ĐỨC</h1><p class="role" data-wide="home-bio-role">TƯ VẤN BẤT ĐỘNG SẢN ĐỘC LẬP</p><p class="region" data-wide="home-bio-intro"><svg class="icon region-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Khu Nam &amp; Tây Sài Gòn</span></p></section>
+<section class="profile"><div class="portrait"><img src="/images/avatar-triduc-mobile.webp" width="720" height="960" decoding="async" alt="Chân dung Nguyễn Trí Đức"></div><div class="profile-copy"><h1 id="home-title">NGUYỄN TRÍ ĐỨC</h1><p class="role" data-wide="home-bio-role">TƯ VẤN BẤT ĐỘNG SẢN ĐỘC LẬP</p><p class="region" data-wide="home-bio-intro"><svg class="icon region-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Khu Nam &amp; Tây Sài Gòn</span></p></div></section>
 <nav class="hero-contacts home-bio-contacts" data-wide="home-bio-contacts" aria-label="Kênh liên hệ"><a class="zalo" href="https://zalo.me/0876914621"><span class="contact-chip"><svg class="app-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.7c5.8 0 10.5 4.2 10.5 9.4S17.8 20.5 12 20.5c-1.3 0-2.6-.2-3.8-.6-1.5 1.1-3.2 1.9-5 2.4.6-1.4.9-2.9 1-4.5a8.9 8.9 0 0 1-2.7-6.7c0-5.2 4.7-9.4 10.5-9.4Z"/><text class="app-mark-cutout" x="12" y="13.6" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.2">Zalo</text></svg><span>Nhắn tin qua Zalo</span><svg class="icon contact-cta-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
 <div class="secondary"><a href="tel:+84876914621"><span class="contact-chip"><svg class="app-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 2.6c.8-.2 1.6.3 1.9 1l1.5 3.6c.3.8.1 1.5-.5 2.1l-1.5 1.4c1.2 2.4 3.1 4.3 5.5 5.5l1.4-1.5c.6-.6 1.3-.8 2.1-.5l3.6 1.5c.7.3 1.2 1.1 1 1.9l-.5 2.8c-.2.9-.9 1.5-1.8 1.5C9.8 21.9 2.1 14.2 2.1 4.8c0-.9.6-1.6 1.5-1.8l2.9-.4Z"/></svg><span>0876 914 621</span></span></a><a href="https://www.facebook.com/triducrealty" target="_blank" rel="noopener noreferrer"><span class="contact-chip"><svg class="app-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5"/><path class="app-mark-cutout" d="M13.7 23.3v-9h3l.5-3.5h-3.5V8.6c0-1 .3-1.7 1.8-1.7h1.9V3.8c-.3 0-1.5-.1-2.7-.1-2.7 0-4.5 1.7-4.5 4.6v2.5H7.1v3.5h3.1v9z"/></svg><span>Facebook</span></span></a></div></nav>
 <p class="note">Tư vấn miễn phí không nhận đặt cọc</p>
