@@ -195,6 +195,10 @@ body.about-personal .about-service-grid svg {
   body.about-personal #about .about-service-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   body.about-personal #about .about-service-grid > li {min-block-size:69px}
 }
+/* Keep the advertising disclosure reachable from the Terms #03 deep link. */
+@media(min-width:768px){
+  body.about-personal #about #quang-cao {scroll-margin-block-start:96px}
+}
 </style>
 </head>
 <body class="homepage site-info-page about-personal">
@@ -248,7 +252,7 @@ body.about-personal .about-service-grid svg {
 
                 <section id="quang-cao" class="site-info-panel mt-4" aria-labelledby="quang-cao-title">
                     <div class="about-copy">
-                        <h2 id="quang-cao-title" class="title mb-2">Công khai quảng cáo và tiếp thị</h2>
+                        <h2 id="quang-cao-title" tabindex="-1" class="title mb-2">Công khai quảng cáo và tiếp thị</h2>
                         <p>Em Đức ghi rõ ngay trong bài hoặc cạnh liên kết nếu nội dung là quảng cáo, được tài trợ hoặc có thể mang lại hoa hồng tiếp thị cho em.</p>
                         <div class="mt-3">
                             <a class="btn btn-gold disclosure-terms" href="/terms-of-use.html">Xem điều khoản sử dụng</a>
@@ -259,5 +263,59 @@ body.about-personal .about-service-grid svg {
         </section>
     </main>
     <div data-include="/shared/footer.html?v=20261216-footer-spacing"></div>
+    <script>
+      (() => {
+        const fragment = '#quang-cao';
+        const section = document.getElementById('quang-cao');
+        const heading = document.getElementById('quang-cao-title');
+        if (!section || !heading) return;
+        let openedDisclosure = location.hash === fragment;
+        let interacted = false;
+        for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+          addEventListener(type, () => { interacted = true; }, {passive:true, once:true});
+        }
+
+        const reveal = (focus) => {
+          if (location.hash !== fragment) return;
+          if (focus) heading.focus({preventScroll:true});
+          section.scrollIntoView({block:'start', inline:'nearest', behavior:'instant'});
+        };
+
+        addEventListener('hashchange', () => {
+          openedDisclosure = location.hash === fragment;
+          if (openedDisclosure) requestAnimationFrame(() => reveal(true));
+        });
+
+        addEventListener('pageshow', (event) => {
+          const targeted = location.hash === fragment || (event.persisted && openedDisclosure && !location.hash);
+          if (!targeted) return;
+          interacted = false;
+          requestAnimationFrame(() => {
+            // The shared navigation resets fragments on history restoration.
+            if (!location.hash) history.replaceState(history.state, '', fragment);
+            if (!interacted) reveal(true);
+          });
+        }, {capture:true});
+
+        // A late web font or header include can shift the section after the native fragment jump.
+        const checkVisibility = () => {
+          if (interacted || location.hash !== fragment) return;
+          const rect = heading.getBoundingClientRect();
+          const nav = document.querySelector('.site-info-navbar');
+          const navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+          if (rect.top < Math.max(0, navBottom) + 6 || rect.bottom > innerHeight) reveal(false);
+        };
+        if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(checkVisibility));
+        const navInclude = document.querySelector('[data-include="/shared/privacy-navbar.html"]');
+        if (navInclude && !navInclude.firstElementChild) {
+          const observer = new MutationObserver(() => {
+            observer.disconnect();
+            requestAnimationFrame(checkVisibility);
+          });
+          observer.observe(navInclude, {childList:true});
+          setTimeout(() => observer.disconnect(), 2500);
+        }
+      })();
+    </script>
 </body>
 </html>
