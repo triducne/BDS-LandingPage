@@ -39,28 +39,6 @@
         });
     }
 
-    // 3. Prefetch resources on better network conditions
-    if ('requestIdleCallback' in window && 'connection' in navigator) {
-        const connection = navigator.connection;
-        if (connection.effectiveType !== '3g' && !connection.saveData) {
-            requestIdleCallback(() => {
-                // Prefetch popular project pages
-                const prefetchLinks = [
-                    '/the-win-city.html',
-                    '/arcadia-at-lavila.html',
-                    '/vlasta-premier.html'
-                ];
-                prefetchLinks.forEach(href => {
-                    const link = document.createElement('link');
-                    link.rel = 'prefetch';
-                    link.href = href;
-                    link.as = 'document';
-                    document.head.appendChild(link);
-                });
-            }, { timeout: 3000 });
-        }
-    }
-
     // 4. Optimize form submissions on mobile
     const form = document.getElementById('leadForm');
     if (form) {

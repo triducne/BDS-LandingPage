@@ -55,6 +55,7 @@ body { margin: 0; padding: 0; }
 
 <!-- LCP Image Preload -->
 <link rel="preload" as="image" href="/images/peakgarden/hero-banner.webp" fetchpriority="high" media="(min-width: 768px), (orientation: landscape)">
+<link rel="preload" as="image" href="/images/projects/mobile/the-peak-garden-mobile-ai.webp" media="(max-width: 767.98px) and (orientation: portrait)" type="image/webp" fetchpriority="high">
 
 <!-- Performance: Project CSS -->
 <link rel="stylesheet" href="/css/style.css?v=20261217-local-fonts">
@@ -653,9 +654,6 @@ body { margin: 0; padding: 0; }
 <script src="/js/main.js?v=20261216-lead-search" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 <!-- Performance: Reduce paint and layout shifts -->
-<script>
-if('requestIdleCallback' in window){requestIdleCallback(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/sunshine-sky-city.html';document.head.appendChild(link);});}else{setTimeout(function(){var link=document.createElement('link');link.rel='prefetch';link.href='/sunshine-sky-city.html';document.head.appendChild(link);},2000);}
-</script>
 </body>
 </html>
 
