@@ -1,0 +1,8 @@
+/* Self-hosted Latin / Vietnamese font faces. See fonts/site-v1/*-OFL.txt. */
+@font-face{font-family:"Poppins";font-weight:300;font-style:normal;font-display:block;src:url("/fonts/site-v1/poppins-300.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:block;src:url("/fonts/site-v1/poppins-400.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:500;font-style:normal;font-display:block;src:url("/fonts/site-v1/poppins-500.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:600;font-style:normal;font-display:block;src:url("/fonts/site-v1/poppins-600.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:700;font-style:normal;font-display:block;src:url("/fonts/site-v1/poppins-700.woff2") format("woff2");}
+@font-face{font-family:"Poppins";font-weight:800;font-style:normal;font-display:block;src:url("/fonts/site-v1/poppins-800.woff2") format("woff2");}
+@font-face{font-family:"Montserrat";font-weight:500 800;font-style:normal;font-display:block;src:url("/fonts/site-v1/montserrat-500-800.woff2") format("woff2");}
