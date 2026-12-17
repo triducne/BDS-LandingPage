@@ -1273,6 +1273,39 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+<style id="home-contact-app-colors-dec17">
+/* Homepage hero only. Keep the tap area without a visible frame. */
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts {
+  --home-zalo-blue:#64c5ff;
+  --home-phone-green:#63e397;
+  --home-facebook-blue:#89afff;
+}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts a.zalo:any-link {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  background:none;
+  border:0;
+  box-shadow:none;
+  color:var(--home-zalo-blue)!important;
+  text-shadow:0 1px 5px #071322,0 0 12px #071322;
+}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts .secondary a[href^="tel:"]:any-link {
+  color:var(--home-phone-green)!important;
+}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts .secondary a[href*="facebook.com"]:any-link {
+  color:var(--home-facebook-blue)!important;
+}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts a .icon {color:currentColor}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts .secondary a {
+  text-shadow:0 1px 5px #071322,0 0 12px #071322;
+}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:.23em;
+}
+</style>
 </head>
 
 <body class="homepage">
