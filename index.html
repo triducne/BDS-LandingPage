@@ -1459,7 +1459,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 #home-opening.home-hero-dec17 .note{margin:4px 0 0;color:var(--meta);display:flex;gap:7px;align-items:center;justify-content:center;font-size:clamp(10px,2.75vw,12px);line-height:1.45}
 #home-opening.home-hero-dec17 .note .icon{color:var(--gold);width:15px;height:15px}
 @media(max-width:767.98px){
- #home-opening.home-hero-dec17{background-position:52% 43%;background-image:linear-gradient(180deg,rgba(9,17,32,.47),rgba(8,15,29,.13) 21%,rgba(8,15,29,.49) 53%,rgba(8,15,29,.68) 82%,rgba(14,22,36,.83) 100%),url('/images/home-hero-landmark81-doc.webp')}
+ #home-opening.home-hero-dec17{min-height:100svh;background-position:52% 43%;background-size:cover;background-repeat:no-repeat;background-image:linear-gradient(180deg,rgba(9,17,32,.47),rgba(8,15,29,.13) 21%,rgba(8,15,29,.49) 53%,rgba(8,15,29,.68) 82%,rgba(14,22,36,.83) 100%),url('/images/home-hero-landmark81-doc.webp')}
  #home-opening.home-hero-dec17 .space{display:none}
  #home-opening.home-hero-dec17 .inner{margin-block:auto;padding-block:16px max(22px,env(safe-area-inset-bottom))}
 }
@@ -1672,7 +1672,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     row-gap:14px;
     width:min(calc(100% - 96px),900px);
     padding:24px 0 36px;
-    text-align:left;
+    text-align:center;
   }
   html body.homepage #home-opening.home-hero-dec17 .profile {display:contents}
   html body.homepage #home-opening.home-hero-dec17 .portrait {
@@ -1683,10 +1683,13 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     margin:0 auto;
   }
   html body.homepage #home-opening.home-hero-dec17 .profile-copy {grid-column:2;grid-row:1;min-width:0}
-  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {justify-content:flex-start;margin-top:9px}
-  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {grid-column:2;grid-row:2;margin-inline:0}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy #home-title {font-size:clamp(40px,3.85vw,55px)!important}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(18px,1.5vw,21.5px)}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {justify-content:center;margin-top:9px}
+  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {grid-column:2;grid-row:2;margin-inline:auto}
   html body.homepage #home-opening.home-hero-dec17 .note {
     grid-column:2;grid-row:3;
+    justify-self:center;
     width:min(100%,384px);
     margin:0;
     text-align:center;
