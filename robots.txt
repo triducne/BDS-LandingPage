@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /drafts/
+Disallow: /templates/
+
+Sitemap: https://triducrealty.com/sitemap.xml
+Sitemap: https://triducrealty.com/video-sitemap.xml

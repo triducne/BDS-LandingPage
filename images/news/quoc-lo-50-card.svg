@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+<defs>
+  <linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#161e27"/><stop offset="1" stop-color="#060a10"/></linearGradient>
+  <linearGradient id="road" x2="100%" y2="100%"><stop stop-color="#39434a"/><stop offset="1" stop-color="#121820"/></linearGradient>
+</defs>
+<path fill="url(#bg)" d="M0 0h1200v720H0z"/>
+<g fill="none" stroke="#6a777c" opacity=".28"><path d="M0 150h1200M0 555h1200M150 0v720m880-720v720"/><path d="M0 620 1200 18M0 705 1200 103M0 535 1080 0" opacity=".32"/></g>
+<path d="M0 629 1200 92v179L247 720H0z" fill="url(#road)" stroke="#9b8662" stroke-width="3"/>
+<path d="M0 709 1200 185" fill="none" stroke="#f4d06f" stroke-width="8" stroke-dasharray="32 36" opacity=".75"/>
+<rect x="183" y="154" width="834" height="405" rx="26" fill="#101820" stroke="#d4af37" stroke-width="3"/>
+<text x="600" y="263" text-anchor="middle" fill="#f4d06f" letter-spacing="8" font-family="Arial,sans-serif" font-size="32" font-weight="bold">HẠ TẦNG KHU NAM</text>
+<text x="600" y="399" text-anchor="middle" fill="#fff3db" font-family="Arial,sans-serif" font-size="98" font-weight="bold">QUỐC LỘ 50</text>
+<text x="600" y="472" text-anchor="middle" fill="#dcd2c2" font-family="Arial,sans-serif" font-size="32">Tiến độ mở rộng · 12/2026</text>
+</svg>

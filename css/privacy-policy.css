@@ -1,0 +1,105 @@
+/* Shared editorial layout for the Privacy Policy and Terms of Use. */
+body.homepage:is(.privacy-page,.terms-page) {
+  --policy-bg:var(--bg-page);--policy-paper:#f5f0e7;--policy-soft:#d5cbbc;--policy-gold:#f2d28e;
+  --policy-line:#463726;--policy-nav-offset:82px;background:var(--policy-bg);
+}
+:is(.privacy-page,.terms-page) .policy-main {background:var(--policy-bg);color:var(--policy-paper)}
+:is(.privacy-page,.terms-page) .policy-main *, :is(.privacy-page,.terms-page) .policy-main *::before, :is(.privacy-page,.terms-page) .policy-main *::after {box-sizing:border-box}
+:is(.privacy-page,.terms-page) .policy-wrap {width:min(1140px,calc(100% - clamp(28px,8vw,96px)));margin-inline:auto;min-width:0}
+:is(.privacy-page,.terms-page) .policy-hero {
+  padding-block:calc(var(--policy-nav-offset) + clamp(20px,4vw,52px)) clamp(26px,5vw,58px);
+  background:radial-gradient(ellipse at 83% 20%,var(--bg-subtle) 0,transparent 60%),linear-gradient(145deg,var(--bg-surface),var(--bg-page) 79%);
+  border-bottom:1px solid var(--policy-line);
+}
+:is(.privacy-page,.terms-page) .policy-hero-grid {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,190px);align-items:center;gap:clamp(14px,4vw,60px)
+}
+:is(.privacy-page,.terms-page) .policy-intro {min-width:0}
+:is(.privacy-page,.terms-page) .policy-kicker {margin:0 0 .75rem;color:var(--policy-gold);font-size:clamp(.67rem,1.6vw,.78rem);font-weight:700;letter-spacing:.10em}
+:is(.privacy-page,.terms-page) .policy-kicker span {margin-inline:.15rem}
+:is(.privacy-page,.terms-page) .policy-intro h1 {
+  margin:0;color:var(--policy-paper);font-family:"Montserrat",system-ui,sans-serif;font-size:clamp(1.78rem,5.3vw,3.6rem);font-weight:800;
+  line-height:1.16;letter-spacing:-.035em;text-transform:none;text-wrap:balance;overflow-wrap:break-word
+}
+:is(.privacy-page,.terms-page) .policy-lead {max-width:61ch;margin:.8rem 0 0;color:var(--policy-soft);font-size:clamp(.91rem,1.8vw,1.04rem);line-height:1.65}
+body:is(.privacy-page,.terms-page) a.policy-jump {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;
+  margin-top:1.18rem;padding:.55rem .85rem;border:1px solid #b28c4f;border-radius:10px;
+  background:color-mix(in srgb, var(--bg-page) 85.1%, transparent);color:var(--policy-gold);text-decoration:none;font-weight:650;font-size:.86rem;line-height:1.25
+}
+body:is(.privacy-page,.terms-page) .policy-intro a.policy-jump:any-link {color:var(--policy-paper)!important}
+body:is(.privacy-page,.terms-page) .policy-intro a.policy-jump:is(:hover,:active,:focus-visible) {background:#eed096;color:var(--text-on-gold)!important}
+:is(.privacy-page,.terms-page) .policy-art {display:grid;place-items:center;justify-self:center;width:100%;max-width:166px;color:var(--policy-gold)}
+:is(.privacy-page,.terms-page) .policy-art svg {display:block;width:100%;height:auto}
+:is(.privacy-page,.terms-page) .policy-grid {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.7vw,32px);align-items:start;
+  padding-block:clamp(15px,4vw,40px) clamp(24px,5vw,54px);scroll-margin-top:var(--policy-nav-offset)
+}
+:is(.privacy-page,.terms-page) .policy-toc {
+  background:var(--bg-surface);border:1px solid var(--policy-line);border-radius:14px;
+  padding:clamp(.65rem,2vw,1rem);min-width:0
+}
+:is(.privacy-page,.terms-page) .policy-toc summary {
+  display:flex;justify-content:space-between;align-items:center;gap:.6rem;cursor:pointer;list-style:none;
+  padding:.2rem .38rem;min-height:42px;color:var(--policy-gold);font-size:.95rem;font-weight:750
+}
+:is(.privacy-page,.terms-page) .policy-toc summary::-webkit-details-marker {display:none}
+:is(.privacy-page,.terms-page) .policy-toc-arrow {line-height:1.1;transform:translateY(-2px);color:var(--policy-gold)}
+:is(.privacy-page,.terms-page) .policy-toc details[open] .policy-toc-arrow {transform:rotate(180deg)}
+:is(.privacy-page,.terms-page) .policy-toc ol {margin:.25rem 0 0;padding:0;list-style:none}
+:is(.privacy-page,.terms-page) .policy-toc li {margin:0}
+body:is(.privacy-page,.terms-page) .policy-toc a {
+  display:flex;align-items:center;gap:.6rem;min-height:44px;padding:.4rem;border-radius:8px;
+  color:var(--policy-paper)!important;text-decoration:none!important;font-size:.84rem;line-height:1.35;overflow-wrap:anywhere
+}
+:is(.privacy-page,.terms-page) .policy-toc a span {min-width:1.4rem;color:var(--policy-gold);font-size:.72rem;font-variant-numeric:tabular-nums}
+body:is(.privacy-page,.terms-page) .policy-toc a:is(:hover,:active,:focus-visible) {background:#fff1bf13;color:var(--policy-gold)!important}
+:is(.privacy-page,.terms-page) .policy-content {display:grid;gap:clamp(10px,2vw,17px);min-width:0}
+:is(.privacy-page,.terms-page) .policy-card {
+  scroll-margin-top:calc(var(--policy-nav-offset) + 12px);min-width:0;
+  padding:clamp(.95rem,3vw,1.65rem);border:1px solid var(--policy-line);border-radius:16px;
+  background:linear-gradient(160deg,var(--bg-surface),var(--bg-page) 73%);color:var(--policy-paper);
+}
+:is(.privacy-page,.terms-page) .policy-card:target {border-color:#ceab68;box-shadow:0 0 0 2px #d3a95d20}
+:is(.privacy-page,.terms-page) .policy-card h2 {
+  display:flex;align-items:center;gap:.65rem;margin:0 0 .8rem;color:var(--policy-paper);
+  font-family:inherit;font-size:clamp(1.04rem,2.4vw,1.4rem);line-height:1.36;font-weight:750;text-transform:none;letter-spacing:0
+}
+:is(.privacy-page,.terms-page) .policy-num {
+  flex:0 0 auto;display:grid;place-items:center;min-width:2.02rem;height:2.02rem;border:1px solid #8f7044;border-radius:9px;
+  background:#e2b85e15;color:var(--policy-gold);font-size:.75rem;line-height:1;font-variant-numeric:tabular-nums
+}
+:is(.privacy-page,.terms-page) .policy-card-body {max-width:72ch;min-width:0;color:var(--policy-soft);font-size:clamp(.91rem,1.6vw,1rem);line-height:1.7;overflow-wrap:anywhere}
+:is(.privacy-page,.terms-page) .policy-card-body p,:is(.privacy-page,.terms-page) .policy-card-body ul {color:inherit;font:inherit;margin:0 0 .68rem}
+:is(.privacy-page,.terms-page) .policy-card-body ul {padding-left:1.18rem}
+:is(.privacy-page,.terms-page) .policy-card-body li {margin:.23rem 0}
+:is(.privacy-page,.terms-page) .policy-card-body li::marker {color:var(--policy-gold)}
+:is(.privacy-page,.terms-page) .policy-card-body > :last-child {margin-bottom:0}
+/* Keep visited and iOS-detected links in the same palette. */
+body:is(.privacy-page,.terms-page) .policy-card .policy-card-body a:is(:any-link,[x-apple-data-detectors]) {
+  color:var(--policy-paper)!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-decoration:underline;text-decoration-color:#b28c4f;text-underline-offset:.22em
+}
+body:is(.privacy-page,.terms-page) .policy-card .policy-card-body a:is(:hover,:active,:focus-visible) {
+  color:var(--policy-gold)!important;text-decoration-color:currentColor
+}
+:is(.privacy-page,.terms-page) .policy-main :is(a,summary):focus-visible {outline:2px solid var(--policy-gold);outline-offset:3px;border-radius:7px}
+:is(.privacy-page,.terms-page) .policy-contact {border-color:#987643;background:linear-gradient(145deg,var(--bg-subtle),var(--bg-surface) 77%)}
+@media (min-width:768px) and (max-width:991px) {
+  :is(.privacy-page,.terms-page) .policy-toc ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem}
+}
+@media (min-width:992px) {
+  :is(.privacy-page,.terms-page) .policy-grid {grid-template-columns:minmax(13rem,16rem) minmax(0,1fr)}
+  :is(.privacy-page,.terms-page) .policy-toc {position:sticky;top:calc(var(--policy-nav-offset) + 10px);max-height:calc(100vh - var(--policy-nav-offset) - 24px);overflow:auto}
+}
+@media (max-width:767px) {
+  body.homepage:is(.privacy-page,.terms-page) {--policy-nav-offset:68px}
+  :is(.privacy-page,.terms-page) .policy-hero-grid {grid-template-columns:minmax(0,1fr)}
+  :is(.privacy-page,.terms-page) .policy-art {display:none}
+  :is(.privacy-page,.terms-page) .policy-card {scroll-margin-top:78px}
+  :is(.privacy-page,.terms-page) .policy-toc ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.3rem}
+}
+@media (max-width:340px) {
+  :is(.privacy-page,.terms-page) .policy-toc ol {grid-template-columns:minmax(0,1fr)}
+}

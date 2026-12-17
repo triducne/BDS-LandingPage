@@ -1,0 +1,199 @@
+/* Trí Đức Realty: shared opening header and mobile navigation. */
+:where(nav.navbar.navbar-expand-lg,.watch-site-header){--site-menu-gold:#f3d38a;--site-menu-text:#f4efe3}
+body nav.navbar.navbar-expand-lg.fixed-top,body .watch-site-header{
+  background:var(--bg-page)!important;border-bottom:1px solid rgba(242,207,139,.17);
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+body nav.navbar.navbar-expand-lg .navbar-brand,body .watch-site-header .watch-brand{
+  display:inline-flex;align-items:center;min-width:0
+}
+body nav.navbar.navbar-expand-lg .navbar-toggler:focus-visible,body .watch-site-header .watch-menu-toggle:focus-visible,
+body nav.navbar.navbar-expand-lg .nav-link:focus-visible,body .watch-site-header .watch-primary-nav a:focus-visible{
+  outline:2px solid var(--site-menu-gold);outline-offset:3px
+}
+@media(max-width:991.98px){
+  body nav.navbar.navbar-expand-lg > .container{flex-wrap:wrap}
+  body nav.navbar.navbar-expand-lg .navbar-brand img.navbar-logo,
+  body .watch-site-header .watch-brand img{width:auto!important;max-width:145px!important;height:38px!important;object-fit:contain}
+  body nav.navbar.navbar-expand-lg button.navbar-toggler,body .watch-site-header button.watch-menu-toggle{
+    display:grid;place-items:center;flex:0 0 46px;width:46px!important;height:46px!important;
+    min-width:46px!important;min-height:46px!important;padding:0!important;
+    color:var(--site-menu-gold);border:1px solid #b996526b!important;border-radius:12px;
+    background:linear-gradient(155deg,var(--bg-surface),var(--bg-page))!important;box-shadow:inset 0 1px 0 #f7dfaa15
+  }
+  body nav.navbar.navbar-expand-lg button.navbar-toggler[aria-expanded="true"],body .watch-site-header button.watch-menu-toggle[aria-expanded="true"]{
+    border-color:#e0bb6c!important;background:linear-gradient(155deg,var(--bg-subtle),var(--bg-surface))!important
+  }
+  body nav.navbar.navbar-expand-lg .navbar-toggler-icon,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon{
+    display:block;position:relative;width:26px!important;height:26px!important;
+    color:var(--gold-text,var(--site-menu-gold))!important;filter:none!important;
+    background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat!important
+  }
+  body nav.navbar.navbar-expand-lg .navbar-toggler-icon::before,body nav.navbar.navbar-expand-lg .navbar-toggler-icon::after,
+  body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::before,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::after{
+    content:"";position:absolute;left:4px;top:12px;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .18s ease
+  }
+  body nav.navbar.navbar-expand-lg .navbar-toggler-icon::before,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::before{transform:translateY(-6px)}
+  body nav.navbar.navbar-expand-lg .navbar-toggler-icon::after,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::after{transform:translateY(6px)}
+  body nav.navbar.navbar-expand-lg .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon,
+  body .watch-site-header .watch-menu-toggle[aria-expanded="true"] .navbar-toggler-icon{background:none!important}
+  body nav.navbar.navbar-expand-lg .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before,
+  body .watch-site-header .watch-menu-toggle[aria-expanded="true"] .navbar-toggler-icon::before{transform:rotate(45deg)}
+  body nav.navbar.navbar-expand-lg .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after,
+  body .watch-site-header .watch-menu-toggle[aria-expanded="true"] .navbar-toggler-icon::after{transform:rotate(-45deg)}
+  body nav.navbar.navbar-expand-lg .navbar-collapse{width:100%;flex:0 0 100%;min-width:0}
+  body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav,body .watch-site-header .watch-primary-nav{
+    display:grid;width:100%;max-height:72vh;max-height:72svh;overflow:auto;overscroll-behavior:contain;
+    grid-template-columns:minmax(0,1fr);gap:1px;padding:6px;margin:6px 0 4px!important;
+    border:1px solid #58452c;border-radius:15px;background:linear-gradient(160deg,var(--bg-surface) 0%,var(--bg-page) 65%);box-shadow:0 15px 30px color-mix(in srgb, var(--bg-header) 66.7%, transparent)
+  }
+  body .watch-site-header .watch-primary-nav{display:none;position:absolute;z-index:6;inset:100% 10px auto;width:auto;text-align:left}
+  body .watch-site-header .watch-primary-nav[data-open]{display:grid}
+  body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav .nav-item{width:100%;min-width:0;padding:0 4px;border:0}
+  body nav.navbar.navbar-expand-lg .navbar-collapse .nav-item+.nav-item,body .watch-site-header .watch-primary-nav > a+a{border-top:1px solid #efd19024}
+  body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link,body .watch-site-header .watch-primary-nav > a{
+    display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;margin:0!important;padding:9px 12px!important;
+    text-align:left;white-space:normal;overflow-wrap:anywhere;color:var(--site-menu-text)!important;border-radius:8px;
+    letter-spacing:.01em;text-transform:none;font-weight:400!important;text-decoration:none
+  }
+  body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link strong{font-weight:inherit!important}
+  body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link:hover,body .watch-site-header .watch-primary-nav > a:hover{background:#f2cf8b17!important}
+  body nav.navbar.navbar-expand-lg .navbar-collapse .navbar-nav a.nav-link:is([href$="#form"],[href$="#contact"],[href$="#lien-he"]),body .watch-site-header .watch-primary-nav > a.watch-register{
+    justify-content:center;margin-block:4px 2px!important;border:1px solid #f2d995;background:#eacc82!important;color:var(--text-on-gold)!important
+  }
+  body .watch-site-header .watch-header-row{min-height:62px;padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ body nav.navbar.navbar-expand-lg .navbar-toggler-icon::before,body nav.navbar.navbar-expand-lg .navbar-toggler-icon::after,
+ body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::before,body .watch-site-header .watch-menu-toggle .navbar-toggler-icon::after{transition:none}
+}
+
+/* Match footer colors for standard text links across all site templates.
+   Visual controls retain component colors for contrast on filled backgrounds. */
+body {
+  --site-link-paper:#f5f0e7;
+  --site-link-gold:#f5d68e;
+  --bs-link-color:var(--site-link-paper);
+  --bs-link-color-rgb:245,240,231;
+  --bs-link-hover-color:var(--site-link-gold);
+  --bs-link-hover-color-rgb:245,214,142;
+}
+body a:is(:any-link,[x-apple-data-detectors]):not(:where(
+  .navbar a,.navbar-brand,.btn,[role="button"],.floating-btn,.home-bio-pill,
+  .watch-brand,.watch-register,.policy-jump,.policy-toc a,.site-footer-v2 a,
+  .bio-card .brand,.bio-card .link,.bio-card .project,.bio-card .quick-nav a
+)) {
+  color:var(--site-link-paper)!important;
+  -webkit-text-fill-color:currentColor!important;
+  -webkit-tap-highlight-color:#f5d68e26;
+}
+body a:is(:any-link,[x-apple-data-detectors]):is(:hover,:active,:focus-visible):not(:where(
+  .navbar a,.navbar-brand,.btn,[role="button"],.floating-btn,.home-bio-pill,
+  .watch-brand,.watch-register,.policy-jump,.policy-toc a,.site-footer-v2 a,
+  .bio-card .brand,.bio-card .link,.bio-card .project,.bio-card .quick-nav a
+)) {color:var(--site-link-gold)!important}
+body.site-redirect {background:var(--bg-page);color:var(--site-link-paper);font:1rem/1.6 system-ui,sans-serif;padding:1rem}
+
+/* Alignment system: reading flows start, compact landmarks center, numbers end.
+   Scope to content components so navigation, motion and page layout keep their own rules. */
+body.homepage :is(.project-card-slide .card-body, .news-card-body),
+body.homepage :is(.project-card-slide .card-body h5, .project-card-slide .project-description),
+:is(.bio-card,.home-bio-mobile) .featured-projects .project > :is(strong,small),
+body.blog-directory :is(.blog-lead,.blog-filters,.blog-list),
+body.infra-page :is(.hub-hero,.hub-card,.hub-note,.hub-table-scroll th,.hub-table-scroll td),
+body.blog-article :is(.news-main,.article-body,.blog-copy),
+body.blog-article :is(.news-main,.article-body,.blog-copy) :is(h2,h3,h4,p,li):not(.text-center),
+body.project-appearance :is(main,#main-content) :is(.info-box,.overview-panel,.faq-item,.featured-projects-item),
+body.project-appearance :is(main,#main-content) :is(.info-box,.overview-panel,.faq-item) :is(p,li,summary):not(.text-center,.section-note,.project-price-note),
+body.project-appearance :is(main,#main-content) #amenities .amenity-card :is(p,li):not(.text-center),
+:is(.policy-card,.about-copy,.contact-consult) :is(h2,h3,p,li):not(.text-center,.section-note),
+.watch-hero .description,
+.watch-hero ~ .note,
+body #form .contact-copy .section-note:not(.text-center),
+form :is(.form-label,.form-control,.form-select),
+:is(input[type="search"],input[role="combobox"]) {
+    text-align: start;
+}
+
+body.project-page.project-appearance :is(main,#main-content) #amenities .amenity-panel .amenity-card :is(h3,h4),
+body.project-appearance .hero-highlights .quick-card > div,
+:is(main,#main-content) figcaption {
+    text-align: center;
+}
+
+/* The numeric cells are explicitly tagged in the price data, not inferred from position. */
+body.project-page .project-data-table :is(th,td) {
+    text-align: start;
+}
+body.project-page .project-data-table :is(th,td).text-end {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 992px) {
+    body.blog-article :is(.blog-copy,.news-main) > :is(p,ul,ol):not(.text-center,.section-note),
+    body.project-appearance :is(.overview-panel,.info-box) > p:not(.text-center,.section-note),
+    :is(.policy-card,.about-copy) > p:not(.text-center,.section-note) {
+        max-inline-size: 72ch;
+    }
+}
+
+/* Align card headings and descriptions to the same inset without moving the cards. */
+body.homepage .project-card-slide .card-body > :is(h5,.project-description) {
+    align-self: stretch;
+    margin-inline: 0;
+}
+
+/* The collapsed menu opens below the header; the closed controls stay on one row. */
+@media (max-width: 991.98px) {
+  html body nav.navbar.navbar-expand-lg.fixed-top:not(:has(.navbar-collapse:is(.show,.collapsing))) > .container,
+  html body .watch-site-header > .watch-header-row {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Expanded navigation: size each actual link, not a fixed number of grid columns. */
+@media (min-width: 992px) {
+  html body nav.navbar.navbar-expand-lg.fixed-top > .container,
+  html body .watch-site-header > .watch-header-row {
+    flex-wrap: nowrap;
+    column-gap: clamp(8px,1.35vw,20px);
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top :is(.navbar-brand,.home-nav-search,.project-search-nav-button),
+  html body .watch-site-header .watch-brand {
+    flex-shrink: 0;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu .navbar-nav,
+  html body .watch-site-header .watch-primary-nav {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(2px,.75vw,12px);
+    width: auto;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu .nav-item,
+  html body .watch-site-header .watch-primary-nav > a {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu .nav-link,
+  html body .watch-site-header .watch-primary-nav > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 8px clamp(4px,.5vw,8px);
+    white-space: nowrap;
+    text-align: center;
+    font-size: clamp(.75rem,1.06vw,.89rem);
+  }
+}

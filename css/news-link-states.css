@@ -1,0 +1,9 @@
+/* Keep inline and source links distinct by their underline, not by color alone. */
+html body[data-infra-article] article.news-main
+  a:any-link:not(.btn,.carousel-control-prev,.carousel-control-next,.featured-projects-item) {
+    color: #fff !important;
+}
+html body[data-infra-article] article.news-main
+  a:any-link:not(.btn,.carousel-control-prev,.carousel-control-next,.featured-projects-item):is(:hover,:focus-visible,:active) {
+    color: var(--gold-text, #e5c158) !important;
+}
