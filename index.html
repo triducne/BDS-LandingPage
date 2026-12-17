@@ -1315,7 +1315,7 @@ html body.homepage #home-opening.home-hero-dec17 .hero-contacts .contact-chip {
   white-space:nowrap;
   background:rgba(14,22,36,.36);
   border:1px solid var(--home-contact-outline);
-  border-radius:10px;
+  border-radius:14px;
   box-shadow:none;
 }
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts .contact-chip {
@@ -1641,6 +1641,14 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
   #home-opening.home-hero-dec17 .quick {padding-block:9px;margin-bottom:15px}
   #home-opening.home-hero-dec17 .quick a {min-height:52px;gap:6px}
   #home-opening.home-hero-dec17 .note {column-gap:9px}
+}
+@media(min-height:720px){
+  /* Spread the stack only where the viewport has room. */
+  html body.homepage #home-opening.home-hero-dec17 .portrait {margin-bottom:clamp(24px,3.15svh,32px)}
+  html body.homepage #home-opening.home-hero-dec17 .profile {margin-bottom:clamp(15px,2.2svh,21px)}
+  html body.homepage #home-opening.home-hero-dec17 .region {margin-top:10px}
+  html body.homepage #home-opening.home-hero-dec17 .note {margin-top:clamp(14px,2svh,19px)}
+  html body.homepage #home-opening.home-hero-dec17 .quick {margin-top:clamp(14px,1.9svh,19px)}
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
