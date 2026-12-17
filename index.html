@@ -1274,12 +1274,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
 <style id="home-contact-white-labels-dec17">
-/* Only the icons use app colors. Keep the Zalo link unframed. */
+/* App colors stay on the icons; use the hero palette for contact buttons. */
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts {
   --home-zalo-blue:#0068ff;
   --home-phone-green:#34c759;
   --home-facebook-blue:#0866ff;
+  --home-contact-outline:#e8cb8ca0;
+  width:min(100%,296px);
+  margin-inline:auto;
 }
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts .secondary {
+  width:100%;
+  gap:6px;
+  margin-top:6px;
+}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts .secondary::after {content:none}
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts a.zalo:any-link {
   display:flex;
   align-items:center;
@@ -1287,11 +1296,12 @@ html body.homepage #home-opening.home-hero-dec17 .hero-contacts a.zalo:any-link 
   gap:8px;
   height:44px;
   min-height:44px;
-  background:none;
-  border:0;
-  box-shadow:none;
 }
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:any-link {
+  background:rgba(14,22,36,.36);
+  border:1px solid var(--home-contact-outline);
+  border-radius:10px;
+  box-shadow:none;
   color:#fff!important;
   text-shadow:0 1px 5px #071322,0 0 12px #071322;
 }
@@ -1311,6 +1321,8 @@ html body.homepage #home-opening.home-hero-dec17 .hero-contacts a .app-mark-cuto
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:is(:hover,:focus-visible) {
   text-decoration:underline;
   text-underline-offset:.23em;
+  background-color:rgba(14,22,36,.64);
+  border-color:#e8cb8c;
 }
 html body.homepage #home-opening.home-hero-dec17 .quick {
   background:none;
