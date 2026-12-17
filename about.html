@@ -167,6 +167,28 @@ html body.about-personal #about .about-operations p+p {margin-top:.25rem}
   html body.about-personal #about.about-reading-start #profile-title {width:min(100%,460px)}
 }
 </style>
+<style id="about-service-quick-cards">
+body.about-personal .about-service-cards {min-width:0}
+body.about-personal .about-service-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  list-style:none;margin:.58rem 0 0;padding:0;
+}
+body.about-personal .about-service-grid > li {
+  display:grid;justify-items:center;align-content:center;gap:.38rem;
+  min-inline-size:0;min-block-size:76px;padding:.65rem .48rem;
+  border:1px solid var(--border-gold,#ddb74b47);border-radius:12px;
+  background:var(--bg-surface,#172132);color:var(--text-primary,#f8fafc);
+  font-size:clamp(.76rem,1.35vw,.88rem);font-weight:600;line-height:1.35;
+  text-align:center;text-wrap:balance;
+}
+body.about-personal .about-service-grid svg {
+  display:block;width:21px;height:21px;color:var(--gold-text,#e5c158);
+}
+@media(max-width:767.98px){
+  body.about-personal .about-service-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  body.about-personal .about-service-grid > li {min-block-size:69px}
+}
+</style>
 </head>
 <body class="homepage site-info-page about-personal">
     <div data-include="/shared/privacy-navbar.html"></div>
@@ -186,6 +208,16 @@ html body.about-personal #about .about-operations p+p {margin-top:.25rem}
                         <p>Đây là website cá nhân do Nguyễn Trí Đức quản lý.</p>
                         <p>Tư vấn miễn phí. Không nhận đặt cọc, thanh toán hay ký hợp đồng trực tuyến.</p>
                     </div>
+
+                    <section class="about-service-cards" aria-labelledby="gia-tri-tu-van">
+                        <h2 id="gia-tri-tu-van">Giá trị tư vấn</h2>
+                        <ul class="about-service-grid" role="list">
+                            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h14V10m-9 10v-6h4v6"/></svg><span>Tư vấn chọn căn phù hợp</span></li>
+                            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 4h8.2l8.8 8.8-7.7 7.7L4 11.7V4zm4 4h.1"/></svg><span>Cập nhật giá &amp; chính sách mới</span></li>
+                            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-3 7-9V6l-7-3-7 3v6c0 6 7 9 7 9zm-3-9 2 2 4-4"/></svg><span>Hỗ trợ pháp lý minh bạch</span></li>
+                            <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.7 8a4.6 4.6 0 0 0-8-3L12 6l-.7-1a4.6 4.6 0 0 0-8 3c0 4.1 5.2 8.1 8.7 11 3.5-2.9 8.7-6.9 8.7-11z"/></svg><span>Đồng hành tận tâm</span></li>
+                        </ul>
+                    </section>
 
                     <section aria-labelledby="about-nhu-cau">
                         <h2 id="about-nhu-cau">Bắt đầu từ nhu cầu của anh chị</h2>
