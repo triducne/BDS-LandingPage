@@ -143,3 +143,57 @@ body.homepage .project-card-slide .card-body > :is(h5,.project-description) {
     align-self: stretch;
     margin-inline: 0;
 }
+
+/* The collapsed menu opens below the header; the closed controls stay on one row. */
+@media (max-width: 991.98px) {
+  html body nav.navbar.navbar-expand-lg.fixed-top:not(:has(.navbar-collapse:is(.show,.collapsing))) > .container,
+  html body .watch-site-header > .watch-header-row {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Expanded navigation: size each actual link, not a fixed number of grid columns. */
+@media (min-width: 992px) {
+  html body nav.navbar.navbar-expand-lg.fixed-top > .container,
+  html body .watch-site-header > .watch-header-row {
+    flex-wrap: nowrap;
+    column-gap: clamp(8px,1.35vw,20px);
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top :is(.navbar-brand,.home-nav-search,.project-search-nav-button),
+  html body .watch-site-header .watch-brand {
+    flex-shrink: 0;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu .navbar-nav,
+  html body .watch-site-header .watch-primary-nav {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(2px,.75vw,12px);
+    width: auto;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu .nav-item,
+  html body .watch-site-header .watch-primary-nav > a {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  html body nav.navbar.navbar-expand-lg.fixed-top .navbar-collapse#menu .nav-link,
+  html body .watch-site-header .watch-primary-nav > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 8px clamp(4px,.5vw,8px);
+    white-space: nowrap;
+    text-align: center;
+    font-size: clamp(.75rem,1.06vw,.89rem);
+  }
+}
