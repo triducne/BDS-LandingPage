@@ -117,9 +117,9 @@ html body #khpProgressCarousel .khp-progress-photo > img {
  aspect-ratio:auto;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;
 }
 #khpPolicyCarousel .carousel-item {height:auto;min-height:0;max-height:none}
-#khpPolicyCarousel .khp-offer-art {height:clamp(320px,62svh,590px);display:grid;place-items:center;background:#0b121e;border-radius:1rem;overflow:hidden}
+#khpPolicyCarousel .khp-offer-art {position:relative;width:100%;aspect-ratio:19/10;background:#0b121e;border-radius:1rem;overflow:hidden}
 html body #khpPolicyCarousel .khp-offer-art > img {
- display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:contain!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
+ display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;position:absolute;inset:0;object-fit:cover!important;object-position:center!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
 }
 #khpPolicyCarousel figcaption {color:#e6dcc4}
 </style>
@@ -383,15 +383,10 @@ html body #khpPolicyCarousel .khp-offer-art > img {
             <h3 class="h4 mb-3">Ưu đãi Khải Hoàn Prime theo loại căn</h3>
             <div class="khp-offer-grid">
                 <div>
-                    <p>Theo poster và tài liệu giới thiệu cho <strong>giao dịch thành công trong tháng 01/2027</strong> được cung cấp cho Trí Đức Realty, các nhóm quyền lợi tham khảo gồm:</p>
-                    <ul>
-                        <li><strong>Ưu đãi giao dịch:</strong> Chiết khấu tương ứng giá trị booking từ 30–100 triệu đồng. Poster còn nêu 1% cho khách hàng thân thiết, 1% nếu thanh toán đợt 1 trong 48 giờ kể từ khi đặt cọc và 0,5% nếu chọn không sử dụng bảo lãnh ngân hàng. Mỗi khoản có điều kiện riêng.</li>
-                        <li><strong>2PN nhỏ:</strong> Chọn gói cam kết thuê tổng 288 triệu đồng trong 2 năm <strong>hoặc</strong> chiết khấu 5% vào giá. Không mặc định hưởng cả hai. Xem thỏa thuận thuê để biết kỳ chi trả và các chi phí liên quan.</li>
-                        <li><strong>2PN lớn và 3PN:</strong> Gói nội thất được giới thiệu trị giá lần lượt 300 triệu và 400 triệu đồng. Đây là giá trị gói quà, không phải tiền mặt hay danh mục bàn giao cơ bản.</li>
-                    </ul>
-                    <p class="small mb-0">Xác nhận mã căn, thời hạn, khả năng cộng dồn và danh mục nội thất theo chính sách ban hành. Trước khi chọn ưu đãi 0,5%, hãy hỏi rõ quyền lợi bị thay đổi khi không sử dụng bảo lãnh ngân hàng.</p>
+                    <p>Ưu đãi tham khảo theo loại căn, áp dụng theo điều kiện của chương trình tháng 01/2027.</p>
+                    <a class="btn btn-gold" href="/blog/uu-dai-khai-hoan-prime.html">Đọc bài ưu đãi theo loại căn</a>
                 </div>
-                <div><div id="khpPolicyCarousel" class="carousel slide" role="region" aria-label="Poster chính sách Khải Hoàn Prime" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/chinh-sach-uu-dai.webp" width="1200" height="1500" alt="Tổng hợp chính sách ưu đãi Khải Hoàn Prime"></div><figcaption class="small text-center mt-2">Tổng hợp chính sách ưu đãi Khải Hoàn Prime</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/noi-that-300-trieu.webp" width="1480" height="1480" alt="Gói nội thất 300 triệu đồng cho căn 2PN lớn"></div><figcaption class="small text-center mt-2">Gói nội thất 300 triệu đồng cho căn 2PN lớn</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/noi-that-400-trieu.webp" width="1480" height="1480" alt="Gói nội thất 400 triệu đồng cho căn 3PN"></div><figcaption class="small text-center mt-2">Gói nội thất 400 triệu đồng cho căn 3PN</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/an-cu-du-day.webp" width="1480" height="740" alt="Ảnh giới thiệu chương trình An cư đủ đầy"></div><figcaption class="small text-center mt-2">Ảnh giới thiệu chương trình An cư đủ đầy</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/dong-tien-2pn.webp" width="1044" height="1280" alt="Poster minh họa phương án dòng tiền 7 triệu đồng mỗi tháng cho 2PN nhỏ"></div><figcaption class="small text-center mt-2">Poster chênh lệch 7 triệu/tháng (minh họa)</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/boc-tham-singapore.webp" width="1280" height="720" alt="Poster chương trình bốc thăm chuyến đi Singapore, không phải quà mặc định"></div><figcaption class="small text-center mt-2">Bốc thăm 5 chuyến Singapore theo thể lệ</figcaption></figure></div></div></div></div>
+                <div><div id="khpPolicyCarousel" class="carousel slide" role="region" aria-label="Poster chính sách Khải Hoàn Prime" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/an-cu-du-day.webp" width="1480" height="740" alt="Ảnh giới thiệu chương trình An cư đủ đầy"></div><figcaption class="small text-center mt-2">Ảnh giới thiệu chương trình An cư đủ đầy</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/boc-tham-singapore.webp" width="1280" height="720" alt="Poster chương trình bốc thăm chuyến đi Singapore, không phải quà mặc định"></div><figcaption class="small text-center mt-2">Bốc thăm 5 chuyến Singapore theo thể lệ</figcaption></figure></div></div></div></div>
             </div>
             <details id="danh-muc-noi-that-2pn-3pn" class="border-top mt-4 pt-3">
                 <summary class="fw-semibold">Xem danh mục nội thất 2PN và 3PN tham khảo</summary>
@@ -411,10 +406,9 @@ html body #khpPolicyCarousel .khp-offer-art > img {
 <p class="small mb-0">Hai file là danh mục nội thất tham khảo, không phải phụ lục bàn giao cơ bản cho mọi căn. Tủ góc và rèm cầu vồng có ghi chú riêng cho 2PN lớn. Kệ và vách TV không đồng nghĩa có tặng TV. Kiểm tra đúng gói, mã căn và danh mục kèm hợp đồng.</p></div>
             </details>
             <div id="dong-tien-2pn-khai-hoan-prime" class="border-top mt-4 pt-3">
-                <h4>2PN nhỏ: 7 triệu/tháng là chênh lệch minh họa</h4>
-                <p>Nếu đúng mã căn được kết hợp gói thuê lại và lịch đóng 19 triệu đồng/tháng, phép tính <strong>19 − 12 = 7 triệu đồng/tháng</strong> chỉ là chênh lệch quy đổi trong thời gian hai khoản cùng áp dụng. Lịch đóng theo tài liệu vẫn là 19 triệu đồng/tháng trong giai đoạn tương ứng, và còn các đợt đóng theo tỷ lệ ngoài giai đoạn này.</p>
-                <p>Gói thuê 12 triệu đồng/tháng trong 24 tháng tương ứng 288 triệu đồng, thông tin giới thiệu nêu trả theo kỳ 6 tháng, không phải tiền thuê về hằng tháng. Anh/chị nên kiểm tra thời điểm bắt đầu thuê, ngày chi trả, thuế phí và khoản phải ứng trước. Máy lạnh và rèm là quà theo điều kiện chương trình; không mặc định cộng với phương án trừ 5%.</p>
-                <p class="small mb-0">Poster Singapore nói về bốc thăm 5 chuyến theo thể lệ, không phải quà mặc định cho mọi khách booking.</p>
+                <h4>2PN nhỏ: chênh lệch minh họa 7 triệu/tháng</h4>
+                <p class="mb-2">Mức 7 triệu đồng là chênh lệch quy đổi khi lịch đóng 19 triệu/tháng và gói thuê lại 12 triệu/tháng cùng áp dụng.</p>
+                <a class="btn btn-gold" href="#form">Liên hệ em Đức</a>
             </div>
         </div>
     </div>
@@ -502,6 +496,10 @@ html body #khpPolicyCarousel .khp-offer-art > img {
             <span class="featured-projects-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
           </summary>
           <div class="featured-projects-list">
+            <a href="/blog/uu-dai-khai-hoan-prime.html" class="featured-projects-item">
+              <span class="project-name"><i class="fa-solid fa-gift project-list-icon" aria-hidden="true"></i>Ưu đãi Khải Hoàn Prime theo loại căn</span>
+              <span class="project-location">Chính sách tham khảo tháng 01/2027</span>
+            </a>
             <a href="/blog/tien-do-khai-hoan-prime-thang-12-2026.html" class="featured-projects-item">
               <span class="project-name"><i class="fa-solid fa-helmet-safety project-list-icon" aria-hidden="true"></i>Tiến độ Khải Hoàn Prime tháng 12/2026</span>
               <span class="project-location">Tiến độ xây dựng</span>
