@@ -1,0 +1,27 @@
+/* Legal scans: compose one uncropped original page per slide. */
+html body.project-page #legal #legalCarousel.legal-document-gallery {
+  width:100%;max-width:100%;margin-inline:auto;
+}
+html body.project-page #legal #legalCarousel.legal-document-gallery.legal-document-portrait {
+  max-width:42rem;
+}
+html body.project-page #legal #legalCarousel.legal-document-gallery :is(.carousel-inner,.carousel-item,.carousel-img-container) {
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+}
+html body.project-page #legal #legalCarousel.legal-document-gallery .carousel-img-container > img.carousel-img-main {
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  object-fit:contain!important;
+}
