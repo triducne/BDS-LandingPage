@@ -1,0 +1,25 @@
+/* Match the live The Win City quick facts; keep each layout and card size. */
+html body :is(main,#main-content) :is(.hero-highlights .hero-quick .quick-card,.arcadia-blog-highlights .arcadia-blog-quick-card,#about .about-service-grid > li) {
+  background: #0e1624 !important;
+  border-color: #25334a !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html body :is(main,#main-content) :is(.hero-highlights .hero-quick .quick-card,.arcadia-blog-highlights .arcadia-blog-quick-card) strong,
+html body :is(main,#main-content) #about .about-service-grid > li > span {
+  color: #d4af37 !important;
+}
+html body :is(main,#main-content) :is(.hero-highlights .hero-quick .quick-card,.arcadia-blog-highlights .arcadia-blog-quick-card) span {
+  color: rgba(255,255,255,.82) !important;
+}
+html body :is(main,#main-content) :is(.hero-highlights .hero-quick .quick-card,.arcadia-blog-highlights .arcadia-blog-quick-card) i,
+html body :is(main,#main-content) #about .about-service-grid svg {
+  color: #d4af37 !important;
+  background: transparent !important;
+}
+@media (max-width:767.98px) {
+  html body :is(main,#main-content) :is(.hero-highlights .hero-quick .quick-card,.arcadia-blog-highlights .arcadia-blog-quick-card,#about .about-service-grid > li) {
+    background: #172132 !important;
+    border-color: transparent !important;
+  }
+}

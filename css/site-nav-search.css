@@ -6,7 +6,7 @@ html body a.site-nav-search {
 }
 html body a.site-nav-search:hover{color:#ffe3a0;border-color:#aa8c57}
 html body a.site-nav-search:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
-body:has(.home-nav-search) nav.site-info-navbar a.site-nav-search{display:none}
+nav.site-info-navbar:has(:is(.home-nav-search,.project-search-nav-button)) a.site-nav-search{display:none}
 #home-project-search,#directory-keyword{scroll-margin-top:110px}
 @media(max-width:991.98px){
  html body nav.site-info-navbar a.site-nav-search{margin-inline-start:auto;margin-inline-end:8px}
