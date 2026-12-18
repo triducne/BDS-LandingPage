@@ -2023,8 +2023,8 @@ background:rgba(214,181,117,.09)!important;border-color:#efd6a0!important;color:
 html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:focus-visible .contact-chip{
 outline:2px solid #f2dfb3;outline-offset:3px}
 
-/* Desktop: bring back the continuous handwritten pledge, with gold rules. */
-@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+/* Desktop and iPad: continuous handwritten pledge with gold rules. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine), (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 .note {
     display:grid;
     grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
@@ -2059,6 +2059,13 @@ outline:2px solid #f2dfb3;outline-offset:3px}
     background:linear-gradient(90deg,transparent,#d6b575b3);
   }
   html body.homepage #home-opening.home-hero-dec17 .note::after {transform:scaleX(-1)}
+}
+@media (min-width:768px) and (min-height:600px) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 .note {
+    width:min(100%,clamp(290px,40vw,410px));
+    font-size:clamp(21px,2.6vw,28px);
+    column-gap:clamp(6px,1vw,11px);
+  }
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
