@@ -96,6 +96,19 @@ body { margin: 0; padding: 0; }
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261218-arcadia-hero">
 <link rel="stylesheet" href="/css/project-mobile-hero.css?v=20261217-price-outline">
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261218-project-galleries">
+<style>
+#khpProgressCarousel > .carousel-inner {
+  aspect-ratio:auto; height:auto!important; min-height:0!important; max-height:none!important;
+  overflow:hidden!important; background:transparent!important; box-shadow:none!important;
+}
+#khpProgressCarousel .carousel-item {height:auto;min-height:0;max-height:none}
+#khpProgressCarousel .khp-progress-photo {aspect-ratio:3/2;display:grid;place-items:center;background:#0b121e;border-radius:1rem;overflow:hidden}
+html body #khpProgressCarousel .khp-progress-photo > img {
+  display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  object-fit:contain!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
+}
+#khpProgressCarousel figcaption {color:#e6dcc4}
+</style>
 </head>
 
 <body class="project-page project-appearance khai-hoan-prime">
@@ -388,13 +401,24 @@ body { margin: 0; padding: 0; }
 <section id="schedule" class="section">
     <div class="container">
         <h2 class="title" data-project-jump-target id="project-heading-schedule">TIẾN ĐỘ XÂY DỰNG VÀ BÀN GIAO</h2>
+        <div class="project-data-card rounded-3 p-3 mb-4">
+  <p><strong>Cập nhật ngày 18/12/2026:</strong> Ba tháp Mika, Vinci và Gali đã hoàn thành phần thô và đang hoàn thiện. Dưới đây là tiến độ từng nhóm hạng mục theo bản tin “Mỗi tuần một hoàn thiện” được cung cấp cho Trí Đức Realty:</p>
+  <ul>
+    <li><strong>Mặt ngoài:</strong> lắp lan can và cửa nhôm kính đến tầng 24–25; sơn bả, chống thấm đến tầng 24. Hố thang đã hoàn thành phần kỹ thuật theo bản tin, không đồng nghĩa thang máy đã nghiệm thu.</li>
+    <li><strong>Bên trong:</strong> xây tường đến mái ở cả ba tháp; trát, chống thấm và sơn lót tới tầng 23–24. Trần, ốp lát và cửa phòng được thi công cuốn chiếu ở các tầng 10–21, tùy hạng mục.</li>
+    <li><strong>Hầm, khối đế và kỹ thuật:</strong> hai tầng hầm và khối đế tầng 1–4 đang xây trát, chống thấm, làm trần và chiếu sáng. Phần cơ điện, điều hòa, PCCC ở tầng 23–27 và các khu hành lang, thang bộ đang triển khai theo tiến độ.</li>
+  </ul>
+  <p class="small mb-0">Các mốc theo từng hạng mục, không phải tỷ lệ hoàn thành toàn dự án. Xem <a href="https://khaihoanprime.vn/khai-hoan-prime-tung-chinh-sach-uu-dai-dot-pha-can-thoi-diem-ban-giao/">cập nhật của trang dự án</a> và <a href="https://phuocthanh.vn/tin-tuc/phuoc-thanh-cat-noc-thap-vinci-du-an-khai-hoan-prime/">thông tin từ Tổng thầu Phước Thành</a>.</p>
+</div>
         <div class="legal-schedule card-dark">
             <div class="schedule-grid">
-                <div class="schedule-card"><div class="schedule-date">07/2026</div><div class="schedule-description">Theo thông tin từ đơn vị phát triển, dự án đã tổ chức lễ cất nóc.</div></div>
-                <div class="schedule-card"><div class="schedule-date">Sau cất nóc</div><div class="schedule-description">Triển khai các hoạt động hoàn thiện và chuẩn bị bàn giao theo tiến độ dự án.</div></div>
+                <div class="schedule-card"><div class="schedule-date">09/07/2026</div><div class="schedule-description">Tổng thầu Phước Thành công bố mốc cất nóc tháp Vinci.</div></div>
+                <div class="schedule-card"><div class="schedule-date">12/2026</div><div class="schedule-description">Ba tháp đang hoàn thiện mặt ngoài, căn hộ, khối đế và hệ thống kỹ thuật.</div></div>
                 <div class="schedule-card"><div class="schedule-date">Quý II/2027</div><div class="schedule-description">Thời gian dự kiến bàn giao căn hộ; thời gian thực tế căn cứ nghiệm thu và hợp đồng mua bán.</div></div>
             </div>
         </div>
+        <h3 class="h5 mt-4 mb-3">Ảnh công trường Khải Hoàn Prime</h3>
+        <div id="khpProgressCarousel" class="carousel slide khp-progress-gallery" role="region" aria-label="Ảnh tiến độ Khải Hoàn Prime" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="m-0"><div class="khp-progress-photo"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/tien-do-20261218/cong-truong-01.webp" width="1536" height="864" alt="Ba tháp Khải Hoàn Prime nhìn từ trên cao"></div><figcaption class="small text-center mt-2">Ba tháp Khải Hoàn Prime nhìn từ trên cao</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-progress-photo"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/tien-do-20261218/cong-truong-02.webp" width="1536" height="960" alt="Toàn cảnh công trường và khu dân cư xung quanh"></div><figcaption class="small text-center mt-2">Toàn cảnh công trường và khu dân cư xung quanh</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-progress-photo"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/tien-do-20261218/cong-truong-03.webp" width="1536" height="1152" alt="Góc nhìn gần mặt ngoài các tháp và đường Lê Văn Lương"></div><figcaption class="small text-center mt-2">Góc nhìn gần mặt ngoài các tháp và đường Lê Văn Lương</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-progress-photo"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/tien-do-20261218/cong-truong-04.webp" width="1536" height="1106" alt="Mặt ngoài tháp và khối đế nhìn từ trục đường"></div><figcaption class="small text-center mt-2">Mặt ngoài tháp và khối đế nhìn từ trục đường</figcaption></figure></div></div></div><p class="section-note small mt-3">Ảnh công trường theo tư liệu Khải Hoàn Land do Trí Đức Realty nhận được. Ngày chụp cụ thể chưa được xác nhận.</p>
     </div>
 </section>
 
