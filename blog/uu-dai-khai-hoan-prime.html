@@ -89,11 +89,15 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
   body.blog-article section.article-lead {min-height:clamp(360px,64svh,550px)!important}
   body.blog-article .blog-project-cover .hero-lcp {object-position:center}
 }
-</style><style>
-.policy-reference-posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
-.policy-reference-posters img{display:block;width:100%;height:auto;border-radius:.6rem}
-.policy-reference-posters figcaption{color:#decda3}
-@media(max-width:639px){.policy-reference-posters{grid-template-columns:minmax(0,1fr)}}
+</style><link rel="stylesheet" href="/css/home-project-pagination.css?v=20261218-project-galleries">
+<style>
+html body.blog-article #khpOfferPosters { width:100%;max-width:520px;margin:1rem auto 0; }
+html body.blog-article #khpOfferPosters > .carousel-inner { height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;background:transparent!important; }
+html body.blog-article #khpOfferPosters .carousel-item { height:auto!important;min-height:0!important;max-height:none!important; }
+html body.blog-article #khpOfferPosters .khp-offer-poster { margin:0;max-width:100%; }
+html body.blog-article #khpOfferPosters .khp-offer-poster > img { display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:.65rem;box-shadow:none!important; }
+html body.blog-article #khpOfferPosters figcaption { color:#e6dcc4;text-align:center; }
+html body.blog-article #khpOfferPosters > .home-card-pager { justify-content:center;margin-inline:auto; }
 </style></head>
 <body class="project-page blog-article">
 <div data-include="/shared/site-navbar.html?v=20261215-logo-clear"></div>
@@ -114,15 +118,17 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
     <li><strong>2PN nhỏ:</strong> Chọn gói cam kết thuê tổng 288 triệu đồng trong 2 năm <strong>hoặc</strong> chiết khấu 5% vào giá. Không mặc định hưởng cả hai. Xem thỏa thuận thuê để biết kỳ chi trả và các chi phí liên quan.</li>
     <li><strong>2PN lớn và 3PN:</strong> Gói nội thất được giới thiệu trị giá lần lượt 300 triệu và 400 triệu đồng. Đây là giá trị gói quà, không phải tiền mặt hay danh mục bàn giao cơ bản.</li>
 </ul>
+<p><a href="/blog/khai-hoan-prime-2pn-nho-chenh-lech-7-trieu-thang.html">Đọc thêm: Chênh lệch 7 triệu/tháng của căn 2PN nhỏ được tính thế nào?</a></p>
 <p>Xác nhận mã căn, thời hạn, khả năng cộng dồn và danh mục nội thất theo chính sách ban hành. Trước khi chọn ưu đãi 0,5%, hãy hỏi rõ quyền lợi bị thay đổi khi không sử dụng bảo lãnh ngân hàng.</p>
 <details class="article-cta">
 <summary class="fw-semibold">Xem 4 poster chính sách theo loại căn</summary>
-<div class="policy-reference-posters"><figure class="m-0"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/chinh-sach-uu-dai.webp" width="1200" height="1500" alt="Tổng hợp chính sách ưu đãi Khải Hoàn Prime"><figcaption class="small text-center mt-2">Tổng hợp chính sách ưu đãi Khải Hoàn Prime</figcaption></figure><figure class="m-0"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/noi-that-300-trieu.webp" width="1480" height="1480" alt="Gói nội thất 300 triệu đồng cho căn 2PN lớn"><figcaption class="small text-center mt-2">Gói nội thất 300 triệu đồng cho căn 2PN lớn</figcaption></figure><figure class="m-0"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/noi-that-400-trieu.webp" width="1480" height="1480" alt="Gói nội thất 400 triệu đồng cho căn 3PN"><figcaption class="small text-center mt-2">Gói nội thất 400 triệu đồng cho căn 3PN</figcaption></figure><figure class="m-0"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/dong-tien-2pn.webp" width="1044" height="1280" alt="Poster minh họa phương án dòng tiền 7 triệu đồng mỗi tháng cho 2PN nhỏ"><figcaption class="small text-center mt-2">Poster chênh lệch 7 triệu/tháng (minh họa)</figcaption></figure></div></details>
-<p><a class="btn btn-gold" href="/khai-hoan-prime.html#uu-dai-khai-hoan-prime">Về trang dự án Khải Hoàn Prime</a></p>
+<div id="khpOfferPosters" class="carousel slide" role="region" aria-label="Poster ưu đãi Khải Hoàn Prime" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="khp-offer-poster"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/chinh-sach-uu-dai.webp" width="1200" height="1500" alt="Tổng hợp chính sách ưu đãi Khải Hoàn Prime"><figcaption class="small text-center mt-2">Tổng hợp chính sách ưu đãi Khải Hoàn Prime</figcaption></figure></div><div class="carousel-item"><figure class="khp-offer-poster"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/noi-that-300-trieu.webp" width="1480" height="1480" alt="Gói nội thất 300 triệu đồng cho căn 2PN lớn"><figcaption class="small text-center mt-2">Gói nội thất 300 triệu đồng cho căn 2PN lớn</figcaption></figure></div><div class="carousel-item"><figure class="khp-offer-poster"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/noi-that-400-trieu.webp" width="1480" height="1480" alt="Gói nội thất 400 triệu đồng cho căn 3PN"><figcaption class="small text-center mt-2">Gói nội thất 400 triệu đồng cho căn 3PN</figcaption></figure></div><div class="carousel-item"><figure class="khp-offer-poster"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/dong-tien-2pn.webp" width="1044" height="1280" alt="Poster minh họa phương án dòng tiền 7 triệu đồng mỗi tháng cho 2PN nhỏ"><figcaption class="small text-center mt-2">Poster chênh lệch 7 triệu/tháng (minh họa)</figcaption></figure></div></div></div></details>
+<p class="text-center"><a class="btn btn-gold" href="/khai-hoan-prime.html#uu-dai-khai-hoan-prime">Về trang dự án Khải Hoàn Prime</a></p>
 </article></div></section>
 </main>
 <div data-include="/shared/floating.html"></div><div data-include="/shared/footer.html?v=13"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
+<script src="/js/project-card-pagination.js?v=20261218" defer></script>
 <script src="/js/main.js?v=20261216-deep-navy" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 </body>
