@@ -450,7 +450,7 @@ body.homepage #home-main .home-card-counter [data-carousel-current] { color:var(
 }
 </style>
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-content-type">
-<link rel="preload" as="image" href="/images/home-hero-landmark81-doc.webp" type="image/webp" media="(max-width: 767.98px) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/home-hero-landmark81-doc-moi.webp" type="image/webp" media="(max-width: 767.98px) and (orientation: portrait)" fetchpriority="high">
 <style id="home-mobile-full-height">
 @media (max-width: 767.98px) and (orientation: portrait) {
     body.homepage > #home-opening.home-bio-mobile {
@@ -2088,8 +2088,9 @@ outline:2px solid #f2dfb3;outline-offset:3px}
 }
 @media (max-width:767.98px) and (orientation:portrait) {
 html body.homepage #home-opening.home-hero-dec17 {
-background-position:center,8% 100%;
-background-size:cover,max(100%,64svh) auto;
+background-image:linear-gradient(180deg,rgba(9,17,32,.47),rgba(8,15,29,.13) 21%,rgba(8,15,29,.49) 53%,rgba(8,15,29,.68) 82%,rgba(14,22,36,.83) 100%),url('/images/home-hero-landmark81-doc-moi.webp');
+background-position:center,78% 100%;
+background-size:cover,max(100%,58svh) auto;
 }
 html body.homepage #home-opening.home-hero-dec17 .profile-copy {margin-top:clamp(4px,1.5vw,7px)}
 html body.homepage #home-opening.home-hero-dec17 #home-title {margin-bottom:11px!important;font-size:clamp(27px,8.55vw,39px)!important}
@@ -2224,6 +2225,16 @@ html body.homepage #home-opening.home-hero-dec17 .pledge-half:first-child {
 @media (min-width:1024px) and (hover:hover) and (pointer:fine), (min-width:768px) and (min-height:600px) and (orientation:landscape) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 .pledge-half {transform:scaleX(var(--pledge-scale,.905))}
   html body.homepage #home-opening.home-hero-dec17 .pledge-half:first-child {transform:scaleX(var(--pledge-scale,1.11))}
+}
+/* Match the pledge to the contact rail rather than the title width. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine), (min-width:768px) and (min-height:600px) and (orientation:landscape) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 .note {
+    width:var(--desktop-hero-contact-width);
+    font-size:clamp(21px,1.84vw,28px);
+  }
+}
+@media (orientation:portrait) and (min-width:768px) and (max-width:1100px) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 .note {width:min(100%,450px)}
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
