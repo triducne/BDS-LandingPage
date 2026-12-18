@@ -1,0 +1,26 @@
+/* Reading layout based on Arcadia's 1%/month article. Existing media and controls stay in place. */
+html body.blog-article main article:is(.news-main,.libre-article,.resale-article){
+ box-sizing:border-box;width:100%;min-width:0;max-width:860px!important;
+ margin-inline:auto!important;padding-inline:clamp(14px,4vw,35px)!important;
+}
+html body.blog-article main article:is(.news-main,.libre-article,.resale-article) :is(h2,h3,h4):not(:where(.carousel *,form *,figure *)){
+ text-align:start!important;margin-inline:0!important;white-space:normal!important;
+ overflow-wrap:break-word;word-break:normal;text-wrap:pretty;line-height:1.32!important;
+ text-transform:none;letter-spacing:normal;
+}
+html body.blog-article main article:is(.news-main,.libre-article,.resale-article) :is(p,li):not(:where(.carousel *,form *,figure *,table *,.featured-projects-card *,.news-related-block *,.article-meta,.news-meta,.section-note)){
+ font-family:var(--tdr-content-font,inherit)!important;
+ font-size:var(--tdr-content-copy,1rem)!important;line-height:1.73!important;
+ text-align:start;overflow-wrap:break-word;
+}
+html body.blog-article main article.resale-article :is(h2,h3,h4):not(:where(.carousel *,form *,figure *)){
+ font-family:var(--tdr-content-font,inherit)!important;font-weight:700!important;
+ font-size:var(--tdr-content-heading,1.35rem)!important;color:var(--gold-text,#f2e7c0)!important
+}
+html body.blog-article main .hero :is(.hero-content,.hero-copy,.hero-text){box-sizing:border-box;min-width:0;max-width:100%}
+html body.blog-article main .hero :is(h1.hero-title,#blog-title,.hero-text h1){
+ max-width:min(100%,32ch)!important;min-width:0;max-height:none!important;
+ margin-inline:auto!important;white-space:normal!important;overflow:visible!important;
+ text-overflow:clip!important;overflow-wrap:break-word!important;word-break:normal!important;
+ -webkit-line-clamp:unset!important;text-wrap:balance;line-height:1.13!important;
+}
