@@ -203,10 +203,12 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
         right: calc(12px + env(safe-area-inset-right, 0px));
         bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
-    html body.arcadia .floating .floating-btn {
-        font-size: 13px;
-        padding: 8px 14px;
-        min-height: 44px;
+    html body.arcadia .floating > a.floating-btn {
+        inline-size: 124px !important;
+        min-inline-size: 124px !important;
+        block-size: 48px !important;
+        min-block-size: 48px !important;
+        font-size: 14px !important;
     }
     html body.arcadia .floating.is-over-arcadia-facts {
         visibility: hidden;
