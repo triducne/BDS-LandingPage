@@ -153,6 +153,21 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
 #partners .khp-partner-panel[hidden] { display:none!important; }
 #partners .khp-partner-frame :is(.tab-btn,.khp-partner-panel):focus-visible { outline:2px solid var(--gold-accent,#c9a24b);outline-offset:3px; }
 </style>
+<style>
+#payment .khp-pay-shell {padding:clamp(12px,2.4vw,24px);background:var(--bg-surface,#172132);border:1px solid rgba(201,162,75,.34);border-radius:clamp(15px,2vw,24px);}
+#payment .khp-pay-shell .khp-pay-date {margin:0 0 .65rem;text-align:left;color:#d2bc80;font-size:clamp(.78rem,1.45vw,.91rem);font-weight:650;line-height:1.4;}
+#payment .khp-pay-shell .payment-tabs {padding:0;margin:0 0 .8rem;border:0;background:transparent;gap:7px;}
+#payment .khp-pay-shell .payment-tabs .tab-btn {min-height:46px;padding:.45rem .3rem;border-radius:11px;font-size:clamp(.8rem,1.65vw,.94rem);line-height:1.25;}
+#payment .khp-pay-shell .payment-tabs .tab-btn[aria-pressed="true"] {border-color:#d4ae55!important;background:#e1c06b!important;color:#101827!important;box-shadow:none;}
+#payment .khp-pay-shell dl {margin:0;color:var(--text-secondary,#cbd5e1);}
+#payment .khp-pay-shell dl>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:.6rem .25rem;border-top:1px solid rgba(201,162,75,.23);font-size:clamp(.84rem,1.6vw,1.02rem);line-height:1.35;}
+#payment .khp-pay-shell dt {font-weight:550;text-align:left;}
+#payment .khp-pay-shell dd {margin:0;color:#f3dc9c;text-align:right;font-weight:700;overflow-wrap:anywhere;}
+#payment .khp-pay-shell .pay-panel[hidden] {display:none!important;}
+@media(max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse) {
+ html body.khai-hoan-prime .floating.khp-pay-overlap {visibility:hidden!important;pointer-events:none!important;}
+}
+</style>
 </head>
 
 <body class="project-page project-appearance khai-hoan-prime">
@@ -383,32 +398,20 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
             </div>
         </div>
         </div>
-        <h2 class="title">CHÍNH SÁCH BÁN HÀNG VÀ THANH TOÁN</h2>
-        <p class="section-note project-payment-note">Chính sách tham khảo cho giao dịch thành công trong tháng 01/2027.</p>
-        <div class="payment-frame">
-            <div class="payment-tabs" role="tablist" aria-label="Chọn nội dung tư vấn">
-                <button type="button" class="tab-btn active" data-target="payment-progress">Thanh toán nhanh</button>
-                <button type="button" class="tab-btn" data-target="payment-early">Vay ngân hàng</button>
-                <button type="button" class="tab-btn" data-target="payment-loan">Thanh toán chuẩn</button>
-                <button type="button" class="tab-btn" data-target="payment-offer">Thanh toán 30% – nhận nhà tạm</button>
+        <h2 class="title" id="khp-payment-heading">PHƯƠNG THỨC THANH TOÁN</h2>
+        <div class="khp-pay-shell" aria-labelledby="khp-payment-heading">
+            <p class="khp-pay-date">Chính sách tham khảo · Tháng 01/2027</p>
+            <div class="payment-tabs" role="group" aria-label="Chọn phương thức thanh toán">
+                <button type="button" class="tab-btn active" data-target="payment-loan" aria-controls="payment-loan" aria-pressed="true">Thanh toán chuẩn</button>
+                <button type="button" class="tab-btn" data-target="payment-progress" aria-controls="payment-progress" aria-pressed="false">Thanh toán nhanh</button>
+                <button type="button" class="tab-btn" data-target="payment-early" aria-controls="payment-early" aria-pressed="false">Vay ngân hàng</button>
+                <button type="button" class="tab-btn" data-target="payment-offer" aria-controls="payment-offer" aria-pressed="false">An cư 30%</button>
             </div>
             <div class="payment-content">
-                <div id="payment-progress" class="pay-panel active">
-                    <div class="card-head"><h4>PHƯƠNG ÁN THANH TOÁN NHANH</h4></div>
-                    <p class="mb-0">Các mốc thanh toán nhanh: <strong>70% hoặc 95%</strong>.</p>
-                </div>
-                <div id="payment-early" class="pay-panel">
-                    <div class="card-head"><h4>PHƯƠNG ÁN VAY NGÂN HÀNG</h4></div>
-                    <p class="mb-0">Vay tối đa <strong>75%</strong>; hỗ trợ lãi suất <strong>0% trong 18 tháng</strong>, ân hạn gốc <strong>36 tháng</strong> theo điều kiện ngân hàng.</p>
-                </div>
-                <div id="payment-loan" class="pay-panel">
-                    <div class="card-head"><h4>PHƯƠNG ÁN THANH TOÁN CHUẨN</h4></div>
-                    <p class="mb-0">Bốn đợt đầu tổng <strong>40%</strong>, chiết khấu <strong>2%</strong>.</p>
-                </div>
-                <div id="payment-offer" class="pay-panel">
-                    <div class="card-head"><h4>PHƯƠNG ÁN 30% – NHẬN NHÀ TẠM</h4></div>
-                    <p class="mb-0">Đóng lũy kế <strong>30%</strong> để nhận nhà tạm theo phương án. Mốc <strong>19 triệu đồng/tháng</strong> áp dụng từ 10/2027 đến 09/2028.</p>
-                </div>
+                <div id="payment-loan" class="pay-panel active"><dl><div><dt>Bốn đợt đầu</dt><dd>Lũy kế 40%</dd></div><div><dt>Chiết khấu</dt><dd>2%</dd></div></dl></div>
+                <div id="payment-progress" class="pay-panel" hidden><dl><div><dt>Mốc thanh toán</dt><dd>70% hoặc 95%</dd></div></dl></div>
+                <div id="payment-early" class="pay-panel" hidden><dl><div><dt>Hạn mức vay</dt><dd>Tối đa 75%</dd></div><div><dt>Hỗ trợ lãi suất</dt><dd>0% trong 18 tháng</dd></div><div><dt>Ân hạn nợ gốc</dt><dd>36 tháng</dd></div></dl></div>
+                <div id="payment-offer" class="pay-panel" hidden><dl><div><dt>Nhận nhà tạm</dt><dd>Đóng lũy kế 30%</dd></div><div><dt>10/2027 đến 09/2028</dt><dd>19 triệu đồng/tháng</dd></div></dl></div>
             </div>
         </div>
         <div class="project-data-card rounded-3 p-3 p-md-4 mt-4" id="uu-dai-khai-hoan-prime">
@@ -615,5 +618,41 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
 <script src="/js/manual-gallery.js?v=20261216" defer></script>
 <script src="/js/main.js?v=20261216-lead-search" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
+<script>
+(() => {
+  const card = document.querySelector('#payment .khp-pay-shell');
+  if (!card) return;
+  const tabs = [...card.querySelectorAll('button[data-target]')];
+  const panels = [...card.querySelectorAll('.pay-panel')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(button => {
+      button.classList.toggle('active', button === tab);
+      button.setAttribute('aria-pressed', String(button === tab));
+    });
+    panels.forEach(panel => {
+      const active = panel.id === tab.dataset.target;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+    });
+    queue();
+  }));
+  const include = document.querySelector('[data-include^="/shared/floating.html"]');
+  const mobile = matchMedia('(max-width:767.98px), (max-width:940px) and (orientation:landscape) and (pointer:coarse)');
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const floating = include?.querySelector('.floating');
+    if (!floating) return;
+    const a = card.getBoundingClientRect(), b = floating.getBoundingClientRect();
+    const overlap = mobile.matches && !floating.contains(document.activeElement)
+      && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    floating.classList.toggle('khp-pay-overlap', overlap);
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(update); }
+  if (include) new MutationObserver(queue).observe(include, {childList:true,subtree:true});
+  for (const name of ['scroll','resize','focusin','focusout']) window.addEventListener(name,queue,{passive:true});
+  queue();
+})();
+</script>
 </body>
 </html>
