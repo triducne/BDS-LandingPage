@@ -83,6 +83,15 @@
 <link rel="preload" as="image" href="/images/terra-luxury/hero.webp" type="image/webp" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
 <link rel="stylesheet" href="/css/blog-project-covers.css?v=20261216">
 <link rel="stylesheet" href="/css/arcadia-blog-quick-cards.css?v=20261218">
+<style>
+html body.project-page.blog-article.terra-luxury .blog-project-photo .hero-copy h1.hero-title {
+  width:100%;max-width:100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-wrap:balance;line-height:1.07!important;
+}
+@media(max-width:600px) {
+  html body.project-page.blog-article.terra-luxury .blog-project-photo .hero-copy h1.hero-title {font-size:clamp(1.6rem,7.6vw,2.5rem)!important;}
+  html body.project-page.blog-article.terra-luxury .blog-project-photo h1.hero-title span {display:block;}
+}
+</style>
 </head>
 <body class="project-page terra-luxury blog-article">
 <div data-include="/shared/site-navbar.html?v=20261215-logo-clear"></div>
@@ -90,7 +99,7 @@
   <section class="hero project-hero blog-project-photo">
     <picture class="blog-project-cover" aria-hidden="true"><source media="(max-width: 767.98px) and (orientation: portrait)" srcset="/images/projects/mobile/terra-luxury-mobile-ai.webp" type="image/webp" width="900" height="1600"><img src="/images/terra-luxury/hero.webp" alt="" width="2000" height="854" loading="eager" fetchpriority="high" decoding="async"></picture>
     <div class="hero-content"><div class="hero-copy">
-      <h1 class="hero-title">Có nên mua Terra Luxury?</h1>
+      <h1 class="hero-title"><span>Có nên mua</span> <span>Terra Luxury?</span></h1>
       <p class="hero-subtitle editorial-hero-note">Nhìn từ chính sách thanh toán 30% trong 12 tháng</p>
       <div class="hero-actions"><a href="/terra-luxury.html" class="btn btn-primary hero-btn">XEM CHI TIẾT DỰ ÁN</a></div>
     </div></div>
