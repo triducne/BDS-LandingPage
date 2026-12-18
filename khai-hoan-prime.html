@@ -145,15 +145,6 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
 }
 </style>
 <style>
-#partners .khp-partner-frame { padding:clamp(12px,2.7vw,26px);border:1px solid rgba(212,175,55,.19);border-radius:clamp(18px,3vw,30px);background:linear-gradient(180deg,var(--bg-page,#0e1624),var(--bg-surface,#172132)); }
-#partners .khp-partner-frame .payment-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;margin-bottom:clamp(12px,2vw,22px);border-radius:20px; }
-#partners .khp-partner-frame .tab-btn { min-width:0;min-height:44px;padding:8px 5px;white-space:normal;font-size:clamp(.83rem,1.8vw,1rem);line-height:1.3; }
-#partners .khp-partner-panel { padding:0 .65rem .4rem;text-align:left; }
-#partners .khp-partner-panel p { text-align:left; }
-#partners .khp-partner-panel[hidden] { display:none!important; }
-#partners .khp-partner-frame :is(.tab-btn,.khp-partner-panel):focus-visible { outline:2px solid var(--gold-accent,#c9a24b);outline-offset:3px; }
-</style>
-<style>
 #payment .khp-pay-shell {padding:clamp(12px,2.4vw,24px);background:var(--bg-surface,#172132);border:1px solid rgba(201,162,75,.34);border-radius:clamp(15px,2vw,24px);}
 #payment .khp-pay-shell .khp-pay-date {margin:0 0 .65rem;text-align:left;color:#d2bc80;font-size:clamp(.78rem,1.45vw,.91rem);font-weight:650;line-height:1.4;}
 #payment .khp-pay-shell .payment-tabs {padding:0;margin:0 0 .8rem;border:0;background:transparent;gap:7px;}
@@ -170,7 +161,6 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
 </style>
 <style>
 html body.khai-hoan-prime #amenities .amenities-tabs {max-width:460px;margin-inline:auto;justify-content:center;}
-html body.khai-hoan-prime #partners .payment-tabs {width:100%;max-width:480px;margin-inline:auto;justify-content:center;}
 html body.khai-hoan-prime #payment .khp-pay-shell .payment-tabs {width:100%;max-width:780px;margin-inline:auto;justify-content:center;}
 html body.khai-hoan-prime #main-content .project-card-gallery > .home-card-pager {margin-inline:auto;justify-content:center;}
 html body.khai-hoan-prime #form form button[type="submit"] {display:block;margin-inline:auto;max-width:24rem;}
@@ -260,7 +250,9 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
                 <h4>Khải Hoàn Prime – Vinci, Mika &amp; Gali</h4>
                 <ul class="mt-3">
                     <li><strong>Vị trí:</strong> Đường Lê Văn Lương, xã Hiệp Phước, TP.HCM.</li>
-                    <li><a href="#partners">Xem chủ đầu tư, đơn vị phát triển và quy mô dự án</a>.</li>
+                    <li id="partners"><strong>Chủ đầu tư:</strong> Công ty TNHH Giao Hưởng Xanh.</li>
+                    <li><strong>Đơn vị phát triển:</strong> Khải Hoàn Land.</li>
+                    <li><strong>Quy mô:</strong> 3 tháp Vinci, Mika và Gali, gồm 1.296 căn hộ trên khu đất khoảng 19.820 m².</li>
                     <li><strong>Lịch nhận nhà:</strong> xem mốc tham khảo theo từng phương án tại <a href="#project-heading-schedule">mục tiến độ</a>.</li>
                 </ul>
             </div>
@@ -293,49 +285,6 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
         </div>
     </div>
 </section>
-<section id="partners" class="section" aria-labelledby="khp-partners-title">
-    <div class="container">
-        <h2 class="title" id="khp-partners-title">CHỦ ĐẦU TƯ VÀ THÔNG TIN PHÁT TRIỂN</h2>
-        <div class="khp-partner-frame">
-            <div class="payment-tabs" role="tablist" aria-label="Chủ đầu tư và thông tin dự án">
-                <button type="button" class="tab-btn active" id="khp-partner-tab" role="tab" aria-selected="true" aria-controls="khp-partner-panel">Chủ đầu tư</button>
-                <button type="button" class="tab-btn" id="khp-development-tab" role="tab" aria-selected="false" aria-controls="khp-development-panel" tabindex="-1">Thông tin phát triển</button>
-            </div>
-            <div id="khp-partner-panel" class="khp-partner-panel" role="tabpanel" aria-labelledby="khp-partner-tab" tabindex="0">
-                <p><strong>Chủ đầu tư:</strong> Công ty TNHH Giao Hưởng Xanh.</p>
-                <p class="mb-0"><strong>Đơn vị phát triển:</strong> Khải Hoàn Land.</p>
-            </div>
-            <div id="khp-development-panel" class="khp-partner-panel" role="tabpanel" aria-labelledby="khp-development-tab" tabindex="0" hidden>
-                <p><strong>Ba tòa tháp:</strong> Vinci, Mika và Gali.</p>
-                <p><strong>Diện tích khu đất:</strong> Khoảng 19.820 m².</p>
-                <p class="mb-0"><strong>Quy mô:</strong> 1.296 căn hộ.</p>
-            </div>
-        </div>
-    </div>
-</section>
-<script>
-(() => {
-  const frame = document.querySelector('#partners .khp-partner-frame');
-  const tabs = [...frame.querySelectorAll('[role="tab"]')];
-  function select(index, focus = false) {
-    tabs.forEach((tab, i) => {
-      tab.classList.toggle('active', i === index);
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
-    });
-    if (focus) tabs[index].focus();
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(index));
-    tab.addEventListener('keydown', (event) => {
-      const to = {ArrowLeft: 1-index, ArrowRight: 1-index, Home: 0, End: 1}[event.key];
-      if (to !== undefined) { event.preventDefault(); select(to, true); }
-    });
-  });
-})();
-</script>
-
 <section id="amenities" class="section bg-light">
     <div class="container">
         <h2 class="title" data-project-jump-target id="project-heading-amenities">TIỆN ÍCH KHẢI HOÀN PRIME</h2>
@@ -571,8 +520,8 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
             <div class="faq-progress"><div class="faq-progress-fill" style="width:0%;"></div></div>
             <div class="faq-list">
                 <details class="faq-item"><summary>1. Khải Hoàn Prime ở đâu?</summary><p>Dự án nằm trên đường Lê Văn Lương, khu vực xã Hiệp Phước, TP.HCM.</p></details>
-                <details class="faq-item"><summary>2. Chủ đầu tư và đơn vị phát triển là ai?</summary><p>Chủ đầu tư là Công ty TNHH Giao Hưởng Xanh; Khải Hoàn Land là đơn vị phát triển dự án.</p></details>
-                <details class="faq-item"><summary>3. Dự án có quy mô bao nhiêu?</summary><p>Xem số tòa, diện tích khu đất và số căn tại mục <a href="#partners">Chủ đầu tư và thông tin phát triển</a>.</p></details>
+                <details class="faq-item"><summary>2. Chủ đầu tư và đơn vị phát triển là ai?</summary><p>Xem tên chủ đầu tư và đơn vị phát triển tại mục <a href="#partners">Tổng quan dự án</a>.</p></details>
+                <details class="faq-item"><summary>3. Dự án có quy mô bao nhiêu?</summary><p>Xem số tòa, diện tích khu đất và số căn tại mục <a href="#overview">Tổng quan dự án</a>.</p></details>
                 <details class="faq-item"><summary>4. Khải Hoàn Prime có những loại căn hộ nào?</summary><p>Các lựa chọn được giới thiệu gồm căn 1 phòng ngủ, 1 phòng ngủ cộng, 2 phòng ngủ và 3 phòng ngủ. Diện tích và mã căn cần đối chiếu bảng hàng chính thức.</p></details>
                 <details class="faq-item"><summary>5. Giá bán tham khảo hiện tại là bao nhiêu?</summary><p>Giá tham khảo từ 66 triệu đồng/m². Giá cụ thể tùy căn và chính sách đang áp dụng.</p></details>
                 <details class="faq-item"><summary>6. Có hỗ trợ vay ngân hàng không?</summary><p>Tài liệu giới thiệu phương án vay tối đa 75%, lãi suất 0% trong 18 tháng và ân hạn nợ gốc 36 tháng. Điều kiện thực tế cần xác nhận với ngân hàng và đơn vị bán hàng.</p></details>
