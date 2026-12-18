@@ -1944,6 +1944,23 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
   html body.homepage #home-opening.home-hero-dec17 .note {
     font-size:clamp(20.5px,5.65vw,24.5px);
     line-height:1.15;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;
+    column-gap:clamp(6px,2vw,9px);
+  }
+  html body.homepage #home-opening.home-hero-dec17 .note::before,
+  html body.homepage #home-opening.home-hero-dec17 .note::after {
+    content:"";
+    width:100%;
+    max-width:52px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(232,203,140,.58));
+  }
+  html body.homepage #home-opening.home-hero-dec17 .note::before {justify-self:end}
+  html body.homepage #home-opening.home-hero-dec17 .note::after {
+    justify-self:start;
+    transform:scaleX(-1);
   }
 }
 </style>
