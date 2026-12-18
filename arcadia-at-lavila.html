@@ -252,6 +252,36 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
 <link rel="stylesheet" href="/css/project-mobile-hero.css?v=20261217-price-outline">
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261216">
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261218-project-galleries">
+<style>
+/* The three price posters are portrait; keep the caption and controls in normal flow. */
+#arcadiaPriceCarousel > .carousel-inner {
+  aspect-ratio: auto;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden;
+  box-shadow: none;
+}
+#arcadiaPriceCarousel > .carousel-inner > .carousel-item {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+#arcadiaPriceCarousel figure > a {
+  display: block;
+}
+#arcadiaPriceCarousel figure img {
+  display: block;
+  width: min(100%, 32rem, 50svh);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 1448 / 2048;
+  object-fit: contain;
+  margin-inline: auto;
+  box-shadow: none;
+}
+</style>
 </head>
 
 <body class="project-page project-appearance arcadia">
