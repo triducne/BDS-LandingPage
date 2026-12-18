@@ -86,10 +86,9 @@
 <style>
 .terra-video{margin:1.15rem 0 1.5rem;padding:clamp(.85rem,4vw,1.35rem);text-align:center;border:1px solid #25334a;background:#172132;border-radius:14px}
 .terra-video h3{font-size:1.2rem}
-.terra-video-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.terra-video-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:.85rem}
 .terra-video-actions .btn{min-height:44px;display:inline-flex;align-items:center}
-.terra-video-actions [hidden]{display:none!important}
-.terra-player iframe{display:block;width:min(100%,350px);aspect-ratio:9/16;margin:1rem auto 0;border:0;border-radius:12px;background:#0e1624}
+html body.project-page .terra-player iframe{display:block;width:min(100%,350px)!important;height:auto!important;max-height:none!important;aspect-ratio:9/16!important;margin:1rem auto 0;border:0;border-radius:12px;background:#0e1624}
 .terra-article-figure{margin:1rem 0}
 .terra-article-figure img{display:block;width:100%;height:auto;border-radius:12px}
 .terra-article-figure figcaption{text-align:center;margin-top:.55rem}
@@ -108,18 +107,21 @@ html body.project-page.blog-article.terra-luxury .blog-project-photo .hero-copy 
     <div class="hero-actions"><a href="#video-terra" class="btn btn-primary hero-btn">XEM VIDEO</a></div>
   </div></div>
 </section>
-<section class="section arcadia-blog-highlights" aria-label="Điểm cần biết"><div class="container"><div class="arcadia-blog-quick" role="list">
-    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><strong>Vị trí</strong><span>Khu dân cư 13E, Bình Hưng</span></div></div>
+<section class="section arcadia-blog-highlights" aria-label="6 điểm xem nhanh"><div class="container"><div class="arcadia-blog-quick" role="list">
+    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><strong>Vị trí</strong><span>KDC 13E, Bình Hưng</span></div></div>
     <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-building" aria-hidden="true"></i><div><strong>Công trình</strong><span>Hai tháp B1 và B2</span></div></div>
-    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-calendar" aria-hidden="true"></i><div><strong>Tháng 12/2026</strong><span>Đã cất nóc, đang hoàn thiện mặt ngoài</span></div></div>
+    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-calendar" aria-hidden="true"></i><div><strong>Cập nhật</strong><span>Tháng 12/2026</span></div></div>
+    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-industry" aria-hidden="true"></i><div><strong>Kết cấu</strong><span>Đã cất nóc</span></div></div>
+    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-paint-roller" aria-hidden="true"></i><div><strong>Mặt ngoài</strong><span>Đang hoàn thiện</span></div></div>
+    <div class="arcadia-blog-quick-card" role="listitem"><i class="fa-solid fa-key" aria-hidden="true"></i><div><strong>Nhận nhà</strong><span>Tháng 7/2027 là mốc dự kiến trong video</span></div></div>
 </div></div></section>
 <section class="section bg-light" id="article"><div class="container"><article class="news-main">
   <div class="article-header mb-4"><h2>Tiến độ Terra Luxury tháng 12/2026: Đã cất nóc</h2><p class="article-meta">Nguyễn Trí Đức · <time datetime="2026-12-18">18/12/2026</time></p></div>
   <div class="blog-copy"><p>Terra Luxury đã tới đâu? Theo bộ ảnh thực tế cập nhật tháng 12/2026 trên trang dự án, công trình đã cất nóc và đang hoàn thiện mặt ngoài. Anh chị có thể xem video em Đức đi thực tế để hình dung công trình từ đường vào khu dân cư, rồi đối chiếu với ảnh cập nhật bên dưới.</p>
   <section id="video-terra" class="terra-video" aria-labelledby="terra-video-title" style="scroll-margin-top:95px">
     <h3 id="terra-video-title">Video thực tế công trường Terra Luxury</h3>
-    <div class="terra-video-actions"><button type="button" class="btn btn-gold" data-play hidden aria-controls="terra-player" aria-expanded="false">Xem tại đây</button><a href="https://vt.tiktok.com/ZSGQQBfgr/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Mở trên TikTok</a></div>
-    <div id="terra-player" class="terra-player"></div>
+    <div id="terra-player" class="terra-player"><iframe src="https://www.tiktok.com/player/v1/7710217670112627974?autoplay=0&amp;description=0" title="Video thực tế công trường Terra Luxury" width="350" height="622" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+    <div class="terra-video-actions"><a href="https://vt.tiktok.com/ZSGQQBfgr/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Mở trên TikTok</a></div>
   </section>
   <h3>Đã cất nóc, còn những gì trước khi nhận nhà?</h3>
 <p>Cất nóc là một mốc thi công, chưa phải mốc nghiệm thu hay bàn giao. Ảnh nhìn từ đường giúp theo dõi mặt ngoài; không đủ để kết luận bên trong từng căn, khu vực chung hay hệ thống kỹ thuật đã xong.</p>
@@ -139,19 +141,5 @@ html body.project-page.blog-article.terra-luxury .blog-project-photo .hero-copy 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 <script src="/js/main.js?v=20261216-deep-navy"></script>
-<script>
-(() => {
- const box=document.querySelector('.terra-video'), button=box.querySelector('[data-play]'), slot=box.querySelector('.terra-player');
- button.hidden=false;
- button.addEventListener('click',()=>{
-   if(slot.firstChild)return;
-   const frame=document.createElement('iframe');
-   frame.src='https://www.tiktok.com/player/v1/7710217670112627974?autoplay=0&description=0';
-   frame.title="Video thực tế công trường Terra Luxury";
-   frame.allow='fullscreen'; frame.allowFullscreen=true;
-   slot.append(frame); button.setAttribute('aria-expanded','true');
- });
-})();
-</script>
 </body>
 </html>
