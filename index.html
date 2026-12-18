@@ -2013,6 +2013,52 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     transform:scaleX(-1);
   }
 }
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:any-link{
+color:#f2dfb3!important;text-shadow:0 1px 5px #071322}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts .contact-chip{
+background:transparent!important;border:1px solid #d6b575!important;border-radius:12px!important;box-shadow:none!important}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:is(:hover,:focus-visible,:active) .contact-chip{
+background:rgba(214,181,117,.09)!important;border-color:#efd6a0!important;color:#fff1ce!important}
+html body.homepage #home-opening.home-hero-dec17 .hero-contacts a:focus-visible .contact-chip{
+outline:2px solid #f2dfb3;outline-offset:3px}
+
+/* Desktop: bring back the continuous handwritten pledge, with gold rules. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.homepage #home-opening.home-hero-dec17 .note {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;
+    column-gap:clamp(8px,1vw,14px);
+    width:min(100%,clamp(346px,31.25vw,475px));
+    margin-top:clamp(11px,1.6svh,16px);
+    padding-top:clamp(9px,1.5svh,14px);
+    background:linear-gradient(90deg,#d6b57500,#d6b5758c 28%,#d6b5758c 72%,#d6b57500) top / var(--desktop-hero-contact-width) 1px no-repeat;
+    background-position:left top;
+    font-family:"TDR Alex Brush","TDR Great Vibes",cursive;
+    font-size:clamp(24px,2.1vw,33px);
+    font-weight:400;
+    letter-spacing:0;
+    line-height:1.3;
+    color:#f2dfb3;
+    text-align:center;
+    text-shadow:0 1px 5px #071322;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .note > span {
+    display:block;
+    white-space:nowrap;
+    text-align:center;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .note > span::before {content:none}
+  html body.homepage #home-opening.home-hero-dec17 .note .note-last::first-letter {text-transform:none}
+  html body.homepage #home-opening.home-hero-dec17 .note::before,
+  html body.homepage #home-opening.home-hero-dec17 .note::after {
+    content:"";
+    height:1px;
+    width:100%;
+    background:linear-gradient(90deg,transparent,#d6b575b3);
+  }
+  html body.homepage #home-opening.home-hero-dec17 .note::after {transform:scaleX(-1)}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
