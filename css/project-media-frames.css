@@ -1,0 +1,31 @@
+/* Full-width project media; drawings retain their native aspect ratio. */
+html body.project-page main :is(.overview-media,.wincity-location-media){
+ width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important
+}
+html body.project-page main :is(.overview-media img,.wincity-location-media img,.project-full-diagram){
+ display:block;position:static!important;width:100%!important;max-width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin-inline:0!important
+}
+html body.project-page main .project-media-gallery > .carousel-inner{width:100%;overflow:hidden!important}
+html body.project-page main .project-media-gallery .carousel-item{height:auto!important;min-height:0!important;max-height:none!important}
+html body.project-page main .project-media-gallery .carousel-img-container{
+ position:relative;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;margin-inline:0!important;overflow:hidden
+}
+html body.project-page main .project-media-gallery .carousel-img-blur{display:none!important}
+html body.project-page main .project-media-gallery .carousel-img-container img.carousel-img-main{
+ display:block;position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ object-fit:contain!important;transform:none!important;margin:0!important
+}
+html body.project-page main .project-photo-cover .carousel-img-container{aspect-ratio:4 / 3!important}
+html body.project-page main .project-photo-cover .carousel-img-container img.carousel-img-main{
+ position:absolute!important;inset:0!important;height:100%!important;object-fit:cover!important;object-position:center
+}
+html body.project-page main #scheduleCarousel.terra-progress-gallery{width:100%;max-width:42rem;margin-inline:auto}
+.terra-progress-photo{width:100%;aspect-ratio:675 / 900;position:relative;overflow:hidden}
+html body.project-page main #scheduleCarousel .terra-progress-photo img{
+ position:absolute;top:0;left:var(--terra-progress-offset);width:237.037%!important;max-width:none!important;height:100%!important;object-fit:fill
+}
+.terra-progress-photo--one{--terra-progress-offset:-9.185%}
+.terra-progress-photo--two{--terra-progress-offset:-128%}

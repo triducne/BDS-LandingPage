@@ -52,6 +52,7 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261218-arcadia-hero">
 <link rel="stylesheet" href="/css/project-mobile-hero.css?v=20261217-price-outline">
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261218-project-galleries">
+<link rel="stylesheet" href="/css/project-media-frames.css?v=20261218">
 </head>
 <body class="project-page project-appearance terra-luxury">
 <div data-include="/shared/site-navbar.html?v=20261216-contact-link"></div>
@@ -144,7 +145,7 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
   <div class="col-md-6 amenity-panel" id="amenity-external"><div class="info-box amenity-card"><h4>TIỆN ÍCH XUNG QUANH</h4><ul class="mt-3"><li>Không gian cảnh quan, công viên, sân tennis và dịch vụ thương mại trong khu vực.</li></ul></div></div>
 </div>
 <p class="section-note">Hình tiện ích là phối cảnh minh họa, không phải ảnh vận hành thực tế.</p>
-<div id="amenitiesCarousel" class="carousel slide " data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+<div id="amenitiesCarousel" class="carousel slide project-media-gallery project-photo-cover" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
   <div class="carousel-inner rounded-4 shadow">
     <div class="carousel-item active">
       <div class="carousel-img-container">
@@ -178,7 +179,7 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 <section id="plan" class="section plan">
   <div class="container">
     <h2 class="title" id="mat-bang">MẶT BẰNG TERRA LUXURY</h2>
-    <div id="planCarousel" class="carousel slide " data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+    <div id="planCarousel" class="carousel slide project-media-gallery" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
   <div class="carousel-inner rounded-4 shadow">
     <div class="carousel-item active">
       <div class="carousel-img-container terra-contain">
@@ -206,7 +207,7 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
 <section id="apartment" class="section bg-light">
   <div class="container">
     <h2 class="title">CĂN HỘ MẪU TERRA LUXURY</h2>
-    <div id="apartmentCarousel" class="carousel slide " data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+    <div id="apartmentCarousel" class="carousel slide project-media-gallery project-photo-cover" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
   <div class="carousel-inner rounded-4 shadow">
     <div class="carousel-item active">
       <div class="carousel-img-container terra-contain">
@@ -293,17 +294,12 @@ body.project-page.terra-luxury .hero h1{white-space:normal!important}
     <div class="schedule-card"><div class="schedule-date">Cập nhật 12/2026</div><div class="schedule-description"><strong>Đã cất nóc, đang hoàn thiện mặt ngoài.</strong> Ghi nhận từ bộ ảnh thực tế công trình.</div></div>
     <div class="schedule-card"><div class="schedule-date">Dự kiến Q2/2027</div><div class="schedule-description">Theo tài liệu phương thức thanh toán; xác nhận lại với chủ đầu tư và đối chiếu hợp đồng của đúng mã căn.</div></div>
   </div>
-  <div id="scheduleCarousel" class="carousel slide mt-4" data-bs-ride="false" data-bs-interval="false">
-  <div class="carousel-inner rounded-4 shadow">
-    <div class="carousel-item active">
-      <div class="carousel-img-container terra-contain">
-  <img loading="lazy" decoding="async" src="/images/terra-luxury/progress-dec26-exterior.webp" alt="" aria-hidden="true" class="carousel-img-blur">
-  <img loading="lazy" decoding="async" src="/images/terra-luxury/progress-dec26-exterior.webp" class="carousel-img-main" alt="Hai góc ảnh thật mặt ngoài Terra Luxury, một số tầng còn lưới và thiết bị thi công" width="1600" height="900">
-</div>
-      
-    </div>
-  </div>
-  
+  <div id="scheduleCarousel" class="carousel slide mt-4 terra-progress-gallery" role="region" aria-label="Ảnh tiến độ Terra Luxury tháng 12/2026" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+ <div class="carousel-inner rounded-4 shadow"><div class="carousel-item active"><div class="terra-progress-photo terra-progress-photo--one"><img src="/images/terra-luxury/progress-dec26-exterior.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ảnh thực tế Terra Luxury: nhìn lên mặt ngoài công trình từ đường"></div></div>
+<div class="carousel-item"><div class="terra-progress-photo terra-progress-photo--two"><img src="/images/terra-luxury/progress-dec26-exterior.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Ảnh thực tế Terra Luxury: góc gần mặt ngoài, lưới và thiết bị thi công"></div></div></div>
+ <button class="carousel-control-prev" type="button" data-bs-target="#scheduleCarousel" data-bs-slide="prev" aria-label="Ảnh trước"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+<button class="carousel-control-next" type="button" data-bs-target="#scheduleCarousel" data-bs-slide="next" aria-label="Ảnh sau"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+ <div class="carousel-tracker mt-3"><div class="carousel-progress-bar-track" id="scheduleCarousel-progress-track"><div class="carousel-progress-bar-fill" id="scheduleCarousel-progress"></div></div><div class="carousel-counter mt-2 text-center" id="scheduleCarousel-counter">1 / 2</div></div>
 </div>
   <p class="section-note mt-3 mb-0">Khi đi xem nhà, nên hỏi thêm thời điểm nghiệm thu, điều kiện nhận nhà và khoản phải thanh toán tại đợt bàn giao.</p>
 </div>
