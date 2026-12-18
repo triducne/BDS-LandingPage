@@ -1,0 +1,14 @@
+/* Arcadia quick-card palette; geometry stays with the article/project template. */
+html body:is(.blog-article,.terra-luxury) .hero-highlights .hero-quick .quick-card {
+  background: var(--bg-surface, #172132) !important;
+  border-color: rgba(201, 162, 75, .21) !important;
+}
+html body:is(.blog-article,.terra-luxury) .hero-highlights .hero-quick .quick-card > i {
+  color: #f2cc7d !important;
+}
+html body:is(.blog-article,.terra-luxury) .hero-highlights .hero-quick .quick-card strong {
+  color: #f2dc9f !important;
+}
+html body:is(.blog-article,.terra-luxury) .hero-highlights .hero-quick .quick-card span {
+  color: var(--text-secondary, #cbd5e1) !important;
+}
