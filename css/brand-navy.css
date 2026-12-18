@@ -1121,3 +1121,47 @@ html body.homepage.site-info-page.about-personal #about.about-reading-start #qua
   html body.homepage.site-info-page.about-personal #about.about-reading-start #profile-title,
   html body.homepage.site-info-page.about-personal #about.about-reading-start #quang-cao {width:min(100%,460px) !important;}
 }
+
+/* Arcadia outline treatment for editorial and project hero actions, never the homepage. */
+html body:not(.homepage) .hero.project-hero .hero-actions :is(a,button):is(.hero-btn,.btn) {
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    flex:0 1 auto;
+    width:fit-content !important;
+    min-width:0 !important;
+    max-width:100%;
+    min-height:44px !important;
+    height:auto !important;
+    padding:.59rem 1.15rem !important;
+    font:700 .86rem/1.25 "Be Vietnam Pro",sans-serif !important;
+    letter-spacing:1px;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    background:transparent !important;
+    border:1px solid #d6b575 !important;
+    border-radius:12px !important;
+    color:#f2dfb3 !important;
+    -webkit-text-fill-color:currentColor !important;
+    box-shadow:none !important;
+    text-shadow:0 1px 5px #071322;
+}
+
+html body:not(.homepage) .hero.project-hero .hero-actions :is(a,button):is(.hero-btn,.btn):is(:hover,:focus-visible,:active) {
+    background:rgba(214,181,117,.09) !important;
+    border-color:#efd6a0 !important;
+    color:#fff1ce !important;
+}
+
+html body:not(.homepage) .hero.project-hero .hero-actions :is(a,button):is(.hero-btn,.btn):focus-visible {
+    outline:2px solid #f2dfb3;
+    outline-offset:3px;
+}
+
+@media (max-width:767.98px) {
+    html body:not(.homepage) .hero.project-hero .hero-actions :is(a,button):is(.hero-btn,.btn) {
+        padding:.55rem .92rem !important;
+        font-size:.79rem !important;
+    }
+}
