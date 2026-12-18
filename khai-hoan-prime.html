@@ -144,6 +144,15 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
  min-height:0!important;max-height:none!important;aspect-ratio:2211 / 1644!important;object-fit:contain!important;margin-inline:0;
 }
 </style>
+<style>
+#partners .khp-partner-frame { padding:clamp(12px,2.7vw,26px);border:1px solid rgba(212,175,55,.19);border-radius:clamp(18px,3vw,30px);background:linear-gradient(180deg,var(--bg-page,#0e1624),var(--bg-surface,#172132)); }
+#partners .khp-partner-frame .payment-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;margin-bottom:clamp(12px,2vw,22px);border-radius:20px; }
+#partners .khp-partner-frame .tab-btn { min-width:0;min-height:44px;padding:8px 5px;white-space:normal;font-size:clamp(.83rem,1.8vw,1rem);line-height:1.3; }
+#partners .khp-partner-panel { padding:0 .65rem .4rem;text-align:left; }
+#partners .khp-partner-panel p { text-align:left; }
+#partners .khp-partner-panel[hidden] { display:none!important; }
+#partners .khp-partner-frame :is(.tab-btn,.khp-partner-panel):focus-visible { outline:2px solid var(--gold-accent,#c9a24b);outline-offset:3px; }
+</style>
 </head>
 
 <body class="project-page project-appearance khai-hoan-prime">
@@ -214,11 +223,7 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
                 <h4>Khải Hoàn Prime – Vinci, Mika &amp; Gali</h4>
                 <ul class="mt-3">
                     <li><strong>Vị trí:</strong> Đường Lê Văn Lương, xã Hiệp Phước, TP.HCM.</li>
-                    <li id="partners"><strong>Chủ đầu tư:</strong> Công ty TNHH Giao Hưởng Xanh.</li>
-                    <li><strong>Đơn vị phát triển:</strong> Khải Hoàn Land.</li>
-                    <li><strong>Quy mô:</strong> Khoảng 19.820 m² (1,98 ha).</li>
-                    <li><strong>Số tòa:</strong> Ba tòa tháp Vinci, Mika và Gali.</li>
-                    <li><strong>Số lượng:</strong> 1.296 căn hộ chung cư.</li>
+                    <li><a href="#partners">Xem chủ đầu tư, đơn vị phát triển và quy mô dự án</a>.</li>
                     <li><strong>Lịch nhận nhà:</strong> xem mốc tham khảo theo từng phương án tại <a href="#project-heading-schedule">mục tiến độ</a>.</li>
                 </ul>
             </div>
@@ -251,6 +256,49 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
         </div>
     </div>
 </section>
+<section id="partners" class="section" aria-labelledby="khp-partners-title">
+    <div class="container">
+        <h2 class="title" id="khp-partners-title">CHỦ ĐẦU TƯ VÀ THÔNG TIN PHÁT TRIỂN</h2>
+        <div class="khp-partner-frame">
+            <div class="payment-tabs" role="tablist" aria-label="Chủ đầu tư và thông tin dự án">
+                <button type="button" class="tab-btn active" id="khp-partner-tab" role="tab" aria-selected="true" aria-controls="khp-partner-panel">Chủ đầu tư</button>
+                <button type="button" class="tab-btn" id="khp-development-tab" role="tab" aria-selected="false" aria-controls="khp-development-panel" tabindex="-1">Thông tin phát triển</button>
+            </div>
+            <div id="khp-partner-panel" class="khp-partner-panel" role="tabpanel" aria-labelledby="khp-partner-tab" tabindex="0">
+                <p><strong>Chủ đầu tư:</strong> Công ty TNHH Giao Hưởng Xanh.</p>
+                <p class="mb-0"><strong>Đơn vị phát triển:</strong> Khải Hoàn Land.</p>
+            </div>
+            <div id="khp-development-panel" class="khp-partner-panel" role="tabpanel" aria-labelledby="khp-development-tab" tabindex="0" hidden>
+                <p><strong>Ba tòa tháp:</strong> Vinci, Mika và Gali.</p>
+                <p><strong>Diện tích khu đất:</strong> Khoảng 19.820 m².</p>
+                <p class="mb-0"><strong>Quy mô:</strong> 1.296 căn hộ.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+(() => {
+  const frame = document.querySelector('#partners .khp-partner-frame');
+  const tabs = [...frame.querySelectorAll('[role="tab"]')];
+  function select(index, focus = false) {
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle('active', i === index);
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', (event) => {
+      const to = {ArrowLeft: 1-index, ArrowRight: 1-index, Home: 0, End: 1}[event.key];
+      if (to !== undefined) { event.preventDefault(); select(to, true); }
+    });
+  });
+})();
+</script>
+
 <section id="amenities" class="section bg-light">
     <div class="container">
         <h2 class="title" data-project-jump-target id="project-heading-amenities">TIỆN ÍCH KHẢI HOÀN PRIME</h2>
@@ -302,8 +350,6 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
 <section id="plan" class="section">
     <div class="container">
         <h2 class="title">MẶT BẰNG TỔNG THỂ KHẢI HOÀN PRIME</h2>
-        <div class="info-box mb-4"><h4>BA TÒA THÁP VINCI – MIKA – GALI</h4><p>Dự án được giới thiệu gồm ba tòa tháp với tổng cộng 1.296 căn hộ.</p>
-        </div>
         <img loading="lazy" decoding="async" width="2211" height="1644" src="/images/khai-hoan-prime/khai-hoan-prime-masterplan.webp" alt="Mặt bằng tổng thể Khải Hoàn Prime" class="unified-img khp-full-diagram">
     </div>
 </section>
@@ -511,7 +557,7 @@ html body.khai-hoan-prime :is(#location,#plan) img.khp-full-diagram {
             <div class="faq-list">
                 <details class="faq-item"><summary>1. Khải Hoàn Prime ở đâu?</summary><p>Dự án nằm trên đường Lê Văn Lương, khu vực xã Hiệp Phước, TP.HCM.</p></details>
                 <details class="faq-item"><summary>2. Chủ đầu tư và đơn vị phát triển là ai?</summary><p>Chủ đầu tư là Công ty TNHH Giao Hưởng Xanh; Khải Hoàn Land là đơn vị phát triển dự án.</p></details>
-                <details class="faq-item"><summary>3. Dự án có quy mô bao nhiêu?</summary><p>Thông tin công bố giới thiệu quy mô khoảng 19.820 m², gồm 3 tòa tháp Vinci, Mika, Gali với 1.296 căn hộ.</p></details>
+                <details class="faq-item"><summary>3. Dự án có quy mô bao nhiêu?</summary><p>Xem số tòa, diện tích khu đất và số căn tại mục <a href="#partners">Chủ đầu tư và thông tin phát triển</a>.</p></details>
                 <details class="faq-item"><summary>4. Khải Hoàn Prime có những loại căn hộ nào?</summary><p>Các lựa chọn được giới thiệu gồm căn 1 phòng ngủ, 1 phòng ngủ cộng, 2 phòng ngủ và 3 phòng ngủ. Diện tích và mã căn cần đối chiếu bảng hàng chính thức.</p></details>
                 <details class="faq-item"><summary>5. Giá bán tham khảo hiện tại là bao nhiêu?</summary><p>Giá tham khảo từ 66 triệu đồng/m². Giá cụ thể tùy căn và chính sách đang áp dụng.</p></details>
                 <details class="faq-item"><summary>6. Có hỗ trợ vay ngân hàng không?</summary><p>Tài liệu giới thiệu phương án vay tối đa 75%, lãi suất 0% trong 18 tháng và ân hạn nợ gốc 36 tháng. Điều kiện thực tế cần xác nhận với ngân hàng và đơn vị bán hàng.</p></details>
