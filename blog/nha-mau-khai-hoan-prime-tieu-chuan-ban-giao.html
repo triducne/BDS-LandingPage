@@ -91,10 +91,10 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
   overflow:hidden!important; background:transparent!important; box-shadow:none!important;
 }
 #khpShowroomCarousel .carousel-item {height:auto;min-height:0;max-height:none}
-#khpShowroomCarousel .khp-progress-photo {aspect-ratio:3/2;display:grid;place-items:center;background:#0b121e;border-radius:1rem;overflow:hidden}
+#khpShowroomCarousel .khp-progress-photo {aspect-ratio:3/2;position:relative;width:100%;background:#0b121e;border-radius:1rem;overflow:hidden}
 html body #khpShowroomCarousel .khp-progress-photo > img {
-  display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
-  object-fit:contain!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
+  position:absolute;inset:0;display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  object-fit:cover!important;object-position:center!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
 }
 #khpShowroomCarousel figcaption {color:#e6dcc4}
 </style><style>
