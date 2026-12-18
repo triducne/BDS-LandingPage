@@ -111,9 +111,6 @@ html body #khpProgressCarousel .khp-progress-photo > img {
 #khpProgressCarousel figcaption {color:#e6dcc4}
 </style>
 <style>
-#uu-dai-khai-hoan-prime .khp-offer-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:1.3rem;align-items:start}
-#uu-dai-khai-hoan-prime .khp-offer-grid li {margin-bottom:.65rem}
-@media(min-width:992px) {#uu-dai-khai-hoan-prime .khp-offer-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #khpPolicyCarousel > .carousel-inner {
  aspect-ratio:auto;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;
 }
@@ -179,6 +176,14 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
  position:static!important;display:block;width:100%!important;max-width:100%!important;height:auto!important;
  min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;
 }
+</style>
+<style>
+html body.khai-hoan-prime .khp-policy-hub {padding:clamp(13px,2.4vw,26px);border:1px solid rgba(201,162,75,.26);border-radius:clamp(16px,2.3vw,24px);background:var(--bg-surface,#172132);}
+html body.khai-hoan-prime #khp-policy-title {margin:0 auto .85rem;max-width:50rem;color:var(--gold-text,#f2dc9f)!important;font-size:clamp(1.32rem,3.2vw,1.95rem);line-height:1.2;font-weight:700;text-align:left;}
+html body.khai-hoan-prime .khp-policy-hub #khpPolicyCarousel {width:100%;max-width:50rem;min-width:0;margin-inline:auto;}
+html body.khai-hoan-prime .khp-policy-hub .khp-policy-footnote {max-width:50rem;margin:.95rem auto 0;padding-top:.75rem;border-top:1px solid rgba(201,162,75,.22);text-align:center;font-size:clamp(.84rem,1.65vw,1rem);line-height:1.55;}
+html body.khai-hoan-prime .khp-policy-footnote > a {color:var(--gold-text,#f2dc9f);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;white-space:nowrap;}
+.khp-policy-footnote > a:focus-visible {outline:2px solid var(--gold-accent,#c9a24b);outline-offset:3px;}
 </style>
 </head>
 
@@ -385,22 +390,11 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
                 <div id="payment-offer" class="pay-panel" hidden><dl><div><dt>Nhận nhà tạm</dt><dd>Đóng lũy kế 30%</dd></div><div><dt>10/2027 đến 09/2028</dt><dd>19 triệu đồng/tháng</dd></div></dl></div>
             </div>
         </div>
-        <div class="project-data-card rounded-3 p-3 p-md-4 mt-4" id="uu-dai-khai-hoan-prime">
-            <h3 class="h4 mb-3">Ưu đãi Khải Hoàn Prime theo loại căn</h3>
-            <div class="khp-offer-grid">
-                <div>
-                    <div class="text-center"><a class="btn btn-gold" href="/blog/uu-dai-khai-hoan-prime.html">Đọc bài ưu đãi theo loại căn</a></div>
-                </div>
-                <div><div id="khpPolicyCarousel" class="carousel slide" role="region" aria-label="Poster chính sách Khải Hoàn Prime" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/an-cu-du-day.webp" width="1480" height="740" alt="Ảnh giới thiệu chương trình An cư đủ đầy"></div><figcaption class="small text-center mt-2">Ảnh giới thiệu chương trình An cư đủ đầy</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/boc-tham-singapore.webp" width="1280" height="720" alt="Poster chương trình bốc thăm chuyến đi Singapore, không phải quà mặc định"></div><figcaption class="small text-center mt-2">Bốc thăm 5 chuyến Singapore theo thể lệ</figcaption></figure></div></div></div></div>
-            </div>
-            <div id="danh-muc-noi-that-2pn-3pn" class="border-top mt-4 pt-3 text-center">
-                <a class="btn btn-gold" href="/blog/danh-muc-noi-that-khai-hoan-prime-2pn-3pn.html">Xem danh mục gói nội thất 2PN–3PN</a>
-            </div>
-            <div id="dong-tien-2pn-khai-hoan-prime" class="border-top mt-4 pt-3">
-                <h4 class="mb-3">2PN nhỏ: chênh lệch minh họa 7 triệu/tháng</h4>
-                <div class="d-flex flex-wrap gap-2 justify-content-center"><a class="btn btn-gold" href="/blog/khai-hoan-prime-2pn-nho-chenh-lech-7-trieu-thang.html">Đọc chi tiết</a></div>
-            </div>
-        </div>
+        <section class="khp-policy-hub mt-4" id="uu-dai-khai-hoan-prime" aria-labelledby="khp-policy-title">
+            <h3 id="khp-policy-title">Ưu đãi theo loại căn</h3>
+            <div id="khpPolicyCarousel" class="carousel slide" role="region" aria-label="Poster chính sách Khải Hoàn Prime" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/an-cu-du-day.webp" width="1480" height="740" alt="Ảnh giới thiệu chương trình An cư đủ đầy"></div><figcaption class="small text-center mt-2">Ảnh giới thiệu chương trình An cư đủ đầy</figcaption></figure></div><div class="carousel-item"><figure class="m-0"><div class="khp-offer-art"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/chinh-sach-20261218/boc-tham-singapore.webp" width="1280" height="720" alt="Poster chương trình bốc thăm chuyến đi Singapore, không phải quà mặc định"></div><figcaption class="small text-center mt-2">Bốc thăm 5 chuyến Singapore theo thể lệ</figcaption></figure></div></div></div>
+            <p id="dong-tien-2pn-khai-hoan-prime" class="khp-policy-footnote"><strong>2PN nhỏ: chênh lệch minh họa 7 triệu/tháng.</strong> <a href="/blog/khai-hoan-prime-2pn-nho-chenh-lech-7-trieu-thang.html">Đọc chi tiết</a></p>
+        </section>
     </div>
 </section>
 
@@ -448,7 +442,7 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
     <h2 class="title mb-4" id="project-infrastructure-heading">TIN TỨC VÀ BÀI VIẾT LIÊN QUAN</h2>
     <div class="row gy-4 featured-projects-grid">
       <div class="col-12" id="blog-khai-hoan-prime">
-        <details class="featured-projects-card h-100">
+        <details class="featured-projects-card h-100" id="danh-muc-noi-that-2pn-3pn">
           <summary class="featured-projects-summary">
             <span>Tìm hiểu thêm về Khải Hoàn Prime</span>
             <span class="featured-projects-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
@@ -605,7 +599,7 @@ html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-
     const floating = include?.querySelector('.floating');
     if (!floating) return;
     const b = floating.getBoundingClientRect();
-    const protectedAreas = [card, document.querySelector('#legalCarousel')].filter(Boolean);
+    const protectedAreas = [card, document.querySelector('#legalCarousel'), document.querySelector('#uu-dai-khai-hoan-prime')].filter(Boolean);
     const overlap = mobile.matches && !floating.contains(document.activeElement)
       && protectedAreas.some(area => {
         const a = area.getBoundingClientRect();
