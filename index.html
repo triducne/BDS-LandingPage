@@ -1614,6 +1614,19 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
   color:#ffe5a4;
 }
 </style>
+<style id="home-hero-column-spacing">
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.homepage #home-opening.home-hero-dec17 .portrait {
+    inset-inline-start:calc(-1 * clamp(18px,2.2vw,34px));
+  }
+}
+@media (orientation:landscape) and (min-width:768px) and (min-height:600px) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 :is(.profile-copy,.hero-contacts,.note) {
+    position:relative;
+    inset-inline-start:clamp(10px,1.35vw,17px);
+  }
+}
+</style>
 </head>
 
 <body class="homepage">
