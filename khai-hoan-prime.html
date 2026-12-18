@@ -105,8 +105,9 @@ body { margin: 0; padding: 0; }
 #khpProgressCarousel .khp-progress-photo {aspect-ratio:3/2;display:grid;place-items:center;background:#0b121e;border-radius:1rem;overflow:hidden}
 html body #khpProgressCarousel .khp-progress-photo > img {
   display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
-  object-fit:contain!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
+  position:absolute;inset:0;object-fit:cover!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;
 }
+#khpProgressCarousel .khp-progress-photo {position:relative;width:100%;}
 #khpProgressCarousel figcaption {color:#e6dcc4}
 </style>
 <style>
@@ -124,6 +125,18 @@ html body #khpPolicyCarousel .khp-offer-art > img {
 #khpPolicyCarousel figcaption {color:#e6dcc4}
 </style>
 <link rel="stylesheet" href="/css/khp-handover-compare.css?v=20261218">
+<style>
+html body.khai-hoan-prime :is(#amenitiesCarousel,#apartmentCarousel) .carousel-inner{overflow:hidden!important}
+html body.khai-hoan-prime :is(#amenitiesCarousel,#apartmentCarousel) .carousel-img-container {
+ position:relative;width:100%;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:var(--khp-gallery-ratio, 4 / 3)!important;
+}
+html body.khai-hoan-prime #apartmentCarousel {--khp-gallery-ratio:2211 / 1644}
+html body.khai-hoan-prime :is(#amenitiesCarousel,#apartmentCarousel) .carousel-img-container > img.carousel-img-main {
+ position:absolute;inset:0;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
+}
+</style>
 </head>
 
 <body class="project-page project-appearance khai-hoan-prime">
@@ -147,8 +160,8 @@ html body #khpPolicyCarousel .khp-offer-art > img {
     <div class="container">
         <div class="hero-quick">
             <div class="quick-card"><i class="fa-solid fa-building"></i><div><strong>19 triệu/tháng</strong><span>Một giai đoạn sau nhận nhà tạm</span></div></div>
-            <div class="quick-card"><i class="fa-solid fa-ruler-combined"></i><div><strong>Đến 8%</strong><span>Chiết khấu ưu đãi</span></div></div>
-            <div class="quick-card"><i class="fa-solid fa-layer-group"></i><div><strong>Làng Đại Học</strong><span>Chỉ với 5p di chuyển</span></div></div>
+            <div class="quick-card"><i class="fa-solid fa-ruler-combined"></i><div><strong>Đến 8%</strong><span>Phương án thanh toán nhanh</span></div></div>
+            <div class="quick-card"><i class="fa-solid fa-layer-group"></i><div><strong>Lê Văn Lương</strong><span>Kết nối khu Nam</span></div></div>
             <div class="quick-card"><i class="fa-solid fa-tag"></i><div><strong>Từ 66 triệu/m²</strong><span>Giá tham khảo</span></div></div>
             <div class="quick-card"><i class="fa-solid fa-location-dot"></i><div><strong>Metro số 10</strong><span>Đón đầu quy hoạch</span></div></div>
             <div class="quick-card"><i class="fa-solid fa-calendar-check"></i><div><strong>Quý III/2027</strong><span>Mục tiêu bàn giao dự án</span></div></div>
@@ -266,13 +279,13 @@ html body #khpPolicyCarousel .khp-offer-art > img {
                         <li>Không gian dành cho trẻ em.</li>
                     </ul>
                 </div>
-                <div id="amenitiesCarousel" class="carousel slide mt-4" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+                <div id="amenitiesCarousel" class="carousel slide mt-4" role="region" aria-label="Ảnh tiện ích Khải Hoàn Prime" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
                     <div class="carousel-inner rounded-4 shadow">
-                        <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/amenity-saltwater-pool.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/amenity-saltwater-pool.webp" class="carousel-img-main" alt="Hồ bơi nước mặn Khải Hoàn Prime"></div></div>
-                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/amenity-riverside-walk.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/amenity-riverside-walk.webp" class="carousel-img-main" alt="Đường dạo bộ ven sông Khải Hoàn Prime"></div></div>
-                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/amenity-bbq.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/amenity-bbq.webp" class="carousel-img-main" alt="Khu BBQ ngoài trời Khải Hoàn Prime"></div></div>
-                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/amenity-clubhouse-library.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/amenity-clubhouse-library.webp" class="carousel-img-main" alt="Clubhouse và thư viện Khải Hoàn Prime"></div></div>
-                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/amenity-kids-area.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/amenity-kids-area.webp" class="carousel-img-main" alt="Không gian trẻ em Khải Hoàn Prime"></div></div>
+                        <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/amenity-saltwater-pool.webp" class="carousel-img-main" alt="Hồ bơi nước mặn Khải Hoàn Prime"></div></div>
+                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/amenity-riverside-walk.webp" class="carousel-img-main" alt="Đường dạo bộ ven sông Khải Hoàn Prime"></div></div>
+                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/amenity-bbq.webp" class="carousel-img-main" alt="Khu BBQ ngoài trời Khải Hoàn Prime"></div></div>
+                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/amenity-clubhouse-library.webp" class="carousel-img-main" alt="Clubhouse và thư viện Khải Hoàn Prime"></div></div>
+                        <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/amenity-kids-area.webp" class="carousel-img-main" alt="Không gian trẻ em Khải Hoàn Prime"></div></div>
                     </div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#amenitiesCarousel" data-bs-slide="prev" aria-label="Previous slide"><span class="carousel-control-prev-icon"></span></button>
                     <button class="carousel-control-next" type="button" data-bs-target="#amenitiesCarousel" data-bs-slide="next" aria-label="Next slide"><span class="carousel-control-next-icon"></span></button>
@@ -308,11 +321,11 @@ html body #khpPolicyCarousel .khp-offer-art > img {
     <div class="container">
         <h2 class="title">THIẾT KẾ VÀ CÁC LOẠI CĂN HỘ</h2>
         <p class="section-note">Khải Hoàn Prime gồm căn hộ 1 PN, 1 PN+, 2 PN và 3 PN.</p>
-        <div id="apartmentCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+        <div id="apartmentCarousel" class="carousel slide" role="region" aria-label="Mặt bằng căn hộ Khải Hoàn Prime" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
             <div class="carousel-inner rounded-4 shadow">
-                <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/apartment-1-bedroom.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/apartment-1-bedroom.webp" class="carousel-img-main" alt="Thiết kế căn hộ một phòng ngủ Khải Hoàn Prime"></div></div>
-                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/apartment-2-bedroom.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/apartment-2-bedroom.webp" class="carousel-img-main" alt="Thiết kế căn hộ hai phòng ngủ Khải Hoàn Prime"></div></div>
-                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/apartment-3-bedroom.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/apartment-3-bedroom.webp" class="carousel-img-main" alt="Thiết kế căn hộ ba phòng ngủ Khải Hoàn Prime"></div></div>
+                <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/apartment-1-bedroom.webp" class="carousel-img-main" alt="Thiết kế căn hộ một phòng ngủ Khải Hoàn Prime"></div></div>
+                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/apartment-2-bedroom.webp" class="carousel-img-main" alt="Thiết kế căn hộ hai phòng ngủ Khải Hoàn Prime"></div></div>
+                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" src="/images/khai-hoan-prime/apartment-3-bedroom.webp" class="carousel-img-main" alt="Thiết kế căn hộ ba phòng ngủ Khải Hoàn Prime"></div></div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#apartmentCarousel" data-bs-slide="prev" aria-label="Previous slide"><span class="carousel-control-prev-icon"></span></button>
             <button class="carousel-control-next" type="button" data-bs-target="#apartmentCarousel" data-bs-slide="next" aria-label="Next slide"><span class="carousel-control-next-icon"></span></button>
@@ -431,7 +444,7 @@ html body #khpPolicyCarousel .khp-offer-art > img {
                 <li>Quy hoạch chi tiết 1/500.</li><li>Chủ trương quyết định đầu tư.</li><li>Giấy phép xây dựng.</li><li>Chuyển đổi mục đích sử dụng đất.</li><li>Thỏa thuận bảo lãnh ngân hàng </li>
             </ul>
         </div>
-        <div id="legalCarousel" class="carousel slide mt-4" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
+        <div id="legalCarousel" role="region" aria-label="Hồ sơ pháp lý Khải Hoàn Prime" class="carousel slide mt-4" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
             <div class="carousel-inner rounded-4 shadow">
                 <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/legal-document-1.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/legal-document-1.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 1"></div></div>
                 <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/legal-document-2.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/legal-document-2.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 2"></div></div>
