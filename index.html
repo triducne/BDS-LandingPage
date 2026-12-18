@@ -1856,6 +1856,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     max-width:none;
     min-height:100svh;
     margin-inline:0;
+    padding-block:clamp(40px,6.25svh,64px);
     border:0;
     border-radius:0;
     background:
@@ -1870,7 +1871,8 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     --desktop-hero-contact-width:min(100%,clamp(320px,25.5vw,367px));
     column-gap:clamp(42px,6vw,100px);
     width:min(calc(100% - 104px),1180px);
-    padding:30px 0 34px;
+    padding:32px 0;
+    margin-block:auto;
     text-align:left;
   }
   html body.homepage #home-opening.home-hero-dec17 .profile {display:contents}
@@ -1883,7 +1885,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
   html body.homepage #home-opening.home-hero-dec17 .portrait {
     grid-area:1 / 2 / span 3;
     align-self:center;
-    justify-self:center;
+    justify-self:end;
     width:min(100%,clamp(250px,26.5vw,385px),52svh);
     margin:0;
   }
@@ -1926,8 +1928,11 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     position:relative;
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    column-gap:14px;
+    column-gap:clamp(18px,1.7vw,24px);
+    white-space:nowrap;
+    text-align:end;
   }
+  html body.homepage #home-opening.home-hero-dec17 .note .note-last {text-align:start}
   html body.homepage #home-opening.home-hero-dec17 .note > span::before {
     content:"";
     position:absolute;
@@ -1944,6 +1949,8 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
 @media (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 .inner {
     width:min(calc(100% - 88px),1100px);
+    padding-block:clamp(24px,4svh,38px);
+    margin-block:auto;
     column-gap:clamp(28px,4.4vw,63px);
     --desktop-hero-contact-width:min(100%,clamp(320px,24.5vw,350px));
   }
