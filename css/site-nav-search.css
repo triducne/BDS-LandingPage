@@ -1,0 +1,21 @@
+/* The homepage's 44px gold search control, shared by every site header. */
+html body a.site-nav-search {
+  display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+  box-sizing:border-box;padding:0;margin-inline-start:8px;border:1px solid #5a4b31;border-radius:9px;
+  color:#d4af37;background:var(--bg-page,#0e1624);line-height:1;text-decoration:none;cursor:pointer;
+}
+html body a.site-nav-search:hover{color:#ffe3a0;border-color:#aa8c57}
+html body a.site-nav-search:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
+body:has(.home-nav-search) nav.site-info-navbar a.site-nav-search{display:none}
+#home-project-search,#directory-keyword{scroll-margin-top:110px}
+@media(max-width:991.98px){
+ html body nav.site-info-navbar a.site-nav-search{margin-inline-start:auto;margin-inline-end:8px}
+}
+@media(min-width:992px){
+ html body nav.site-info-navbar a.site-nav-search{order:3}
+}
+html body .watch-header-row{position:relative}
+html body .watch-header-row a.site-nav-search{margin-inline-start:auto}
+@media(min-width:992px){html body .watch-header-row a.site-nav-search{order:3;margin-inline-start:8px}}
+body.bio-standalone .profile{position:relative}
+html body.bio-standalone .profile a.site-nav-search{position:absolute;inset-block-start:0;inset-inline-end:0;margin:0}

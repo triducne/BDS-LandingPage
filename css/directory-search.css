@@ -1,0 +1,13 @@
+.directory-search[hidden],.directory-results[hidden]{display:none!important}
+.directory-search{margin:0 0 1rem;color:var(--text-primary,#f8fafc)}
+.directory-search label{display:block;font-weight:700;margin-bottom:.4rem}
+.directory-search-row{display:flex;gap:.55rem;max-width:36rem}
+.directory-search input,.directory-search button{min-height:44px;font:inherit;border:1px solid #a28347;border-radius:.65rem}
+.directory-search input{flex:1;min-width:0;padding:.5rem .7rem;background:var(--bg-surface,#172132);color:inherit}
+.directory-search input::placeholder{color:#acbdd1}
+.directory-search button{padding:.45rem .85rem;background:#e5bd61;color:#0b121e;font-weight:700;white-space:nowrap}
+.directory-search :is(button,input):focus-visible,.directory-results a:focus-visible{outline:2px solid #f5d68e;outline-offset:2px}
+.directory-results{margin:0 0 1.25rem;padding:.85rem 1rem;border-radius:.8rem;background:var(--bg-surface,#172132);border:1px solid rgba(201,162,75,.3);color:var(--text-primary,#f8fafc)}
+.directory-results ul{margin:0;padding-inline-start:1.15rem}
+.directory-results li+li{margin-top:.4rem}
+.directory-results a{color:#f2dc9f;text-decoration:underline;text-underline-offset:.15em}
