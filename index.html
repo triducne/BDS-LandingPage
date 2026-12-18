@@ -77,7 +77,8 @@ content="Nguyễn Trí Đức">
 <!-- Optimized Google Fonts -->
 <link rel="stylesheet" href="/fonts/site-v1/legacy.css">
 <!-- LCP image preload with responsive sizes -->
-<link rel="preload" as="image" href="/images/hero-banner.webp?v=2" media="(min-width:992px) and (orientation:landscape), (min-width:992px) and (orientation:portrait) and (pointer:fine), (min-width:1100.02px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/home-hero-landmark81-desktop-20261218.webp" type="image/webp" media="(min-width:1024px) and (hover:hover) and (pointer:fine)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/hero-banner.webp?v=2" media="(min-width:992px) and (orientation:landscape) and (pointer:coarse), (min-width:992px) and (max-width:1023.98px) and (pointer:fine), (min-width:1100.02px) and (orientation:portrait) and (pointer:coarse)" fetchpriority="high">
 <link rel="preload" as="image" href="/images/home-hero-landmark81-doc-moi.webp" type="image/webp" media="(orientation:portrait) and (min-width:768px) and (max-width:1100px) and (pointer:coarse)" fetchpriority="high">
     <link rel="stylesheet" href="/css/responsive.css?v=20261216-lead-search">
 
@@ -1616,6 +1617,9 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 </style>
 <style id="home-hero-column-spacing">
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  html body.homepage #home-opening.home-hero-dec17 {
+    --desktop-hero-cityscape:url('/images/home-hero-landmark81-desktop-20261218.webp') center 43%/cover no-repeat;
+  }
   html body.homepage #home-opening.home-hero-dec17 .portrait {
     inset-inline-start:calc(-1 * clamp(18px,2.2vw,34px));
   }
@@ -1624,6 +1628,11 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
   html body.homepage #home-opening.home-hero-dec17 :is(.profile-copy,.hero-contacts,.note) {
     position:relative;
     inset-inline-start:clamp(20px,2.4vw,33px);
+  }
+}
+@media (min-width:1200px) and (min-aspect-ratio:3/2) and (hover:hover) and (pointer:fine) {
+  html body.homepage #home-opening.home-hero-dec17 {
+    --desktop-hero-cityscape:url('/images/home-hero-landmark81-desktop-20261218.webp') left 43%/max(calc(100% + 68px),177.778svh) auto no-repeat;
   }
 }
 </style>
@@ -1876,7 +1885,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
     background:
       linear-gradient(90deg,rgba(8,16,31,.49),rgba(8,16,31,.23) 46%,rgba(215,164,99,.045) 88%),
       linear-gradient(180deg,rgba(8,16,30,.25),transparent 32%,rgba(10,19,32,.39)),
-      url('/images/hero-banner.webp?v=2') center 50%/cover no-repeat;
+      var(--desktop-hero-cityscape,url('/images/hero-banner.webp?v=2') center 50%/cover no-repeat);
   }
   html body.homepage #home-opening.home-hero-dec17 .inner {
     display:grid;
