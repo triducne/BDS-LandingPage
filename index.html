@@ -2070,6 +2070,12 @@ outline:2px solid #f2dfb3;outline-offset:3px}
     column-gap:clamp(6px,1vw,11px);
   }
 }
+/* iPad only: place Landmark 81 between the existing copy and portrait. */
+@media (min-width:768px) and (min-height:600px) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 {
+    background-position:center,center,calc(61.2% - 5.7vw) 50%;
+  }
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
