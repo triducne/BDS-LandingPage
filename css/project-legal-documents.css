@@ -13,7 +13,7 @@ html body.project-page #legal #legalCarousel.legal-document-gallery :is(.carouse
   aspect-ratio:auto!important;
   padding:0!important;
 }
-html body.project-page #legal #legalCarousel.legal-document-gallery .carousel-img-container > img.carousel-img-main {
+html body.project-page #legal #legalCarousel.legal-document-gallery .carousel-img-container img.carousel-img-main {
   position:static!important;
   display:block!important;
   width:100%!important;
@@ -24,4 +24,10 @@ html body.project-page #legal #legalCarousel.legal-document-gallery .carousel-im
   aspect-ratio:auto!important;
   margin:0!important;
   object-fit:contain!important;
+}
+html body.project-page #legal #legalCarousel.legal-document-gallery .carousel-img-container > a {
+  position:static!important;
+  display:block!important;
+  width:100%;
+  height:auto!important;
 }
