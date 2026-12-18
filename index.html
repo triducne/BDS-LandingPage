@@ -1618,7 +1618,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 <style id="home-hero-column-spacing">
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
   html body.homepage #home-opening.home-hero-dec17 {
-    --desktop-hero-cityscape:url('/images/home-hero-landmark81-desktop-wide.webp') center 43%/cover no-repeat;
+    --desktop-hero-cityscape:linear-gradient(90deg,rgba(5,10,23,.16),rgba(5,10,23,.09) 57%,rgba(5,10,23,.07)),url('/images/home-hero-landmark81-desktop-wide.webp') center 43%/cover no-repeat;
   }
   html body.homepage #home-opening.home-hero-dec17 .portrait {
     inset-inline-start:calc(-1 * clamp(18px,2.2vw,34px));
@@ -1626,16 +1626,16 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 }
 @media (orientation:landscape) and (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 {
-    --desktop-hero-cityscape:url('/images/home-hero-landmark81-desktop-wide.webp') 35% 43%/cover no-repeat;
+    --desktop-hero-cityscape:linear-gradient(90deg,rgba(5,10,23,.15),rgba(5,10,23,.08) 66%,rgba(5,10,23,.07)),url('/images/home-hero-landmark81-desktop-wide.webp') 35% 43%/cover no-repeat;
   }
   html body.homepage #home-opening.home-hero-dec17 :is(.profile-copy,.hero-contacts,.note) {
     position:relative;
-    inset-inline-start:clamp(20px,2.4vw,33px);
+    inset-inline-start:clamp(25px,2.95vw,40px);
   }
 }
 @media (min-width:1200px) and (min-aspect-ratio:3/2) and (hover:hover) and (pointer:fine) {
   html body.homepage #home-opening.home-hero-dec17 {
-    --desktop-hero-cityscape:url('/images/home-hero-landmark81-desktop-wide.webp') left 43%/max(calc(100% + 68px),177.778svh) auto no-repeat;
+    --desktop-hero-cityscape:linear-gradient(90deg,rgba(5,10,23,.16),rgba(5,10,23,.09) 57%,rgba(5,10,23,.07)),url('/images/home-hero-landmark81-desktop-wide.webp') left 43%/max(calc(100% + 68px),177.778svh) auto no-repeat;
   }
 }
 </style>
@@ -2274,6 +2274,19 @@ html body.homepage #home-opening.home-hero-dec17 .pledge-half:first-child {
 <symbol id="tdr17-facebook" viewBox="0 0 24 24"><path d="M15.5 5h-2A2.5 2.5 0 0 0 11 7.5V20m-3-9h7"/></symbol>
 <symbol id="tdr17-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zm-3-10 2 2 4-4"/></symbol>
 </defs></svg>
+<style id="home-hero-ipad-landscape-scale">
+@media (orientation:landscape) and (min-width:768px) and (min-height:600px) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 .inner {
+    --ipad-portrait-width:min(clamp(170px,23.3vw,310px),max(135px,calc(50vw - max(10.5vw,18svh) - 78px)));
+  }
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy #home-title {
+    font-size:clamp(39px,4.8vw,66px)!important;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(15px,1.63vw,23px)}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {font-size:clamp(13.5px,1.28vw,17.5px)}
+  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {--hero-contact-copy:clamp(14px,1.28vw,16.5px)}
+}
+</style>
 <section id="home-opening" data-home-opening class="home-hero-dec17" aria-labelledby="home-title"><div class="space" aria-hidden="true"></div><div class="inner">
 <section class="profile"><div class="portrait"><picture style="display:contents"><source media="(max-width:767.98px)" srcset="/images/avatar-triduc-home-360.webp 360w, /images/avatar-triduc-home-500.webp 500w" sizes="max(176px,min(52vw,231px))"><img src="/images/avatar-triduc-mobile.webp" width="720" height="960" decoding="async" alt="Chân dung Nguyễn Trí Đức"></picture></div><div class="profile-copy"><h1 id="home-title">TRÍ ĐỨC REALTY</h1><p class="role" data-wide="home-bio-role">TƯ VẤN BẤT ĐỘNG SẢN ĐỘC LẬP</p><p class="region" data-wide="home-bio-intro"><svg class="icon region-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Khu Nam &amp; Tây Sài Gòn</span></p></div></section>
 <nav class="hero-contacts home-bio-contacts" data-wide="home-bio-contacts" aria-label="Kênh liên hệ"><a class="zalo" href="https://zalo.me/0876914621"><span class="contact-chip"><svg class="app-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.7c5.8 0 10.5 4.2 10.5 9.4S17.8 20.5 12 20.5c-1.3 0-2.6-.2-3.8-.6-1.5 1.1-3.2 1.9-5 2.4.6-1.4.9-2.9 1-4.5a8.9 8.9 0 0 1-2.7-6.7c0-5.2 4.7-9.4 10.5-9.4Z"/><text class="app-mark-cutout" x="12" y="13.6" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.2">Zalo</text></svg><span>Nhắn tin qua Zalo</span><svg class="icon contact-cta-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
