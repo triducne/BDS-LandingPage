@@ -1626,7 +1626,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a:is(:hover,:focus-visib
 }
 @media (orientation:landscape) and (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 {
-    --desktop-hero-cityscape:linear-gradient(180deg,rgba(5,10,23,.21),rgba(5,10,23,.18) 29%,rgba(5,10,23,.24) 63%,rgba(5,10,23,.32)),url('/images/home-hero-landmark81-desktop-wide.webp') 35% 43%/cover no-repeat;
+    --desktop-hero-cityscape:linear-gradient(180deg,rgba(5,10,23,.21),rgba(5,10,23,.18) 29%,rgba(5,10,23,.24) 63%,rgba(5,10,23,.32)),url('/images/home-hero-landmark81-desktop-wide.webp') 28% 43%/cover no-repeat;
   }
   html body.homepage #home-opening.home-hero-dec17 :is(.profile-copy,.hero-contacts,.note) {
     position:relative;
@@ -2277,7 +2277,11 @@ html body.homepage #home-opening.home-hero-dec17 .pledge-half:first-child {
 <style id="home-hero-ipad-landscape-scale">
 @media (orientation:landscape) and (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 .inner {
-    --ipad-portrait-width:min(clamp(170px,23.3vw,310px),max(135px,calc(50vw - max(10.5vw,18svh) - 78px)));
+    --ipad-portrait-width:min(clamp(190px,25.5vw,332px),max(153px,calc(50vw - max(10.5vw,18svh) - 66px)));
+    --desktop-hero-contact-width:min(100%,clamp(338px,31vw,405px));
+  }
+  html body.homepage #home-opening.home-hero-dec17 .portrait {
+    inset-inline-start:calc(-1 * clamp(43px,4.15vw,58px));
   }
   html body.homepage #home-opening.home-hero-dec17 .profile-copy #home-title {
     font-size:clamp(39px,4.8vw,66px)!important;
@@ -2285,6 +2289,12 @@ html body.homepage #home-opening.home-hero-dec17 .pledge-half:first-child {
   html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(15px,1.63vw,23px)}
   html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {font-size:clamp(13.5px,1.28vw,17.5px)}
   html body.homepage #home-opening.home-hero-dec17 .hero-contacts {--hero-contact-copy:clamp(14px,1.28vw,16.5px)}
+}
+@media (orientation:landscape) and (min-width:1280px) and (min-height:600px) and (pointer:coarse) {
+  html body.homepage #home-opening.home-hero-dec17 {
+    --desktop-hero-cityscape:linear-gradient(180deg,rgba(5,10,23,.21),rgba(5,10,23,.18) 29%,rgba(5,10,23,.24) 63%,rgba(5,10,23,.32)),url('/images/home-hero-landmark81-desktop-wide.webp') 35% 43%/cover no-repeat;
+  }
+  html body.homepage #home-opening.home-hero-dec17 .portrait {inset-inline-start:-30px}
 }
 </style>
 <section id="home-opening" data-home-opening class="home-hero-dec17" aria-labelledby="home-title"><div class="space" aria-hidden="true"></div><div class="inner">
