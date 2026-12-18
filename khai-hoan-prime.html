@@ -180,6 +180,16 @@ html body.khai-hoan-prime :is(#price,#partners,#uu-dai-khai-hoan-prime,#danh-muc
  scroll-margin-top:calc(var(--site-navbar-height, 76px) + 20px);
 }
 </style>
+<style>
+html body.khai-hoan-prime #legalCarousel {width:100%;max-width:42rem;margin-inline:auto;}
+html body.khai-hoan-prime #legalCarousel :is(.carousel-inner,.carousel-item,.carousel-img-container) {
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;padding:0!important;
+}
+html body.khai-hoan-prime #legalCarousel .carousel-img-container > img.carousel-img-main {
+ position:static!important;display:block;width:100%!important;max-width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;
+}
+</style>
 </head>
 
 <body class="project-page project-appearance khai-hoan-prime">
@@ -456,10 +466,10 @@ html body.khai-hoan-prime :is(#price,#partners,#uu-dai-khai-hoan-prime,#danh-muc
         </div>
         <div id="legalCarousel" role="region" aria-label="Hồ sơ pháp lý Khải Hoàn Prime" class="carousel slide mt-4" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
             <div class="carousel-inner rounded-4 shadow">
-                <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/legal-document-1.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/legal-document-1.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 1"></div></div>
-                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/legal-document-2.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/legal-document-2.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 2"></div></div>
-                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/legal-document-3.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/legal-document-3.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 3"></div></div>
-                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" src="/images/khai-hoan-prime/legal-document-4.webp" alt="" aria-hidden="true" class="carousel-img-blur"><img loading="lazy" src="/images/khai-hoan-prime/legal-document-4.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 4"></div></div>
+                <div class="carousel-item active"><div class="carousel-img-container"><img loading="lazy" decoding="async" width="502" height="713" src="/images/khai-hoan-prime/legal-document-1.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 1"></div></div>
+                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" width="503" height="715" src="/images/khai-hoan-prime/legal-document-2.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 2"></div></div>
+                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" width="502" height="644" src="/images/khai-hoan-prime/legal-document-3.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 3"></div></div>
+                <div class="carousel-item"><div class="carousel-img-container"><img loading="lazy" decoding="async" width="496" height="697" src="/images/khai-hoan-prime/legal-document-4.webp" class="carousel-img-main" alt="Tài liệu pháp lý Khải Hoàn Prime 4"></div></div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#legalCarousel" data-bs-slide="prev" aria-label="Previous slide"><span class="carousel-control-prev-icon"></span></button>
             <button class="carousel-control-next" type="button" data-bs-target="#legalCarousel" data-bs-slide="next" aria-label="Next slide"><span class="carousel-control-next-icon"></span></button>
