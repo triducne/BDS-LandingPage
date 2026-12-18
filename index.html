@@ -2070,10 +2070,16 @@ outline:2px solid #f2dfb3;outline-offset:3px}
     column-gap:clamp(6px,1vw,11px);
   }
 }
-/* iPad only: place Landmark 81 between the existing copy and portrait. */
+/* iPad only: open the columns while keeping the original full-bleed background. */
 @media (min-width:768px) and (min-height:600px) and (pointer:coarse) {
-  html body.homepage #home-opening.home-hero-dec17 {
-    background-position:center,center,calc(61.2% - 5.7vw) 50%;
+  html body.homepage #home-opening.home-hero-dec17 .inner {
+    --ipad-hero-gap:clamp(35px,5vw,60px);
+    --ipad-portrait-width:min(clamp(138px,20vw,270px),max(104px,calc(50vw - max(11.2vw,19.9svh) - 58px)));
+    width:min(calc(100% - 80px),1060px);
+    translate:0 clamp(-40px,-3.5svh,-24px);
+  }
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy {
+    margin-bottom:clamp(20px,2.6svh,27px);
   }
 }
 </style>
