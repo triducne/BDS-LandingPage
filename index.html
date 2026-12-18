@@ -1948,10 +1948,13 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
 }
 @media (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 .inner {
-    width:min(calc(100% - 88px),1100px);
+    --ipad-portrait-width:min(clamp(194px,23.25vw,320px),45svh);
+    --ipad-hero-gap:clamp(24px,3.2vw,38px);
+    width:min(calc(100% - 104px),calc(clamp(340px,42vw,473px) + var(--ipad-portrait-width) + var(--ipad-hero-gap)));
+    grid-template-columns:minmax(0,1fr) var(--ipad-portrait-width);
     padding-block:clamp(24px,4svh,38px);
     margin-block:auto;
-    column-gap:clamp(28px,4.4vw,63px);
+    column-gap:var(--ipad-hero-gap);
     --desktop-hero-contact-width:min(100%,clamp(320px,24.5vw,350px));
   }
   html body.homepage #home-opening.home-hero-dec17 .profile-copy {
@@ -1962,7 +1965,7 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
   }
   html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(14px,1.44vw,21px)}
   html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {font-size:clamp(13px,1.13vw,16px)}
-  html body.homepage #home-opening.home-hero-dec17 .portrait {width:min(100%,clamp(194px,23.25vw,320px),45svh)}
+  html body.homepage #home-opening.home-hero-dec17 .portrait {width:100%;justify-self:start}
   html body.homepage #home-opening.home-hero-dec17 .hero-contacts {--hero-contact-copy:clamp(13.5px,1.1vw,15px)}
   html body.homepage #home-opening.home-hero-dec17 .zalo {height:48px}
   html body.homepage #home-opening.home-hero-dec17 .note {
