@@ -1,0 +1,65 @@
+/* Shared quick facts for the two Arcadia editorial pages. */
+body.blog-article.arcadia-at-lavila .arcadia-blog-highlights {
+  background: var(--bg-page, #0e1624) !important;
+  padding-block: clamp(1.15rem, 3vw, 2.5rem) !important;
+}
+.arcadia-blog-highlights .arcadia-blog-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(.5rem, 1.6vw, .95rem);
+  max-width: 67rem;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.arcadia-blog-highlights .arcadia-blog-quick-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  padding: clamp(.65rem, 2vw, 1.15rem) clamp(.5rem, 1.7vw, 1rem);
+  text-align: center;
+  border: 1px solid rgba(201, 162, 75, .21);
+  border-radius: clamp(.72rem, 1.5vw, .95rem);
+  background: var(--bg-surface, #172132);
+  overflow-wrap: anywhere;
+}
+.arcadia-blog-highlights .arcadia-blog-quick-card > i {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  margin: 0;
+  border-radius: 50%;
+  background: rgba(201, 162, 75, .12);
+  color: #f2cc7d;
+  font-size: .95rem;
+}
+.arcadia-blog-highlights .arcadia-blog-quick-card > div {
+  min-width: 0;
+  width: 100%;
+}
+html body.blog-article .arcadia-blog-highlights .arcadia-blog-quick-card strong {
+  display: block;
+  margin: 0 0 .25rem;
+  color: #f2dc9f !important;
+  font-size: clamp(.86rem, 1.55vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+html body.blog-article .arcadia-blog-highlights .arcadia-blog-quick-card span {
+  display: block;
+  color: var(--text-secondary, #cbd5e1) !important;
+  font-size: clamp(.78rem, 1.28vw, .9rem);
+  line-height: 1.48;
+}
+@media (min-width: 768px) {
+  .arcadia-blog-highlights .arcadia-blog-quick {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
