@@ -78,14 +78,16 @@ body.blog-article article.news-main .article-cta h2{margin-top:0}
 body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="/css/site-shell.css?v=20261217-one-row">
+<link rel="stylesheet" href="/css/editorial-hero.css?v=20261216-deep-navy">
 <link rel="stylesheet" href="/css/brand-navy.css?v=20261216-content-type">
 <style>
-.sunshine-resale main{padding:clamp(32px,6vw,72px) 18px 60px;background:#0e1624;color:#f8fafc}
+.sunshine-resale main{padding:0;background:#0e1624!important;color:#f8fafc}
+.sunshine-resale .resale-article-wrap{padding:clamp(32px,6vw,72px) 18px 60px;scroll-margin-top:85px}
+.sunshine-resale .sunshine-hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,18,30,.70) 0%,rgba(11,18,30,.55) 34%,transparent 77%)}
+.sunshine-resale .sunshine-photo-credit{margin:1rem 0 0;font-size:.8rem}
 .sunshine-resale .resale-article{max-width:900px;margin-inline:auto}
-.sunshine-resale .resale-article h1{font-size:clamp(32px,5.8vw,61px);line-height:1.12;color:#f2d381;margin-block:8px 14px;text-wrap:balance}
 .sunshine-resale .resale-article h2{font-size:clamp(23px,3.1vw,33px);color:#f2d381;margin-block:30px 12px}
 .sunshine-resale .resale-article p{font-size:clamp(16px,1.6vw,18px);line-height:1.75;color:#e0e7f0}
-.sunshine-resale .resale-article .resale-kicker{font-weight:600;font-size:13px;line-height:1.4;color:#f2d381;letter-spacing:.07em}
 .sunshine-resale .resale-article .resale-meta{color:#e5c158;font-size:14px}
 .sunshine-resale .resale-article p a{color:#f2d381;text-decoration:underline;text-underline-offset:.18em}
 .sun-gallery{--gallery-bg:#152033;position:relative;max-width:780px;margin:24px auto 30px;padding:0;background:var(--gallery-bg);border:1px solid #30405a;border-radius:14px;overflow:hidden}
@@ -115,17 +117,29 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
 .sunshine-night .sunshine-night-meta a{color:var(--gold-text,#e5c158);text-decoration:underline;text-underline-offset:.15em}
 .sunshine-resale .sunshine-night{max-width:780px;margin:28px auto 36px}
 </style>
+<link rel="preload" as="image" href="/images/sunshine-sky-city/sunshine-hero.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/blog-project-covers.css?v=20261216">
 </head>
-<body class="blog-article sunshine-resale">
+<body class="project-page blog-article sunshine-resale">
 <div data-include="/shared/site-navbar.html?v=20261215-logo-clear"></div>
-<main><article class="resale-article">
-<p class="resale-kicker">TIN CHUYỂN NHƯỢNG · SUNSHINE SKY CITY</p>
-<h1>Sunshine Sky City S1: Căn 2PN view sông, giá chào 5,5 tỷ</h1>
+<main>
+<section class="hero project-hero blog-project-photo article-lead" aria-labelledby="blog-title">
+<picture class="blog-project-cover" aria-hidden="true"><img src="/images/sunshine-sky-city/sunshine-hero.webp" alt="" width="2000" height="1133" loading="eager" fetchpriority="high" decoding="async"></picture>
+<div class="sunshine-hero-shade" aria-hidden="true"></div>
+<div class="hero-content"><div class="hero-copy">
+<p class="article-kicker">TIN CHUYỂN NHƯỢNG · SUNSHINE SKY CITY</p>
+<h1 class="hero-title" id="blog-title">Sunshine Sky City S1: Căn 2PN view sông, giá chào 5,5 tỷ</h1>
+<p class="hero-subtitle editorial-hero-note">Căn A2X-10, 75 m², 2 phòng ngủ và 2 WC.</p>
+<div class="hero-actions"><a href="#article" class="btn btn-gold hero-btn">ĐỌC BÀI VIẾT</a></div>
+<p class="sunshine-photo-credit">Ảnh phối cảnh dự án</p>
+</div></div>
+</section>
+<div class="resale-article-wrap" id="article"><article class="resale-article" aria-labelledby="blog-title">
 <p class="resale-meta">Nguyễn Trí Đức · <time datetime="2026-12-18">18/12/2026</time></p>
 <p><strong>Giá chào 5,5 tỷ đồng, tương đương 73,33 triệu đồng/m² trên diện tích chào bán 75 m².</strong> Chủ nhà cần bán nhanh. Theo bên bán, giá chào bao thuế và phí chuyển nhượng.</p>
 <section class="sun-gallery" aria-label="Ảnh thực tế căn A2X-10" aria-roledescription="carousel">
 <div class="sun-gallery-track" tabindex="0" aria-label="Vuốt ngang hoặc dùng phím mũi tên để xem ảnh">
-<figure class="sun-gallery-slide" role="group" aria-label="1 / 5"><img src="/images/sunshine/s1-a2x-10/sunshine-s1-a2x-10-ban-cong.webp" width="1350" height="1800" alt="Ban công và tầm nhìn từ căn hộ" loading="eager" fetchpriority="high" decoding="async"><figcaption class="sun-gallery-caption">Ban công và tầm nhìn từ căn hộ</figcaption></figure>
+<figure class="sun-gallery-slide" role="group" aria-label="1 / 5"><img src="/images/sunshine/s1-a2x-10/sunshine-s1-a2x-10-ban-cong.webp" width="1350" height="1800" alt="Ban công và tầm nhìn từ căn hộ" loading="lazy" decoding="async"><figcaption class="sun-gallery-caption">Ban công và tầm nhìn từ căn hộ</figcaption></figure>
 <figure class="sun-gallery-slide" role="group" aria-label="2 / 5"><img src="/images/sunshine/s1-a2x-10/sunshine-s1-a2x-10-phong-khach.webp" width="1350" height="1800" alt="Phòng khách và cửa kính ra ban công" loading="lazy" decoding="async"><figcaption class="sun-gallery-caption">Phòng khách và cửa kính ra ban công</figcaption></figure>
 <figure class="sun-gallery-slide" role="group" aria-label="3 / 5"><img src="/images/sunshine/s1-a2x-10/sunshine-s1-a2x-10-bep.webp" width="1350" height="1800" alt="Khu bếp bàn giao cơ bản" loading="lazy" decoding="async"><figcaption class="sun-gallery-caption">Khu bếp bàn giao cơ bản</figcaption></figure>
 <figure class="sun-gallery-slide" role="group" aria-label="4 / 5"><img src="/images/sunshine/s1-a2x-10/sunshine-s1-a2x-10-phong-ngu-1.webp" width="1350" height="1800" alt="Phòng ngủ có cửa kính lớn" loading="lazy" decoding="async"><figcaption class="sun-gallery-caption">Phòng ngủ có cửa kính lớn</figcaption></figure>
@@ -147,12 +161,12 @@ body.blog-article article.news-main .article-source-list{overflow-wrap:anywhere}
 <p>Căn hộ thuộc tòa S1, liền kề khu đô thị Phú Mỹ Hưng. Theo thông tin căn chào bán, ban công nhìn về phía sông Sài Gòn, hướng cầu Phú Mỹ hiện hữu. Anh chị nên đến xem để đối chiếu tầm nhìn thực tế.</p>
 <p>Nhà đã hiện hữu, giữ nội thất bàn giao cơ bản của chủ đầu tư. Anh chị có thể xem phòng khách, bếp và phòng ngủ thực tế rồi bổ sung nội thất rời theo nhu cầu.</p>
 <h2>Đang tìm căn bán cắt lỗ tại Sunshine Sky City?</h2>
-<p>Căn A2X-10 tòa S1 có giá chào 5,5 tỷ đồng. Đây là giá bên bán đưa ra, chưa có căn cứ xác nhận đây là giao dịch bán cắt lỗ.</p>
+<p>Căn A2X-10 tòa S1 có giá chào 5,5 tỷ đồng.</p>
 <h2>Chuyển nhượng và hồ sơ sổ hồng</h2>
 <p>Theo bên bán, người mua sẽ làm việc với chủ đầu tư về hồ sơ cấp sổ hồng. Trước khi giao dịch, anh chị nên đối chiếu diện tích ghi trong hồ sơ, tình trạng hồ sơ sổ, phạm vi thuế phí bên bán chi trả và khoản thanh toán còn lại cho chủ đầu tư nếu có. Bài viết không xác nhận căn đã có sổ hoặc cam kết thời điểm cấp.</p>
 <p>Anh chị muốn xem căn thực tế hoặc đối chiếu hồ sơ, <a href="/bio/">liên hệ em Đức qua trang Bio</a> và nhắn mã <strong>A2X-10</strong>. Xem thêm <a href="/sunshine-sky-city.html">trang dự án Sunshine Sky City</a>.</p>
 <p><small>Tin chuyển nhượng. <a href="/about.html#quang-cao">Xem công khai quảng cáo và tiếp thị</a>.</small></p>
-</article></main><script>
+</article></div></main><script>
 (()=>{const c=document.querySelector('.sun-gallery'),t=c.querySelector('.sun-gallery-track'),p=c.querySelector('[data-step="-1"]'),n=c.querySelector('[data-step="1"]'),controls=c.querySelector('.sun-gallery-controls'),bs=[...controls.querySelectorAll('[data-index]')],count=controls.querySelector('[data-count]'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let i=0,target=null;const clamp=x=>Math.min(bs.length-1,Math.max(0,x));function update(x){i=clamp(x);p.disabled=i===0;n.disabled=i===bs.length-1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));const label='Ảnh '+(i+1)+' / '+bs.length;if(count.textContent!==label)count.textContent=label}function go(x){target=clamp(x);t.scrollTo({left:target*t.clientWidth,behavior:reduce.matches?'instant':'smooth'});update(target)}function read(){if(!t.clientWidth)return;const x=t.scrollLeft/t.clientWidth;if(target!==null){if(Math.abs(x-target)<.03)target=null;return}update(Math.round(x))}p.addEventListener('click',()=>go(i-1));n.addEventListener('click',()=>go(i+1));bs.forEach((b,j)=>b.addEventListener('click',()=>go(j)));t.addEventListener('scroll',read,{passive:true});for(const e of ['pointerdown','touchstart','wheel'])t.addEventListener(e,()=>{target=null},{passive:true});t.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:bs.length-1};if(e.key in k){e.preventDefault();go(k[e.key])}});new ResizeObserver(()=>{t.scrollLeft=i*t.clientWidth}).observe(t);p.hidden=n.hidden=controls.hidden=false;update(0)})();
 </script>
 <div data-include="/shared/floating.html"></div>
