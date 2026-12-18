@@ -790,3 +790,15 @@ body.blog-article .contact-form .form-check-input:checked {
         max-width: 100%;
     }
 }
+
+/* Enlarge the reading text on phones without changing hero, captions, or controls. */
+@media (max-width: 767.98px) {
+  html body.blog-article main article:is(.news-main,.libre-article,.resale-article) {
+    --tdr-content-copy: 1.0625rem;
+  }
+  html body.blog-article main article:is(.news-main,.libre-article,.resale-article)
+  :is(p,li):not(:where(.carousel *,form *,figure *,table *,.featured-projects-card *,.news-related-block *, .article-meta,.news-meta,.section-note,.btn,.btn *)) {
+    font-size: 1.0625rem !important;
+    line-height: 1.73 !important;
+  }
+}
