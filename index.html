@@ -1941,16 +1941,27 @@ html body.homepage #home-opening.home-hero-dec17 .quick a .icon {
   html body.homepage #home-opening.home-hero-dec17 .note .note-last::first-letter {text-transform:uppercase}
   html body.homepage #home-opening.home-hero-dec17 .quick {display:none}
 }
-@media (min-width:768px) and (max-width:1023.98px) and (min-height:600px) and (pointer:coarse) {
+@media (min-width:768px) and (min-height:600px) and (pointer:coarse) {
   html body.homepage #home-opening.home-hero-dec17 .inner {
-    width:calc(100% - 72px);
-    column-gap:clamp(28px,4.3vw,44px);
+    width:min(calc(100% - 88px),1100px);
+    column-gap:clamp(28px,4.4vw,63px);
+    --desktop-hero-contact-width:min(100%,clamp(320px,24.5vw,350px));
+  }
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy {
+    margin-bottom:clamp(15px,2svh,21px);
   }
   html body.homepage #home-opening.home-hero-dec17 .profile-copy #home-title {
-    font-size:clamp(39px,5.28vw,52px)!important;
+    font-size:clamp(37px,4.68vw,66px)!important;
   }
-  html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(16px,1.9vw,19px)}
-  html body.homepage #home-opening.home-hero-dec17 .portrait {width:min(100%,clamp(225px,28vw,270px),52svh)}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .role {font-size:clamp(15px,1.57vw,23px)}
+  html body.homepage #home-opening.home-hero-dec17 .profile-copy .region {font-size:clamp(14px,1.18vw,17px)}
+  html body.homepage #home-opening.home-hero-dec17 .portrait {width:min(100%,clamp(210px,25.25vw,350px),48svh)}
+  html body.homepage #home-opening.home-hero-dec17 .hero-contacts {--hero-contact-copy:clamp(14px,1.16vw,16px)}
+  html body.homepage #home-opening.home-hero-dec17 .zalo {height:48px}
+  html body.homepage #home-opening.home-hero-dec17 .note {
+    font-size:clamp(17px,1.42vw,20px);
+    font-weight:600;
+  }
 }
 @media(max-width:767.98px){
   html body.homepage #home-opening.home-hero-dec17 .inner {
