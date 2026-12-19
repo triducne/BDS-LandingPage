@@ -153,7 +153,7 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
     {"@type": "Question", "name": "Arcadia at Lavila có kết nối Metro không?", "acceptedAnswer": {"@type": "Answer", "text": "Theo thông tin giới thiệu trên website, Arcadia at Lavila có lợi thế kết nối với tuyến Metro số 4 và đường Vành Đai 3, góp phần nâng cao khả năng kết nối trong khu vực."}},
     {"@type": "Question", "name": "Arcadia at Lavila có gần trường quốc tế không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Dự án kết nối nhanh đến các trường quốc tế AIS, BIS, SSIS cùng Đại học RMIT và Đại học Tôn Đức Thắng."}},
     {"@type": "Question", "name": "Arcadia at Lavila có gần bệnh viện không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Cư dân dễ dàng tiếp cận Bệnh viện FV, Bệnh viện Tâm Anh và Viện Tim Tâm Đức."}},
-    {"@type": "Question", "name": "Giá bán Arcadia at Lavila là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Giá tham khảo căn hộ 1 phòng ngủ từ 3,8 tỷ đồng. Giá thực tế tùy mã căn và chính sách áp dụng."}},
+    {"@type": "Question", "name": "Giá bán Arcadia at Lavila là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Theo giá ưu đãi phương thức Chuẩn tại sự kiện 19/12/2026, Officetel từ khoảng 2,36 tỷ, căn hộ 1PN từ khoảng 4,02 tỷ và 2PN từ khoảng 5,42 tỷ đồng. Bảng tháp Bắc không có căn 3PN."}},
     {"@type": "Question", "name": "Chính sách thanh toán Arcadia at Lavila như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tài liệu tham khảo có bốn phương án: chuẩn, nhanh, vay và Siêu nhàn hạ 1% mỗi tháng. Lịch, ưu đãi và số vốn tự có tùy phương án, mã căn và điều kiện áp dụng."}},
     {"@type": "Question", "name": "Arcadia at Lavila có hỗ trợ tư vấn tài chính không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Website hỗ trợ tư vấn phương án tài chính, lãi suất vay và số tiền cần chuẩn bị ban đầu. Chính sách hỗ trợ vay ngân hàng sẽ được cập nhật theo chương trình bán hàng của từng giai đoạn."}},
     {"@type": "Question", "name": "Tiến độ Arcadia at Lavila hiện nay ra sao?", "acceptedAnswer": {"@type": "Answer", "text": "Theo tiến độ được công bố trên website, dự án đã triển khai giai đoạn chuẩn bị mặt bằng, thi công cọc móng và tổ chức lễ động thổ. Thời gian bàn giao chính thức sẽ được chủ đầu tư cập nhật khi có thông báo mới."}},
@@ -248,34 +248,16 @@ content="Arcadia At Lavila, Giá Arcadia At Lavila, Mặt bằng Arcadia At Lavi
 <link rel="stylesheet" href="/css/floating-equal-size.css?v=20261218-spacing">
 <link rel="stylesheet" href="/css/home-project-pagination.css?v=20261218-project-galleries">
 <style>
-/* The three price posters are portrait; keep the caption and controls in normal flow. */
-#arcadiaPriceCarousel > .carousel-inner {
-  aspect-ratio: auto;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: hidden;
-  box-shadow: none;
-}
-#arcadiaPriceCarousel > .carousel-inner > .carousel-item {
-  height: auto;
-  min-height: 0;
-  max-height: none;
-}
-#arcadiaPriceCarousel figure > a {
-  display: block;
-}
-#arcadiaPriceCarousel figure img {
-  display: block;
-  width: min(100%, 32rem, 50svh);
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: 1448 / 2048;
-  object-fit: contain;
-  margin-inline: auto;
-  box-shadow: none;
-}
+#arcadiaPriceCarousel{width:100%!important;max-width:none!important;margin:1rem auto 2rem;min-width:0}
+#arcadiaPriceCarousel figure{margin:0;width:100%;max-width:none}
+html body.project-page #arcadiaPriceCarousel figure>img{display:block;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2048 / 1268!important;object-fit:contain!important;border-radius:.8rem;border:1px solid var(--border-color,#25334a);background:#fff}
+#arcadiaPriceCarousel figure[hidden]{display:none!important}
+#arcadiaPriceCarousel figcaption{color:var(--text-secondary,#cbd5e1);text-align:center;padding:.6rem 0;font-size:.875rem}
+#arcadiaPriceCarousel .event-gallery-controls{display:flex;align-items:center;justify-content:center;gap:clamp(.3rem,1.3vw,.55rem)}
+#arcadiaPriceCarousel .event-gallery-controls button{min-width:44px;min-height:44px;border-radius:.45rem;color:var(--gold-text,#f2e7c0);border:1px solid var(--gold-accent,#c9a24b);background:var(--bg-surface,#172132);font:inherit;cursor:pointer}
+#arcadiaPriceCarousel .event-gallery-controls button[aria-current=true]{color:var(--bg-page,#0e1624);background:var(--gold-accent,#c9a24b);font-weight:700}
+#arcadiaPriceCarousel .event-gallery-controls button:focus-visible{outline:2px solid var(--gold-text,#f2e7c0);outline-offset:2px}
+
 </style>
 <style>
 #arcadia-location .wincity-location-media img {
@@ -706,18 +688,36 @@ BẢNG GIÁ ARCADIA AT LAVILA
 
 <div class="project-data-card rounded-3 p-2 p-sm-3 mb-4">
   <table class="table align-middle mb-2 project-data-table" aria-labelledby="bang-gia">
-    <thead><tr><th scope="col">Loại căn</th><th scope="col" class="text-end">Giá tham khảo</th></tr></thead>
-    <tbody>
-      <tr><th scope="row" class="fw-normal">Căn hộ 1 phòng ngủ</th><td class="text-end">Từ 3,8 tỷ</td></tr>
-      <tr><th scope="row" class="fw-normal">Căn hộ 2 phòng ngủ</th><td class="text-end">Từ 5,2 tỷ</td></tr>
-      <tr><th scope="row" class="fw-normal">Căn hộ 3 phòng ngủ</th><td class="text-end">Từ 6,4 tỷ</td></tr>
-      <tr><th scope="row" class="fw-normal">Officetel</th><td class="text-end">2,6 tỷ đồng</td></tr>
-    </tbody>
-  </table>
-  <p class="small mb-0 px-2 project-price-note">Giá từ của căn hộ theo tài liệu tham khảo cập nhật 18/12/2026, không phải báo giá cho mọi mã căn. Mức Officetel là tham khảo ngày 16/12/2026. Kiểm tra giá thực tế, VAT, kinh phí bảo trì và điều kiện ưu đãi trước khi giao dịch.</p>
+<thead><tr><th scope="col">Loại căn</th><th scope="col" class="text-end">Giá thấp nhất theo bảng</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-normal">Officetel</th><td class="text-end"><strong>Khoảng 2,36 tỷ đồng</strong><br><small>Mã N-OFT-XX-19</small></td></tr>
+<tr><th scope="row" class="fw-normal">Căn hộ 1 phòng ngủ</th><td class="text-end"><strong>Khoảng 4,02 tỷ đồng</strong><br><small>Mã N-XX-06</small></td></tr>
+<tr><th scope="row" class="fw-normal">Căn hộ 2 phòng ngủ</th><td class="text-end"><strong>Khoảng 5,42 tỷ đồng</strong><br><small>Mã N-XX-15</small></td></tr>
+<tr><th scope="row" class="fw-normal">Căn hộ 3 phòng ngủ</th><td class="text-end">Chưa có trong bảng 19/12</td></tr>
+</tbody>
+</table>
+  <p class="small mb-0 px-2 project-price-note">Mức thấp nhất theo cột <strong>Giá ưu đãi – phương thức Chuẩn</strong> trong ba bảng tháp Bắc cập nhật 18/12, dùng cho sự kiện 19/12/2026. Giá đã gồm 10% VAT và 2% kinh phí bảo trì. Đây là giá tham khảo theo mã căn, không xác nhận căn còn bán. <a href="/blog/bang-gia-arcadia-at-lavila-su-kien-19-12-2026.html#bang-gia">Xem bài bảng giá sự kiện</a>.</p>
 </div>
 
-<div class="project-data-card rounded-3 p-3 mb-4" id="anh-gia-can"><h3 class="h5 text-center mb-3">Ảnh bảng giá tham khảo theo loại căn</h3><div id="arcadiaPriceCarousel" class="carousel slide project-media-gallery" role="region" aria-label="Ảnh bảng giá theo loại căn" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false"><div class="carousel-inner"><div class="carousel-item active"><figure class="mb-0 text-center"><a href="/images/arcadia/chinh-sach-20261218/bang-gia-1pn.webp" target="_blank" rel="noopener" aria-label="Mở ảnh đầy đủ căn 1 phòng ngủ"><img loading="lazy" decoding="async" src="/images/arcadia/chinh-sach-20261218/bang-gia-1pn.webp" width="1448" height="2048" class="img-fluid rounded-3" alt="Ảnh tài liệu Arcadia: căn 1 phòng ngủ giá tham khảo từ 3,8 tỷ đồng"></a><figcaption class="small mt-2 text-center">Căn 1 phòng ngủ</figcaption></figure></div><div class="carousel-item"><figure class="mb-0 text-center"><a href="/images/arcadia/chinh-sach-20261218/bang-gia-2pn.webp" target="_blank" rel="noopener" aria-label="Mở ảnh đầy đủ căn 2 phòng ngủ"><img loading="lazy" decoding="async" src="/images/arcadia/chinh-sach-20261218/bang-gia-2pn.webp" width="1448" height="2048" class="img-fluid rounded-3" alt="Ảnh tài liệu Arcadia: căn 2 phòng ngủ giá tham khảo từ 5,2 tỷ đồng"></a><figcaption class="small mt-2 text-center">Căn 2 phòng ngủ</figcaption></figure></div><div class="carousel-item"><figure class="mb-0 text-center"><a href="/images/arcadia/chinh-sach-20261218/bang-gia-3pn.webp" target="_blank" rel="noopener" aria-label="Mở ảnh đầy đủ căn 3 phòng ngủ"><img loading="lazy" decoding="async" src="/images/arcadia/chinh-sach-20261218/bang-gia-3pn.webp" width="1448" height="2048" class="img-fluid rounded-3" alt="Ảnh tài liệu Arcadia: căn 3 phòng ngủ giá tham khảo từ 6,4 tỷ đồng"></a><figcaption class="small mt-2 text-center">Căn 3 phòng ngủ</figcaption></figure></div></div></div></div>
+<div class="project-data-card rounded-3 p-2 p-sm-3 mb-4" id="anh-gia-can">
+<h3 class="h5 text-center mb-3" id="arcadia-price-images-title">Ảnh bảng giá tháp Bắc tại sự kiện 19/12</h3>
+<section id="arcadiaPriceCarousel" class="event-gallery" aria-labelledby="arcadia-price-images-title" aria-roledescription="carousel">
+<figure><img src="/images/arcadia/arcadia-gia-su-kien-01.webp" width="2048" height="1268" loading="lazy" decoding="async" alt="Bảng giá ưu đãi Officetel tháp Bắc tại sự kiện Arcadia 19/12/2026"><figcaption>1/3 · Officetel tháp Bắc · Tài liệu cập nhật 18/12/2026</figcaption></figure>
+<figure hidden><img src="/images/arcadia/arcadia-gia-su-kien-02.webp" width="2048" height="1268" loading="lazy" decoding="async" alt="Bảng giá ưu đãi Căn hộ tháp Bắc tại sự kiện Arcadia 19/12/2026"><figcaption>2/3 · Căn hộ tháp Bắc · Tài liệu cập nhật 18/12/2026</figcaption></figure>
+<figure hidden><img src="/images/arcadia/arcadia-gia-su-kien-03.webp" width="2048" height="1268" loading="lazy" decoding="async" alt="Bảng giá ưu đãi Căn hộ tháp Bắc (bảng 2) tại sự kiện Arcadia 19/12/2026"><figcaption>3/3 · Căn hộ tháp Bắc (bảng 2) · Tài liệu cập nhật 18/12/2026</figcaption></figure>
+<div class="event-gallery-controls" aria-label="Chuyển bảng giá"><button type="button" data-step="-1" aria-label="Bảng trước">‹</button><button type="button" data-index="0" aria-label="Officetel" aria-current="true">1</button><button type="button" data-index="1" aria-label="Căn hộ tháp Bắc" aria-current="false">2</button><button type="button" data-index="2" aria-label="bảng căn hộ thứ hai" aria-current="false">3</button><button type="button" data-step="1" aria-label="Bảng tiếp theo">›</button></div>
+<p class="visually-hidden mb-0" aria-live="polite" data-status></p>
+</section>
+</div>
+<script>
+(()=>{const root=document.querySelector('#arcadiaPriceCarousel'),slides=[...root.querySelectorAll('figure')],pages=[...root.querySelectorAll('[data-index]')],status=root.querySelector('[data-status]');let i=0,x=null,y=0;
+function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.hidden=j!==i);pages.forEach((p,j)=>p.setAttribute('aria-current',j===i?'true':'false'));status.textContent=slides[i].querySelector('figcaption').textContent;}
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.index!==undefined?Number(b.dataset.index):i+Number(b.dataset.step));});
+root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(i+(e.key==='ArrowRight'?1:-1));}});
+root.addEventListener('touchstart',e=>{if(e.touches.length===1){x=e.touches[0].clientX;y=e.touches[0].clientY;}else{x=null;}},{passive:true});
+root.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(i+(dx<0?1:-1));},{passive:true});
+show(0)})();
+</script>
 <h2 class="title" id="thanh-toan">
 PHƯƠNG THỨC THANH TOÁN ARCADIA AT LAVILA
 </h2>
@@ -736,7 +736,7 @@ PHƯƠNG THỨC THANH TOÁN ARCADIA AT LAVILA
   </div>
 </div>
 <p class="section-note mt-3">Theo tài liệu tham khảo cập nhật 18/12/2026. Xác nhận mốc bàn giao, chính sách và thời điểm áp dụng theo mã căn. <a href="https://arcadiaatlavila.com.vn/nhe-nhip-voi-lich-thanh-toan-arcadia-at-lavila-cap-nhat-thang-11/" target="_blank" rel="noopener">Đối chiếu với hướng dẫn từ trang dự án</a>.</p>
-<p class="section-note project-payment-note">Khoản thanh toán sớm 5% đợt 1 không phải mức chiết khấu 5%. Ưu đãi 3% trong chương trình cam kết cho thuê là chiết khấu theo chính sách, không phải mức sinh lời. Secret Sale diễn ra ngày 19/12/2026; quyền lợi cụ thể chưa công bố. Xem <a href="/blog/uu-dai-giang-sinh-arcadia-at-lavila.html">bài đối chiếu chính sách</a> và kiểm tra điều kiện theo mã căn.</p>
+<p class="section-note project-payment-note">Khoản thanh toán sớm 5% đợt 1 không phải mức chiết khấu 5%. Ưu đãi 3% trong chương trình cam kết cho thuê là chiết khấu theo chính sách, không phải mức sinh lời. Xem <a href="/blog/bang-gia-arcadia-at-lavila-su-kien-19-12-2026.html">bảng giá tham khảo tại sự kiện 19/12/2026</a> và kiểm tra điều kiện theo mã căn.</p>
 
 <div id="paymentCarousel" class="carousel slide project-media-gallery" data-bs-touch="true" data-bs-ride="false" data-bs-interval="false" data-site-manual-gallery data-site-image-gallery>
 
@@ -1007,7 +1007,7 @@ PHÁP LÝ DỰ ÁN ARCADIA AT LAVILA
       <details class="faq-item"><summary>14. Arcadia at Lavila có gần Metro không?</summary><p>Có. Dự án hưởng lợi từ quy hoạch tuyến Metro số 4 và Metro số 10, góp phần nâng cao khả năng kết nối trong tương lai.</p></details>
       <details class="faq-item"><summary>15. Arcadia at Lavila có gần trường quốc tế không?</summary><p>Có. Dự án gần các trường quốc tế như RMIT, AIS, SSIS và BIS, thuận tiện cho gia đình có con học tập.</p></details>
       <details class="faq-item"><summary>16. Arcadia at Lavila có gần bệnh viện không?</summary><p>Có. Từ dự án dễ dàng kết nối đến Bệnh viện FV, Bệnh viện Tâm Anh và Viện Tim Tâm Đức.</p></details>
-      <details class="faq-item"><summary>17. Giá bán Arcadia at Lavila bao nhiêu?</summary><p>Giá tham khảo theo tài liệu cập nhật 18/12/2026: 1PN từ 3,8 tỷ, 2PN từ 5,2 tỷ và 3PN từ 6,4 tỷ đồng. Kiểm tra báo giá theo mã căn và thời điểm giao dịch.</p></details>
+      <details class="faq-item"><summary>17. Giá bán Arcadia at Lavila bao nhiêu?</summary><p>Theo giá ưu đãi phương thức Chuẩn tại sự kiện 19/12/2026, Officetel từ khoảng 2,36 tỷ, căn hộ 1PN từ khoảng 4,02 tỷ và 2PN từ khoảng 5,42 tỷ đồng. Bảng tháp Bắc không có căn 3PN. Kiểm tra báo giá theo mã căn và thời điểm giao dịch.</p></details>
       <details class="faq-item"><summary>18. Chính sách thanh toán Arcadia at Lavila như thế nào?</summary><p>Tài liệu tham khảo có bốn phương án: chuẩn, nhanh, vay và Siêu nhàn hạ 1% mỗi tháng. Lịch, ưu đãi và số vốn tự có tùy phương án, mã căn và điều kiện áp dụng.</p></details>
       <details class="faq-item"><summary>19. Arcadia at Lavila có hỗ trợ vay ngân hàng không?</summary><p>Có. Dự án hỗ trợ vay ngân hàng theo chính sách bán hàng từng giai đoạn và được hỗ trợ lãi suất trong thời gian ưu đãi.</p></details>
       <details class="faq-item"><summary>20. Tiến độ Arcadia at Lavila hiện nay ra sao?</summary><p>Dự án đã chính thức khởi công và đang triển khai theo tiến độ của chủ đầu tư. Dự kiến bàn giao vào Quý II/2029.</p></details>
