@@ -58,12 +58,25 @@
 <link rel="stylesheet" href="/css/infra-compact-intro.css?v=20261216">
 <link rel="stylesheet" href="/css/infra-media-layout.css?v=20261216-prose-inset">
 <style>
-html body[data-infra-article] .infra-article-media[data-preserve-art] > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--infra-image-radius, 14px);
-}
+.dc-gallery{--gallery-bg:#152033;position:relative;width:var(--infra-content-width,min(92%,860px));max-width:860px;margin:0 auto clamp(14px,3vw,28px);padding:0;background:var(--gallery-bg);border:1px solid #30405a;border-radius:14px;overflow:hidden}
+.dc-gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.dc-gallery-track::-webkit-scrollbar{display:none}
+.dc-gallery-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.dc-gallery-slide img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:contain;background:#101a2a}
+.dc-gallery-caption{min-height:48px;padding:8px 58px;text-align:center;color:#edf2f9;font-size:14px;display:block;align-content:center}
+.dc-gallery-controls{--sun-pager-width:2.75rem;--sun-pager-gap:.42rem;display:flex;align-items:center;justify-content:center;gap:var(--sun-pager-gap);margin:clamp(.75rem,2vw,1.05rem) auto .85rem;width:fit-content;max-width:100%}
+.dc-gallery-page-choices{display:flex;align-items:center;justify-content:center;gap:1px;border:1px solid var(--border-navy,#25334a);border-radius:999px;background:var(--bg-header,#0b121e)}
+.dc-gallery-controls button{display:inline-grid;place-items:center;box-sizing:border-box;min-inline-size:var(--sun-pager-width);min-block-size:44px;margin:0;padding:.35rem .3rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-secondary,#cbd5e1);cursor:pointer;font:600 .88rem/1 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dc-gallery-controls button:is(:hover,:focus-visible){background:var(--bg-subtle,#1e2b40);color:var(--gold-text,#e5c158)}
+.dc-gallery-controls button[aria-current=true]{background:#e5c158;color:var(--bg-header,#0b121e);border-color:#edd17d;font-weight:700}
+.dc-gallery-controls .dc-gallery-nav:not(:disabled){background:var(--bg-surface,#172132);color:var(--gold-text,#e5c158);border-color:var(--border-gold,#ddb74b47)}
+.dc-gallery-controls .dc-gallery-nav:not(:disabled):is(:hover,:focus-visible,:active){background:var(--bg-subtle,#1e2b40);border-color:var(--gold-text,#e5c158)}
+.dc-gallery-controls .dc-gallery-nav:disabled{cursor:default;border-color:var(--border-navy,#25334a);background:transparent;color:var(--text-muted,#94a3b8)}
+.dc-gallery :focus-visible{outline:2px solid var(--gold-text,#e5c158);outline-offset:-3px}
+.dc-gallery [hidden]{display:none!important}
+@media(max-width:767.98px){.dc-gallery-controls{--sun-pager-width:clamp(2rem,11vw,2.75rem);--sun-pager-gap:clamp(3px,1vw,7px)}}
+@media(max-width:420px){.dc-gallery-caption{padding-inline:12px}}
+.dc-gallery-caption a{color:var(--gold-text,#f2d27b);text-decoration:underline}.dc-gallery-caption strong{display:block}.dc-gallery-caption small{display:block;margin-top:3px;color:#cbd5e1}
 </style>
 </head>
 <body class="project-page blog-article" data-infra-article>
@@ -73,10 +86,18 @@ html body[data-infra-article] .infra-article-media[data-preserve-art] > img {
 <p class="infra-article-byline">Nguyễn Trí Đức · <time datetime="2026-12-19">19/12/2026</time></p>
 <p class="infra-article-deck">Bốn đoạn đường chuyển một chiều, một hướng rẽ chỉ dành cho xe hai bánh và bảy tuyến buýt đổi lộ trình.</p>
 </header>
-<figure class="infra-article-media" data-preserve-art>
-<img src="/images/news/ga-dan-chu-phan-luong-20261219.webp" width="1280" height="720" alt="Sơ đồ bốn đoạn đường một chiều quanh ga Dân Chủ. Hướng đi từng đoạn được liệt kê ngay bên dưới." fetchpriority="high" decoding="async">
-<figcaption>Sơ đồ tóm tắt của Trí Đức Realty theo <a href="https://dangcongsan.vn/boxaydung/tin-tuc-hoat-dong/tu-19-12-dieu-chinh-giao-thong-khu-vuc-nga-sau-dan-chu-de-thi-cong-ga-metro.html">phương án của Sở Xây dựng TP.HCM</a>; không theo tỷ lệ.</figcaption>
-</figure>
+<section class="dc-gallery" aria-label="Ảnh tư liệu và sơ đồ phân luồng ngã sáu Dân Chủ" aria-roledescription="carousel">
+<div class="dc-gallery-track" tabindex="0" aria-label="Vuốt ngang hoặc dùng phím mũi tên để xem ảnh">
+<figure class="dc-gallery-slide" role="group" aria-label="1 / 2"><img src="/images/news/vong-xoay-dan-chu-2011.webp" width="1280" height="855" alt="Giao thông tại vòng xoay Dân Chủ, ảnh tư liệu chụp năm 2011" fetchpriority="high" decoding="async"><figcaption class="dc-gallery-caption"><strong>Vòng xoay Dân Chủ, ảnh tư liệu ngày 25/6/2011</strong><small><a href="https://commons.wikimedia.org/wiki/File:V%C3%B2ng_xoay_D%C3%A2n_Ch%E1%BB%A7,_q10,hcm,_Photoby_Dyt2011_-_panoramio.jpg">trungydang / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Thu nhỏ và chuyển WebP; không phải ảnh thi công ga hiện nay.</small></figcaption></figure>
+<figure class="dc-gallery-slide" role="group" aria-label="2 / 2"><img src="/images/news/ga-dan-chu-phan-luong-20261219.webp" width="1280" height="720" alt="Bốn đoạn đường một chiều quanh ga Dân Chủ, có bản liệt kê ngay bên dưới" loading="lazy" decoding="async"><figcaption class="dc-gallery-caption"><strong>Sơ đồ phân luồng từ 19/12/2026</strong><small>Trí Đức Realty tóm tắt theo <a href="https://dangcongsan.vn/boxaydung/tin-tuc-hoat-dong/tu-19-12-dieu-chinh-giao-thong-khu-vuc-nga-sau-dan-chu-de-thi-cong-ga-metro.html">phương án của Sở Xây dựng TP.HCM</a>; không theo tỷ lệ.</small></figcaption></figure>
+</div>
+<nav class="dc-gallery-controls" aria-label="Điều hướng ảnh" hidden>
+<button class="dc-gallery-nav" type="button" aria-label="Ảnh trước" data-step="-1" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg></button>
+<div class="dc-gallery-page-choices" role="group" aria-label="Chọn nhanh ảnh"><button type="button" data-index="0" aria-label="Ảnh 1: Vòng xoay Dân Chủ năm 2011">1</button><button type="button" data-index="1" aria-label="Ảnh 2: Sơ đồ phân luồng">2</button></div>
+<button class="dc-gallery-nav" type="button" aria-label="Ảnh sau" data-step="1" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 6l6 6-6 6"/></svg></button>
+<span class="visually-hidden" aria-live="polite" data-count></span>
+</nav>
+</section>
 <section class="section bg-light" id="article"><div class="container">
 <article class="news-main south-article" aria-labelledby="blog-title">
 <h2 class="south-hook">Xe máy và ô tô khác nhau ở lối rẽ nào?</h2>
@@ -111,4 +132,8 @@ html body[data-infra-article] .infra-article-media[data-preserve-art] > img {
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 <script src="/js/main.js?v=20261216-deep-navy" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
+<script>
+(()=>{const c=document.querySelector('.dc-gallery'),t=c.querySelector('.dc-gallery-track'),p=c.querySelector('[data-step="-1"]'),n=c.querySelector('[data-step="1"]'),controls=c.querySelector('.dc-gallery-controls'),bs=[...controls.querySelectorAll('[data-index]')],count=controls.querySelector('[data-count]'),reduce=matchMedia('(prefers-reduced-motion: reduce)');const slides=[...t.querySelectorAll('.dc-gallery-slide')];let i=0,target=null;const clamp=x=>Math.min(bs.length-1,Math.max(0,x));function update(x){i=clamp(x);p.disabled=i===0;n.disabled=i===bs.length-1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));const label='Ảnh '+(i+1)+' / '+bs.length;if(count.textContent!==label)count.textContent=label}function go(x){target=clamp(x);t.scrollTo({left:slides[target].offsetLeft,behavior:reduce.matches?'auto':'smooth'});update(target)}function read(){if(!t.clientWidth)return;const x=t.scrollLeft/t.clientWidth;if(target!==null){if(Math.abs(x-target)<.03)target=null;return}update(Math.round(x))}p.addEventListener('click',()=>go(i-1));n.addEventListener('click',()=>go(i+1));bs.forEach((b,j)=>b.addEventListener('click',()=>go(j)));t.addEventListener('scroll',read,{passive:true});for(const e of ['pointerdown','touchstart','wheel'])t.addEventListener(e,()=>{target=null},{passive:true});t.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:bs.length-1};if(e.key in k){e.preventDefault();go(k[e.key])}});new ResizeObserver(()=>{t.scrollLeft=slides[i].offsetLeft}).observe(t);p.hidden=n.hidden=controls.hidden=false;update(0)})();
+
+</script>
 </body></html>
