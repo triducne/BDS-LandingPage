@@ -69,6 +69,15 @@ html body.project-page.terra-luxury #main-content>.section :is(.faq-item,.featur
 .terra-luxury .terra-price-links{margin:0 auto 1.8rem;text-align:center}
 .terra-luxury .terra-price-links a{text-underline-offset:.2em}
 </style>
+<style id="terra-progress-pager-below">
+html body.terra-luxury #scheduleCarousel{display:flex!important;flex-direction:column;align-items:stretch}
+html body.terra-luxury #scheduleCarousel>.carousel-inner{width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+html body.terra-luxury #scheduleCarousel>.carousel-inner>.carousel-item{height:auto!important;min-height:0!important;max-height:none!important}
+html body.terra-luxury #scheduleCarousel>.home-card-pager{
+  position:static!important;inset:auto!important;transform:none!important;
+  flex:none;align-self:center;order:2;margin:clamp(.65rem,1.6vw,1rem) auto 0!important;
+}
+</style>
 </head>
 <body class="project-page project-appearance terra-luxury">
 <div data-include="/shared/site-navbar.html?v=20261216-contact-link"></div>
