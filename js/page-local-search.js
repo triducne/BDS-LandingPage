@@ -60,6 +60,9 @@
     input = panel.querySelector('input');
     status = panel.querySelector('[role="status"]');
     list = panel.querySelector('ul');
+    panel.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); panel.close(); }
+    });
     panel.querySelector('form').addEventListener('submit', e => { e.preventDefault(); render(); });
     input.addEventListener('input', render);
     panel.querySelector('.page-search-close').addEventListener('click', () => panel.close());
