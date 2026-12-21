@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/css/responsive.css?v=20261216-deep-navy">
     <link rel="stylesheet" href="/css/site-info.css?v=20261216-deep-navy">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
-    <script src="/js/main.js?v=20261216-deep-navy" defer></script>
+    <script src="/js/main.js?v=20261216-deep-navy&local=20261221" defer></script>
 <style>
       .about-mobile-only {display:none!important}
       @media (max-width:767.98px) {
@@ -203,7 +203,7 @@ body.about-personal .about-service-grid svg {
 <link rel="stylesheet" href="/css/quick-card-win-city.css?v=20261218">
 </head>
 <body class="homepage site-info-page about-personal">
-    <div data-include="/shared/privacy-navbar.html"></div>
+    <div data-include="/shared/privacy-navbar.html?local=20261221"></div>
     <main>
         <section id="about" class="section about-reading-start" aria-labelledby="profile-title">
             <div class="container">
@@ -307,7 +307,7 @@ body.about-personal .about-service-grid svg {
           if (rect.top < Math.max(0, navBottom) + 6 || rect.bottom > innerHeight) reveal(false);
         };
         if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(checkVisibility));
-        const navInclude = document.querySelector('[data-include="/shared/privacy-navbar.html"]');
+        const navInclude = document.querySelector('[data-include="/shared/privacy-navbar.html?local=20261221"]');
         if (navInclude && !navInclude.firstElementChild) {
           const observer = new MutationObserver(() => {
             observer.disconnect();
