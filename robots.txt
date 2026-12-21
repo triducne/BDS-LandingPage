@@ -3,6 +3,7 @@ Allow: /
 
 Disallow: /drafts/
 Disallow: /templates/
+Disallow: /cdn-cgi/l/email-protection
 
 Sitemap: https://triducrealty.com/sitemap.xml
 Sitemap: https://triducrealty.com/video-sitemap.xml
