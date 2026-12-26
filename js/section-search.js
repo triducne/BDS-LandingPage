@@ -29,13 +29,15 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
             entries.set(href, { title: link.textContent.trim(), description: '' });
         }
     });
+    const searchVocabulary = import('/js/search-synonyms.js?v=20261226').catch(() => null);
     const items = [...entries].map(([href, item]) => ({
         ...item,
         href,
         searchText: normalizeSectionSearch(`${item.title} ${item.description}`),
     }));
 
-    function showMatches() {
+    async function showMatches() {
+        const vocabulary = await searchVocabulary;
         const query = normalizeSectionSearch(input.value);
         results.replaceChildren();
         carousel.hidden = Boolean(query);
@@ -45,7 +47,7 @@ document.querySelectorAll('[data-section-search]').forEach((section) => {
         }
 
         const words = query.split(' ');
-        const matches = items.filter((item) => words.every((word) => item.searchText.includes(word)));
+        const matches = items.map(item => ({...item,rank:vocabulary?vocabulary.score(item.searchText,query):(words.every(word=>item.searchText.includes(word))?1:0)})).filter(item=>item.rank).sort((a,b)=>b.rank-a.rank);
         status.textContent = matches.length
             ? `Tìm thấy ${matches.length} ${itemLabel}`
             : `Không tìm thấy ${itemLabel} phù hợp.`;

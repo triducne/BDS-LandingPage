@@ -2,6 +2,6 @@
 for(const trigger of document.querySelectorAll('a.site-nav-search')) trigger.setAttribute('href','#page-search');
 if(!document.querySelector('#home-project-search, .project-search, [data-directory-search]')) {
         const localSearch = document.createElement('script');
-        localSearch.src = '/js/page-local-search.js?v=20261221';
+        localSearch.src = '/js/page-local-search.js?v=20261226-synonyms';
         document.head.append(localSearch);
     }
