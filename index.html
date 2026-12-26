@@ -3069,7 +3069,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
 <!-- Defer non-critical scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 <script src="/js/main.js?v=20261216-home-contact-idle" defer></script>
-<script src="/js/section-search.js?v=20261216-home-card-heading" defer></script>
+<script src="/js/section-search.js?v=20261226-synonyms" defer></script>
 <script src="/js/mobile-performance.js" defer></script>
 
 
@@ -3182,6 +3182,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
     const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
     const clean = value => (value || '').replace(/\s+/g,' ').trim();
     const read = (el,selector) => clean(el?.querySelector(selector)?.textContent);
+    const searchVocabulary = import('/js/search-synonyms.js?v=20261226').catch(() => null);
     const entries = [];
     const seen = new Set();
     function add(title, description, href, category, extra = '') {
@@ -3226,7 +3227,8 @@ NHẬN TƯ VẤN MIỄN PHÍ
     more.hidden = true;
     panel.append(more);
     let expanded = false;
-    function show() {
+    async function show() {
+        const vocabulary = await searchVocabulary;
         const query = normalize(input.value);
         results.replaceChildren();
         panel.hidden = !query;
@@ -3235,7 +3237,12 @@ NHẬN TƯ VẤN MIỄN PHÍ
         const words = query.split(' ');
         const score = entry => (entry.titleKey === query ? 25 : entry.titleKey.startsWith(query) ? 12 : entry.titleKey.includes(query) ? 8 : 0)
             + words.filter(word => entry.titleKey.includes(word)).length * 2;
-        const hits = entries.filter(entry => words.every(word => entry.key.includes(word))).sort((a,b) => score(b) - score(a));
+        const hits = entries.map(entry => {
+            const lead = entry.href === '#contact';
+            const key = entry.key + (lead ? ' ' + (vocabulary?.leadAliases || 'dang ky tu van nhan bang gia bao gia lien he') : '');
+            const match = vocabulary ? vocabulary.score(key, query) : (words.every(word=>key.includes(word))?1:0);
+            return {...entry,match,rank:score(entry)+match+(lead && vocabulary?.consultationIntent(query)?250:0)};
+        }).filter(entry=>entry.match).sort((a,b)=>b.rank-a.rank);
         status.textContent = hits.length ? 'Tìm thấy ' + hits.length + ' kết quả trên trang chủ.' : 'Không tìm thấy nội dung phù hợp.';
         for (const item of expanded ? hits : hits.slice(0,8)) {
             const row = document.createElement('li'), link = document.createElement('a'), category = document.createElement('span');
@@ -3261,7 +3268,7 @@ NHẬN TƯ VẤN MIỄN PHÍ
     input.addEventListener('search',run);
     form.addEventListener('submit',event => { event.preventDefault(); show(); });
     form.addEventListener('reset',event => { event.preventDefault(); input.value = ''; run(); input.focus(); });
-    more.addEventListener('click',() => { expanded = true; show(); results.children[8]?.querySelector('a')?.focus(); });
+    more.addEventListener('click',async () => { expanded = true; await show(); results.children[8]?.querySelector('a')?.focus(); });
     if (input.value) show();
 })();
 </script>
