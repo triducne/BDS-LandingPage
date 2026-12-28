@@ -10,6 +10,9 @@
     const fold = (text) => text.toLowerCase().normalize('NFD')
         .replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
     const plain = (text) => text.replace(/\s+/g, ' ').trim();
+    const searchVocabulary = import('/js/search-synonyms.js?v=20261226').catch(() => null);
+    const leadHeading = document.getElementById('leadForm')?.closest('#form')?.querySelector('h2,h3') ||
+        document.querySelector('.contact-copy h2');
     const parts = (node) => {
         const block = node.closest('details');
         if (node.matches('summary') && block) return plain(block.textContent);
@@ -31,7 +34,7 @@
             while (document.getElementById(id)) id += '-x';
             node.id = id;
         }
-        return { node, title, key: fold(title), body: fold(parts(node)) };
+        return { node, title, key: fold(title), body: fold(parts(node)), lead: node === leadHeading };
     }).filter(Boolean);
     if (!entries.length) return;
     root.hidden = false;
@@ -70,7 +73,8 @@
         close();
         input.blur();
     });
-    const show = () => {
+    const show = async () => {
+        const vocabulary = await searchVocabulary;
         const q = fold(input.value);
         const terms = q.split(' ').filter(Boolean);
         if (!terms.length) {
@@ -80,10 +84,16 @@
             return;
         }
         const options = entries
-            .filter(x => terms.every(term => (x.key + ' ' + x.body).includes(term)))
-            .map(x => ({...x, score: (x.key === q ? 100 : 0) + (x.key.includes(q) ? 40 : 0)
-                + terms.filter(term => x.key.split(' ').includes(term)).length * 9
-                + (x.body.includes(q) ? 2 : 0)}))
+            .map(x => {
+                const alias = x.lead ? (vocabulary?.leadAliases || 'dang ky tu van lien he nhan bang gia bao gia') : '';
+                const text = x.key + ' ' + x.body + ' ' + alias;
+                const match = vocabulary ? vocabulary.score(text, q) : (terms.every(term => text.includes(term)) ? 1 : 0);
+                const titleMatch = vocabulary?.score(x.key + ' ' + alias, q) || 0;
+                const intendedLead = x.lead && (vocabulary?.consultationIntent(q) || q === 'dang') && match;
+                return {...x, match, score: (intendedLead ? 250 : 0) + titleMatch + match
+                    + (x.key === q ? 100 : 0) + (x.key.includes(q) ? 40 : 0)};
+            })
+            .filter(x => x.match > 0)
             .sort((a,b) => b.score - a.score);
 
         list.replaceChildren();
@@ -119,6 +129,7 @@
             controls.find(button => button.dataset.target === panel.id || button.dataset.bsTarget === '#' + panel.id)?.click();
         }
         close();
+        input.blur();
         if (updateUrl) history.pushState(null, '', '#' + encodeURIComponent(node.id));
         requestAnimationFrame(() => requestAnimationFrame(() => {
             if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
@@ -148,9 +159,9 @@
     document.addEventListener('click', (event) => {
         if (!root.contains(event.target) && !event.target.closest('.project-search-nav-button')) close();
     });
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (results.hidden) show();
+        await show();
         list.querySelector('a')?.click();
     });
     if (location.hash.startsWith('#project-search-heading-')) {
@@ -164,6 +175,7 @@
     if (!document.body.classList.contains('project-appearance')) return;
     const fold = (s) => s.toLowerCase().normalize('NFD')
         .replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+    const searchVocabulary = import('/js/search-synonyms.js?v=20261226').catch(() => null);
     const limit = 3;
     for (const panel of document.querySelectorAll('details.featured-projects-card')) {
         const list = panel.querySelector(':scope > .featured-projects-list');
@@ -192,11 +204,12 @@
         list.after(footer);
 
         let expanded = false;
-        const render = () => {
+        const render = async () => {
+            const vocabulary = await searchVocabulary;
             const words = fold(input.value).split(' ').filter(Boolean);
             let shown = 0;
             rows.forEach((row,i) => {
-                const visible = words.length ? words.every(w => keys[i].includes(w)) : (expanded || i < limit);
+                const visible = words.length ? (vocabulary ? vocabulary.score(keys[i], input.value) > 0 : words.every(w => keys[i].includes(w))) : (expanded || i < limit);
                 row.hidden = !visible;
                 if (visible) shown++;
             });

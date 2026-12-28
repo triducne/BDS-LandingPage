@@ -59,7 +59,7 @@ window.addEventListener('hashchange', () => {
 document.addEventListener("DOMContentLoaded", async () => {
     if(!document.querySelector('#home-project-search, .project-search, [data-directory-search]')) {
         const localSearch = document.createElement('script');
-        localSearch.src = '/js/page-local-search.js?v=20261221';
+        localSearch.src = '/js/page-local-search.js?v=20261226-synonyms';
         document.head.append(localSearch);
     }
     if (window.history && typeof window.history.scrollRestoration === 'string') {

@@ -7,6 +7,7 @@
   document.head.append(styles);
   const root = document.querySelector('main') || document.body;
   const normalize = text => text.normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();
+  const searchVocabulary = import('/js/search-synonyms.js?v=20261226').catch(() => null);
   let panel, input, status, list, opener, selected, generation = 0;
   const targets = () => [...root.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,summary,figcaption,th,td,caption,blockquote,address,strong')].filter(node => {
     if (node.closest('header, footer, nav, [hidden], [aria-hidden="true"], form, dialog, .floating, .carousel-item:not(.active)')) return false;
@@ -30,7 +31,8 @@
     const serial = generation;
     setTimeout(() => { if (selected === current && serial === generation) clearTarget(); }, 6000);
   }
-  function render() {
+  async function render() {
+    const vocabulary = await searchVocabulary;
     list.replaceChildren();
     const q = normalize(input.value);
     if (!q) { status.textContent = ''; return; }
@@ -38,10 +40,12 @@
     for (const node of targets()) {
       let text = node.innerText.trim().replace(/\s+/g,' ');
       const start = normalize(text).indexOf(q);
-      if (start < 0) continue;
-      const left = Math.max(0,start-45), right = Math.min(text.length,start+q.length+105);
-      hits.push({node,label:(left?'…':'')+text.slice(left,right)+(right<text.length?'…':'')});
+      const rank = vocabulary?.score(text, q) || (start >= 0 ? 90 : 0);
+      if (!rank) continue;
+      const left = Math.max(0,start-45), right = Math.min(text.length,Math.max(0,start)+q.length+105);
+      hits.push({node,rank,label:(left?'…':'')+text.slice(left,right)+(right<text.length?'…':'')});
     }
+    hits.sort((a,b) => b.rank - a.rank);
     status.textContent = hits.length ? (hits.length > 30 ? 'Hiển thị 30 trong '+hits.length : hits.length)+' kết quả trên trang này.' : 'Không tìm thấy từ khóa trên trang này.';
     for (const {node,label} of hits.slice(0,30)) {
       const li = document.createElement('li'), btn = document.createElement('button');
