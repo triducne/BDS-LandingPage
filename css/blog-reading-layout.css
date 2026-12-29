@@ -24,3 +24,8 @@ html body.blog-article main .hero :is(h1.hero-title,#blog-title,.hero-text h1){
  text-overflow:clip!important;overflow-wrap:break-word!important;word-break:normal!important;
  -webkit-line-clamp:unset!important;text-wrap:balance;line-height:1.13!important;
 }
+
+/* Editorial information panels use the brand's elevated navy instead of Bootstrap charcoal. */
+html body.blog-article main article .featured-projects-list.bg-dark {
+ background-color:var(--bg-subtle,#1E2B40)!important;
+}
